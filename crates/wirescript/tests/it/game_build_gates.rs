@@ -270,10 +270,10 @@ fn a_brick_property_read_has_the_property_type() {
     let read = |property: &str| {
         format!(
             "in go: exec\n\
-             var keep: any = 0\n\
+             var keep: any[]\n\
              on go {{\n\
                let r = SweepSimple(1000.0, detectBricks = true)\n\
-               on r.Hit {{ let v = r.HitBrick.GetBrickProperty({property})\n keep = v }}\n\
+               on r.Hit {{ let v = r.HitBrick.GetBrickProperty({property})\n keep.push(v) }}\n\
              }}\n"
         )
     };

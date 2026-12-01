@@ -33,12 +33,27 @@ pub(super) enum ConstScope {
     Pass1,
 }
 
+/// One exec built to re-run reads with no exec chain (see
+/// `access::pure_container_read`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub(super) enum PureTrigger {
+    /// The grid loading.
+    Loaded,
+    /// Loading, or the update after the container with this ref changes.
+    Container(PortRef),
+    /// The first trigger, or a change to the value on the second port.
+    Key(PortRef, PortRef),
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum VarStorage {
     Var,
     Buffer,
     Array,
     Map,
+    /// An `any` var: a plain var gate holds one kind of value, so it is a
+    /// one-element `any[]` array, read and written at index 0.
+    Cell,
 }
 
 /// The backing [`VarStorage`] for the shape of a param/field type that binds a
@@ -103,7 +118,7 @@ pub(super) fn container_binding(
         },
         // A map's `inner_type` carries the whole `Type::Map(K,V)`; a `*Map`
         // unwraps its outer ref to the same.
-        VarStorage::Map | VarStorage::Var => match resolved {
+        VarStorage::Map | VarStorage::Var | VarStorage::Cell => match resolved {
             Type::Ref(i) => (**i).clone(),
             _ => resolved.clone(),
         },
@@ -778,6 +793,13 @@ pub(super) struct LowerCtx<'a> {
     /// handler in its body that acts, if any. See
     /// `expr::warn_handlers_ungated_by_arm`.
     pub(super) acting_handler_memo: std::cell::RefCell<HashMap<usize, Option<String>>>,
+    /// Expressions already lowered, by address, which `lower_expr` returns
+    /// as is. A container read with no exec chain lowers its keys first, to
+    /// watch them for changes, and the read itself then reuses those ports.
+    pub(super) prelowered: HashMap<usize, PortRef>,
+    /// The execs that re-run reads with no exec chain, per scope, so reads of
+    /// one container at one key share their gates (see `PureTrigger`).
+    pub(super) pure_read_triggers: HashMap<(PureTrigger, ScopeId), PortRef>,
     /// Source ranges of `if`/`else` blocks a const-evaluable condition dropped
     /// in `lower_if`; they emit no gates. Must match typecheck's own
     /// `dropped_ranges` exactly, or code is checked but not lowered (or the
@@ -1070,6 +1092,9 @@ pub(super) fn store_on_chain(
     range: SourceRange,
     note: Option<&'static str>,
 ) -> NodeId {
+    if var.storage == VarStorage::Cell {
+        return chain_cell_op(ctx, exec, var, Some(value), &range, note);
+    }
     chain_var_write(
         ctx,
         exec,
@@ -1080,6 +1105,55 @@ pub(super) fn store_on_chain(
         range,
         note,
     )
+}
+
+/// The `ArrayVar_Get` (with no `value`) or `ArrayVar_SetAtIndex` (storing
+/// `value`) of an `any` var's cell at index 0, chained after `exec`. A get's
+/// value is on the returned node's `Value` port.
+pub(super) fn chain_cell_op(
+    ctx: &mut LowerCtx<'_>,
+    exec: PortRef,
+    cell: &VarRecord,
+    value: Option<PortRef>,
+    range: &SourceRange,
+    note: Option<&'static str>,
+) -> NodeId {
+    let zero = super::expr::literal_node_range(ctx, range, Type::Int, Literal::Int(0));
+    let mut inputs = vec![
+        PortSpec::exec(*sym::EXEC),
+        PortSpec::new(*sym::ARRAY_VAR_REF, Type::Array(Box::new(Type::Opaque))),
+        PortSpec::new(*sym::INDEX, Type::Int),
+    ];
+    let mut wired = vec![
+        (
+            cell.node_id.port(WirePort::ArrayVarRef),
+            WirePort::ArrayVarRef,
+        ),
+        (zero, WirePort::Index),
+    ];
+    let (gate_class, outputs) = match value {
+        Some(value) => {
+            inputs.push(PortSpec::new(*sym::VALUE, Type::Opaque));
+            wired.push((value, WirePort::Value));
+            (gc::ARRAY_SET_AT_INDEX, vec![PortSpec::exec(*sym::EXEC_OUT)])
+        }
+        None => (
+            gc::ARRAY_GET,
+            vec![
+                PortSpec::new(*sym::VALUE, Type::Opaque),
+                PortSpec::new(*sym::B_OUT_OF_BOUNDS, Type::Bool),
+                PortSpec::exec(*sym::EXEC_OUT),
+            ],
+        ),
+    };
+    let opts = AddNodeOpts {
+        gate_class,
+        source_range: range.clone(),
+        ports: GateIO { inputs, outputs },
+        note,
+        ..Default::default()
+    };
+    chain_gate(ctx, opts, exec, &wired)
 }
 
 /// A `Var_Get` reading the var of type `inner` behind `var_ref`, chained after
@@ -1116,6 +1190,9 @@ pub(super) fn chain_var_get(
     properties: HashMap<Sym, Literal>,
     note: Option<&'static str>,
 ) -> NodeId {
+    if var_rec.storage == VarStorage::Cell {
+        return chain_cell_op(ctx, exec, var_rec, None, range, note);
+    }
     let var_ref = var_rec.node_id.port(WirePort::VarRef);
     chain_var_read(
         ctx,
@@ -1310,6 +1387,8 @@ impl<'a> LowerCtx<'a> {
             nofold_depth: 0,
             mono_stack: Vec::new(),
             acting_handler_memo: std::cell::RefCell::new(HashMap::default()),
+            prelowered: HashMap::default(),
+            pure_read_triggers: HashMap::default(),
             dropped_ranges: Vec::new(),
             // Base frame: the module's own top-level declarations.
             pass1_chips: vec![Arc::new(HashMap::default())],

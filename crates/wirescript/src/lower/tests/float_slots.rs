@@ -1139,15 +1139,9 @@ const UNREACHABLE: &[(&str, &str, &[&str], &str)] = &[
     ),
     (
         "const mod parameter",
-        "array",
-        &["WS007"],
-        "a `const mod` reading a container is an exec call",
-    ),
-    (
-        "const mod parameter",
         "map",
-        &["WS026", "WS007"],
-        "both of the above",
+        &["WS026"],
+        "a map literal is not an argument",
     ),
     (
         "const mod parameter",

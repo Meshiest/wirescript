@@ -743,7 +743,7 @@ fn record_field_storage(
             let node_id = make_map_var_gate(ctx, &map_type, properties, range);
             Binding::Var(VarRecord::new(node_id, map_type, VarStorage::Map))
         }
-        VarStorage::Buffer => {
+        VarStorage::Buffer | VarStorage::Cell => {
             let node_id = make_scalar_var_gate(ctx, field_type, properties, range, None);
             Binding::Var(VarRecord::new(node_id, field_type.clone(), VarStorage::Var))
         }
@@ -1904,6 +1904,10 @@ fn declare_record_var_storage(ctx: &mut LowerCtx<'_>, d: &VarDecl, typ: Option<&
 /// Declare a scalar `var`: one Var gate, its initial value baked in the
 /// declared type's shape.
 fn declare_scalar_var_storage(ctx: &mut LowerCtx<'_>, d: &VarDecl, inner_type: Type) {
+    if inner_type == Type::Opaque {
+        declare_any_cell(ctx, d);
+        return;
+    }
     let init_lit = d
         .init
         .as_ref()
@@ -1932,6 +1936,28 @@ fn declare_scalar_var_storage(ctx: &mut LowerCtx<'_>, d: &VarDecl, inner_type: T
     ctx.scope.insert(
         &d.name,
         Binding::Var(VarRecord::new(node_id, inner_type, VarStorage::Var)),
+    );
+}
+
+/// Declare `var x: any`: a plain var gate holds one kind of value, so the
+/// value lives in a one-element `any[]` array (the game's Any Value), read and
+/// written at index 0 and bound as a `VarStorage::Cell`. A literal initializer
+/// is its element; with none, or one known only at runtime (written by the
+/// declaration's own statement), the element starts as the number 0.
+fn declare_any_cell(ctx: &mut LowerCtx<'_>, d: &VarDecl) {
+    let first = d
+        .init
+        .as_ref()
+        .and_then(|e| expr_to_literal_in(e, &ctx.const_lookup()))
+        .filter(|lit| !matches!(lit, Literal::Array(_) | Literal::Map(_)))
+        .unwrap_or(Literal::Float(0.0));
+    let mut properties = HashMap::default();
+    properties.insert(*sym::NAME_LABEL, Literal::String(var_label(ctx, d)));
+    properties.insert(*sym::INITIAL_VALUE, Literal::Array(vec![first]));
+    let node_id = make_array_var_gate(ctx, &Type::Opaque, properties, &d.range, Some("any var"));
+    ctx.scope.insert(
+        &d.name,
+        Binding::Var(VarRecord::new(node_id, Type::Opaque, VarStorage::Cell)),
     );
 }
 

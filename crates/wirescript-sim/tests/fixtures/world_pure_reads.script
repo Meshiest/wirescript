@@ -1,0 +1,11 @@
+# Loaded values first, then one change per command, each shown an update later.
+2 join alice
+3 chat alice /show
+4 chat alice /bump
+5 chat alice /show
+6 chat alice /push
+7 chat alice /show
+8 chat alice /idx
+9 chat alice /show
+10 chat alice /score
+11 chat alice /show

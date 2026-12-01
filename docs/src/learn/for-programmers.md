@@ -28,8 +28,10 @@ lesson so you can skip the ones you already understand.
   gate that is always computing.
 - **Two contexts, pure and exec.** Pure expressions are wiring: they follow
   their inputs. Exec code lives in handlers and runs as a chain of steps, in
-  order. Writes, array reads, `Random` and `for` are steps, so they only
-  exist in a handler. See [Pure and Exec](pure-and-exec.md).
+  order. Writes, `Random` and `for` are steps, so they only exist in a
+  handler. An array or map read is a step too, but outside a handler it gets
+  a trigger of its own and trails a change by one update. See
+  [Pure and Exec](pure-and-exec.md).
 - **`let` is a wire, `var` is storage.** A `let` names a gate's output and
   costs nothing. A `var` is a Var gate that only handlers write. Every `var`
   survives a world save and load. Nothing resets unless you build a reset.
@@ -114,12 +116,15 @@ on reset {
 
 `squares.sum()` is one gate. A `for` runs its body once per element, so keep
 it for work no single array method does, like the count here. An array read
-in pure code is an error, not a wire:
+in pure code is not a wire either: the game has no pure array read, so the
+compiler runs a Get Array Element when the chip loads, on the update after
+`squares` changes, and when `i` changes. `pick` shows a change one update
+late:
 
-```wirescript name=t0p-pure-read expect=WS007
+```wirescript name=t0p-pure-read
 var squares: int[]
 @left in i: int
-@right out pick = squares[i]
+@right out pick: int = squares[i]
 ```
 
 ## Test out

@@ -46,7 +46,7 @@ fn binding_lowered_type(
 ) -> Option<Type> {
     let storage_type = |storage: VarStorage, inner: &Type| match storage {
         VarStorage::Array => Type::Array(Box::new(inner.clone())),
-        VarStorage::Var | VarStorage::Buffer | VarStorage::Map => inner.clone(),
+        VarStorage::Var | VarStorage::Buffer | VarStorage::Map | VarStorage::Cell => inner.clone(),
     };
     let own = match b {
         Binding::Local(l) => arg_port_type(ctx, l.port)?,

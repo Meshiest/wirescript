@@ -86,19 +86,14 @@ User Display Name**, a **Replace in String** for the escape, a **Format
 String** and a **Show Chat Message**. That is eleven gates, plus the zone pin.
 
 Like an array, a map has no pure gate that reads it. Every map gate has an
-exec input, so a read outside a handler is an error:
+exec input, so a read outside a handler gets a trigger of its own, as an
+array read does: it runs when the chip loads, on the update after the map
+changes, and when its key changes.
 
-```wirescript name=v6-pure-read expect=WS007
+```wirescript name=v6-pure-read
 var visits: Map<string, int>
-@right out first = visits.get("a").Value
+@right out first: int = visits.get("a").Value
 ```
-
-```text
-Error: [WS007] map read 'visits.get(...)' outside an exec context
-```
-
-To show something from a map on a sign, copy it into a `var` inside the
-handler, and wire the sign from that.
 
 Keys can be `int`, `string`, a reference to a thing in the world, or a
 `brick`. Anything else is an error:

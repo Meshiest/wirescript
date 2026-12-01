@@ -1339,6 +1339,17 @@ impl<'a> TypeCheckCtx<'a> {
         });
     }
 
+    /// [`Self::emit`], unless the same code is already reported at `range`.
+    pub(crate) fn emit_once(&mut self, code: &str, message: impl Into<String>, range: SourceRange) {
+        if !self
+            .diagnostics
+            .iter()
+            .any(|d| d.code == code && d.range == range)
+        {
+            self.emit(code, message, range);
+        }
+    }
+
     pub(crate) fn warn(&mut self, code: &str, message: impl Into<String>, range: SourceRange) {
         self.diagnostics.push(Diagnostic {
             severity: Severity::Warning,

@@ -1,0 +1,7 @@
+# Loaded values, then a number, then a string.
+2 join alice
+3 chat alice /show
+4 chat alice /num
+6 chat alice /show
+7 chat alice /text
+9 chat alice /show

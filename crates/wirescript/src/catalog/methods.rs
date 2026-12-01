@@ -168,6 +168,18 @@ impl Lowering {
     pub fn params(&self, kind: &ContainerKind) -> Vec<crate::types::signature::Param> {
         self.args().iter().map(|a| a.param(kind)).collect()
     }
+
+    /// Whether a method lowered this way can be read with no exec chain, on a
+    /// trigger that follows the container: it changes nothing (`mutates` is
+    /// false) and takes only values, no other container.
+    pub fn reads_purely(&self, mutates: bool) -> bool {
+        !mutates
+            && matches!(self, Self::Generic { .. })
+            && self
+                .args()
+                .iter()
+                .all(|a| matches!(a.kind, ArgKind::Value(_)))
+    }
 }
 
 /// The parameter list completion and hover show for the container method

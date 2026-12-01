@@ -313,9 +313,21 @@ pub(super) fn type_expr_mentions(te: &TypeExpr, param: &str) -> bool {
 /// (`Option<int[]>`), which the declaration check cannot see because the field
 /// there is the bare parameter.
 pub(super) fn instantiation_stores_container(def: &EnumDef, args: &[Type]) -> Option<String> {
+    instantiation_stores(def, args, needs_container_storage)
+}
+
+/// Whether instantiating `def` with `args` would put `any` in a payload slot
+/// (`Option<any>`). A slot is a plain var gate, which holds one kind of value.
+pub(super) fn instantiation_stores_any(def: &EnumDef, args: &[Type]) -> Option<String> {
+    instantiation_stores(def, args, super::resolve::var_holds_any)
+}
+
+/// The type parameter of `def` that a payload field stores and that `args`
+/// binds to a type matching `bad`.
+fn instantiation_stores(def: &EnumDef, args: &[Type], bad: fn(&Type) -> bool) -> Option<String> {
     for (i, p) in def.type_params.iter().enumerate() {
         let Some(arg) = args.get(i) else { continue };
-        if !needs_container_storage(arg) {
+        if !bad(arg) {
             continue;
         }
         let stored = def.variants.iter().any(|v| match &v.payload {
@@ -356,13 +368,26 @@ pub(crate) fn check_payload_storage(ctx: &mut TypeCheckCtx<'_>, decls: &[TopDecl
             };
             for (name, te, range) in fields {
                 let ty = ctx.discarding_diagnostics(|ctx| resolve_type_expr(ctx, te));
-                if !needs_container_storage(&ty) {
+                let container = needs_container_storage(&ty);
+                if !container && !super::resolve::var_holds_any(&ty) {
                     continue;
                 }
                 let what = match name {
                     Some(n) => format!("field `{n}` of variant `{}`", v.name),
                     None => format!("a payload value of variant `{}`", v.name),
                 };
+                if !container {
+                    ctx.emit(
+                        "WS025",
+                        format!(
+                            "{what} in enum `{}` is `{}`, and an enum payload cannot hold 'any'. A payload slot is a plain var gate, which holds one kind of value. Give the field a concrete type, or make the enum generic",
+                            e.name,
+                            type_str(&ty)
+                        ),
+                        range.clone(),
+                    );
+                    continue;
+                }
                 ctx.emit(
                     "WS069",
                     format!(

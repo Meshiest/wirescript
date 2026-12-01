@@ -400,6 +400,7 @@ pub const REMOVE_COMPONENT: &str = "BrickComponentType_Exec_RemoveComponent";
 pub const GET_COMPONENT_PROPERTY: &str = "BrickComponentType_Exec_GetComponentProperty";
 pub const SET_COMPONENT_PROPERTY: &str = "BrickComponentType_Exec_SetComponentProperty";
 pub const CONTAINER_CHANGE_DETECTOR: &str = "BrickComponentType_Expr_ContainerChangeDetector";
+pub const EVENT_LOADED: &str = "BrickComponentType_Event_Loaded";
 pub const GET_BRICK_PROPERTY: &str = "BrickComponentType_Exec_GetBrickProperty";
 pub const SET_BRICK_PROPERTY: &str = "BrickComponentType_Exec_SetBrickProperty";
 pub const FUNCTION_CALL: &str = "BrickComponentType_FunctionCall";

@@ -43,6 +43,7 @@ mod opaque;
 mod out_reads;
 mod port_side;
 mod position_parity;
+mod pure_reads;
 mod purity;
 mod record_assign_order;
 mod record_field_columns;

@@ -5,6 +5,11 @@ use crate::lower::matchtree::{Decision, PathStep, ValueCheck};
 // Expressions
 
 pub(super) fn lower_expr(ctx: &mut LowerCtx<'_>, e: &Expr) -> PortRef {
+    if !ctx.prelowered.is_empty()
+        && let Some(&port) = ctx.prelowered.get(&std::ptr::from_ref(e).addr())
+    {
+        return port;
+    }
     // Enum construction (unit, positional or named) has no single wire: like a
     // record literal it lowers to a `Binding::Record` (see `try_lower_enum_ctor`).
     // Checked once here so the `FieldAccess`/`Call`/`VariantCtor` shapes share
@@ -142,7 +147,7 @@ pub(super) fn lower_expr(ctx: &mut LowerCtx<'_>, e: &Expr) -> PortRef {
                     format!("'*{name}' deref requires exec context; use .Value for pure reads"),
                     range,
                 );
-                return var_rec.node_id.port(WirePort::Value);
+                return pure_var_value(ctx, &var_rec, range);
             }
             lower_expr(ctx, operand)
         }
@@ -966,6 +971,15 @@ fn lower_ref_of(ctx: &mut LowerCtx<'_>, operand: &Expr, range: &SourceRange) -> 
                 );
                 synthesise_unsupported_no_warn(ctx, range)
             }
+            VarStorage::Cell => {
+                ctx.error(
+                    "WS008",
+                    "an `any` var has no ref to take: it is held in a one-element array, \
+                     not a var gate",
+                    range,
+                );
+                synthesise_unsupported_no_warn(ctx, range)
+            }
         },
         Some(Binding::DynRef(d)) => d.port,
         Some(Binding::Input(inp)) => inp.node_id.port(WirePort::RerOutput),
@@ -1030,7 +1044,7 @@ pub(super) fn lower_ident(ctx: &mut LowerCtx<'_>, name: &str, range: &SourceRang
                 ctx.var_gets.insert(var_rec.node_id, get_id);
                 return get_id.port(WirePort::Value);
             }
-            var_rec.node_id.port(WirePort::Value)
+            pure_var_value(ctx, &var_rec, range)
         }
         Some(Binding::Buffer(buf)) => buf.node_id.port(WirePort::Output),
         Some(Binding::Input(inp)) => inp.node_id.port(WirePort::RerOutput),

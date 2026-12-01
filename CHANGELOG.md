@@ -1,5 +1,14 @@
 # Wirescript Changelog
 
+## 2.6.0
+
+### Container reads and `any` vars
+
+- An array or map read works outside a handler (`out best: int = scores[who]`, `xs.length()`, `m.has(k)`, `pts[i].x`). The game has no pure read gate, so the read runs when the chip loads, on the update after its container changes, and when its index or key changes: it follows the container, one update behind a write. Reads of one container share their trigger gates. A mod that only reads containers can be called from pure code; a mutation outside a handler is still WS007.
+- A `var` of type `any` (top-level, `static` or in a handler) holds a value of any kind. The game's Var gate holds one kind of value, so it is stored as a one-element `any[]` array and read and written at index 0; it was saved as a number before. It has no ref to take (WS008), and an array, map or record initializer is WS003.
+- A `buffer`, a field of a record or tuple `var` and an enum payload (`enum E { Some(any) }`, `Option<any>`) can't be `any` (WS025), since each is a plain Var gate. A record array or record map can still have an `any` field.
+- A pure index read that misses a constant container (`const t = [1, 2]` then `t[5]`) reports the miss (WS046) instead of WS007.
+
 ## 2.5.0
 
 ### Displays and seats

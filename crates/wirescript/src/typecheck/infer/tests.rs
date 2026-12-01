@@ -167,12 +167,17 @@ fn pure_and_exec_context_codes() {
             "var xs: int[]\nchip {\n  xs.push(1)\n}",
             &[Has("WS007")],
         ),
-        // A pure-context read (`length`, `find`) also needs exec: it lowers to an
-        // `Exec_*` gate.
+        // A pure-context read (`length`, `find`, `xs[i]`) runs on a trigger that
+        // follows the container, so it needs no exec chain.
         (
             "array read outside exec",
             "var xs: int[]\nout r = xs.length()",
-            &[Has("WS007")],
+            &[Lacks("WS007"), NoErrors],
+        ),
+        (
+            "map index read outside exec",
+            "var m: Map<string, int>\nin k: string\nout r = m[k]",
+            &[Lacks("WS007"), NoErrors],
         ),
         // An explicit `exec = <trigger>` arg supplies the exec context in a pure
         // binding, so it must NOT be WS007.
@@ -192,24 +197,32 @@ fn pure_and_exec_context_codes() {
             "var m: Map<int,int>\nchip {\n  m.set(1, 2)\n}",
             &[Has("WS007")],
         ),
-        // A mod reading a container reached through its own parameter needs exec, so
-        // a pure call to it is WS007 (the map ref would wire straight into the
-        // consumer). The scan resolves the receiver against the mod's parameters, not
-        // the caller's scope.
+        // A mod that only reads a container reached through its own parameter
+        // follows it like any pure read, so a pure call to it is fine.
         (
             "pure call of a param-container-reading mod",
             "var mm: Map<int,int> = { 0: 1 }\n\
              mod rd(m: Map<int,int>) -> (r: int) { let v = m.get(0)\n  return if v.Found then v.Value else -1 }\n\
              out r = rd(mm)",
+            &[Lacks("WS007"), NoErrors],
+        ),
+        // A mod writing a container reached through its own parameter needs exec,
+        // so a pure call to it is WS007. The scan resolves the receiver against the
+        // mod's parameters, not the caller's scope.
+        (
+            "pure call of a param-container-writing mod",
+            "var mm: Map<int,int> = { 0: 1 }\n\
+             mod wr(m: Map<int,int>) -> (r: int) { m.set(0, 2)\n  return 1 }\n\
+             out r = wr(mm)",
             &[Has("WS007")],
         ),
-        // A -> B where B reads a param container: a pure call of A must still be
+        // A -> B where B writes a param container: a pure call of A must still be
         // WS007 (the call-graph fixpoint propagates B's exec-requirement to A).
         (
-            "transitive param-container read",
+            "transitive param-container write",
             "var mm: Map<int,int> = { 0: 1 }\n\
-             mod rb(m: Map<int,int>) -> (r: int) { let v = m.get(0)\n  return if v.Found then v.Value else -1 }\n\
-             mod ca(m: Map<int,int>) -> (r: int) { return rb(m) }\n\
+             mod wb(m: Map<int,int>) -> (r: int) { m.set(0, 2)\n  return 1 }\n\
+             mod ca(m: Map<int,int>) -> (r: int) { return wb(m) }\n\
              out r = ca(mm)",
             &[Has("WS007")],
         ),

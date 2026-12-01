@@ -109,7 +109,7 @@ fn fold_array_init_element(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Option<Liter
                 | R::MapKeyNotFound
                 | R::RecordFieldNotFound(_)
                 | R::TupleArityMismatch { .. } => {
-                    ctx.emit(err.code(), err.message(), err.range.clone());
+                    ctx.emit_once(err.code(), err.message(), err.range.clone());
                 }
                 R::UnnamedConstMod(_) => {}
                 R::NotConstant(_)
@@ -574,9 +574,23 @@ fn check_decl_inner(ctx: &mut TypeCheckCtx<'_>, d: &TopDecl) {
                     .top_names
                     .initializer_read(&v.name, &v.range)
                     .map(|at| ctx.top_view(at));
-                // A top-level array-valued `var` is baked into the gate like an
-                // `array` decl, so its elements must be constant literals.
-                if let Expr::Array { elements, .. } = init {
+                // An `any` var holds one value of any kind, and a container is
+                // not one: its cell would hold the number 0.
+                if inner == Type::Opaque
+                    && matches!(
+                        init,
+                        Expr::Array { .. } | Expr::MapLit { .. } | Expr::RecordLit { .. }
+                    )
+                {
+                    ctx.emit(
+                        "WS003",
+                        "an `any` var holds one value, and an array, map or record is not one: \
+                         declare an `any[]` or a `Map<K, any>` to hold several",
+                        init.range().clone(),
+                    );
+                } else if let Expr::Array { elements, .. } = init {
+                    // A top-level array-valued `var` is baked into the gate like
+                    // an `array` decl, so its elements must be constant literals.
                     // Type the whole array expr so its element type is recorded;
                     // lowering reads it to infer an unannotated var's type. An
                     // `any[]` is its expected type, so its elements may mix.

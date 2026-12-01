@@ -72,6 +72,20 @@ var log: any[] = [1, "two", 3.5]
 var props: Map<string, any>
 ```
 
+The game's Var gate holds one kind of value, so a `var` of type `any` is stored as a one-element `any[]` array, read and written at index 0. It works like any other `var`, with two differences: it has no ref to take (`&last` is WS008, and it can't be passed to a `*int` parameter), and outside a handler it is read as a container is ([Container reads outside a handler](exec-context.md#container-reads-outside-a-handler)), so a value computed from it there shows a write one update late. An `any` var holds one value, so an array, map or record initializer is WS003.
+
+A `buffer`, a field of a record or tuple variable, and an enum payload cannot be `any` (WS025), since each of those is a plain Var gate. A record array or record map can have an `any` field, because each field is stored as an array or map of its own:
+
+```wirescript ignore
+buffer b: any = 0          // ERROR: WS025
+var r: { a: any }          // ERROR: WS025
+enum E { Some(any) }       // ERROR: WS025
+var o: Option<any>         // ERROR: WS025
+
+type Entry = { v: any, at: int }
+var entries: Entry[]       // OK
+```
+
 A map **key** cannot be `any` (WS039): keys are int, string, object or brick.
 
 To find out what an `any` holds, test it with [`getType()`](builtins.md#value-conversions-pure). Inside a `match` arm or an `if` that tested it, the value has the kind the test found, so it needs no `as`:

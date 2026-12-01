@@ -8,6 +8,7 @@ Understanding exec vs pure context is fundamental to writing correct Wirescript.
 - [Two Contexts](#two-contexts)
 - [What Requires Exec Context](#what-requires-exec-context)
 - [How to Enter Exec Context](#how-to-enter-exec-context)
+- [Container Reads Outside a Handler](#container-reads-outside-a-handler)
 - [Reading Variables: Exec vs Pure](#reading-variables-exec-vs-pure)
 - [Handler Exec Chains](#handler-exec-chains)
 - [Forking the Exec Chain](#forking-the-exec-chain)
@@ -149,6 +150,11 @@ out c: color = lut.get(i, exec = i + 1).Value   // pure, no handler needed
 let v = scores.get(k, exec = Change(k).exec)     // re-reads when k changes
 ```
 
+Without `exec =`, a read gets the trigger described in
+[Container Reads Outside a Handler](#container-reads-outside-a-handler), which
+also catches changes to the container. `exec = i + 1` costs fewer gates, but it
+re-reads only when `i` changes.
+
 The same convention applies to user-defined exec chips, mods and `fn`s:
 outside an exec context, pass their trigger as `exec = ...`. The call then also
 returns the completion exec as an [`.exec`](expressions.md#exec-field-exec)
@@ -157,6 +163,41 @@ or write `on f(args, exec = trigger) -> (results) { }` directly. A `fn` call's
 completion is its Function Call's `Completed`, so it is there even when the
 `fn` returns nothing. See [Exec Chips](chips.md#exec-chips) and
 [`fn`](statements.md#fn-function).
+
+## Container Reads Outside a Handler
+
+The game has no pure gate that reads an array or a map: Get Array Element, Get
+Map Element, Get Array Length and the other reads all have an exec input. A
+read outside a handler (`xs[i]`, `m[k]`, `m.get(k)`, `xs.length()`, `xs.sum()`
+and the other methods that change nothing and take no other container) still
+works. The compiler gives its gate a trigger that fires:
+
+- when the chip loads (a **Load Event**),
+- on the update after the container changes in any way (a **Container Change
+  Detector**), and
+- when its index or key changes (a **Change Detector**), unless the index is a
+  constant.
+
+**Union**s join them into the gate's exec input. The gate's outputs hold its
+last result, so the read is a value that follows the container. Reads of one
+container share its Load Event and Container Change Detector, and reads at the
+same key share that key's detector too. A container nothing writes, such as an
+array literal or a `const`, gets no Container Change Detector.
+
+```wirescript
+var scores: Map<string, int>
+var order: string[]
+in who: string
+out best: int = scores[who]        // follows `scores` and `who`
+out count: int = order.length()    // follows `order`
+```
+
+The Container Change Detector fires on the update **after** the change, so a
+read outside a handler shows a write one update late. A read inside the
+handler that wrote sees the new value at once, as with any var.
+
+Writes still need exec context: a mutation like `xs.push(v)` outside a handler
+is WS007.
 
 ## Reading Variables: Exec vs Pure
 
@@ -371,6 +412,7 @@ on trigger {
 | `let x = expr` | Pure (at top level) | Inside handlers: shares handler's exec context |
 | `out x = expr` | Pure | Always pure, because outputs are continuous signals |
 | `buffer x = expr` | Pure | Always pure |
+| Container read (`xs[i]`, `m.get(k)`) | Either | Outside a handler it runs on its own trigger and trails a change by one update |
 | `on trigger { ... }` body | Exec | Primary way to enter exec |
 | After `on` at same level | Exec | Exec union from all preceding handlers |
 | `chip { ... }` body (anon) | Inherits parent | Shares parent's context |

@@ -84,6 +84,17 @@ pub(super) fn resolve_type_expr(ctx: &mut TypeCheckCtx<'_>, t: &TypeExpr) -> Typ
                 ),
                 range.clone(),
             );
+        } else if let Some(def) = ctx.enum_defs.written_name(name).cloned()
+            && let Some(param) =
+                crate::typecheck::enums::instantiation_stores_any(&def, &resolved_args)
+        {
+            ctx.emit(
+                "WS025",
+                format!(
+                    "`{name}<...>` binds `{param}` to a type holding 'any', and an enum payload cannot hold one. A payload slot is a plain var gate, which holds one kind of value"
+                ),
+                range.clone(),
+            );
         }
         return Type::Enum {
             name: name.clone(),
@@ -555,11 +566,14 @@ pub(super) fn type_expr_range(t: &TypeExpr) -> SourceRange {
     t.range().clone()
 }
 
-/// The types a var/array/map/buffer's storage gate cannot hold (WS025). `any`
-/// (`Type::Opaque`) is storable: a var already holds a `WireValue`, and an
-/// `any` array or map stores `WireValue` elements. The reference types
-/// (`zone`/`teleport`/`prefab`) are not: like a var ref, they can only be
-/// wired or rerouted. Only fires on an *explicit* annotation.
+/// The types a var/array/map/buffer's storage gate cannot hold (WS025). An
+/// array element or map value may be `any` (`Type::Opaque`): the game stores
+/// `WireValue` elements, and a plain `var x: any` is held in a one-element
+/// `any[]`. A buffer may not, since its gate holds one kind of value, and
+/// neither may a field of a record or tuple var, which is a plain var per
+/// field. The reference types (`zone`/`teleport`/`prefab`)
+/// are never storable: like a var ref, they can only be wired or rerouted.
+/// Only fires on an *explicit* annotation.
 pub(super) fn reject_any_storage(
     ctx: &mut TypeCheckCtx<'_>,
     resolved: &Type,
@@ -596,6 +610,32 @@ pub(super) fn reject_any_storage(
             format!("'never' cannot be stored: {what} needs a concrete wire type"),
             range,
         ),
+        // A plain `var x: any` is a one-element `any[]` array, read and written
+        // at index 0. A buffer is a delay gate of one kind of value, and a field
+        // of a record or tuple var is a plain var gate of its own.
+        Type::Opaque | Type::Record(_) | Type::Tuple(_)
+            if !nested(what)
+                && var_holds_any(resolved)
+                && !(what == "a variable gate" && matches!(resolved, Type::Opaque)) =>
+        {
+            let n = type_str(resolved);
+            let subject = if matches!(resolved, Type::Opaque) {
+                format!("'any' cannot be stored in {what}, which holds one kind of value")
+            } else {
+                format!(
+                    "'{n}' cannot be stored: each field is a variable gate of its own, which \
+                     holds one kind of value, so no field can be 'any'"
+                )
+            };
+            ctx.emit(
+                "WS025",
+                format!(
+                    "{subject}. Give it a concrete type, or keep the value in an `any` var, \
+                     an `any[]` array or a `Map<K, any>`"
+                ),
+                range,
+            );
+        }
         // A `**T` is reported where the type resolves (WS086).
         Type::Ref(inner) if matches!(inner.as_ref(), Type::Ref(_)) => {}
         // An array ref is already a reference, so an array of array refs is
@@ -672,6 +712,18 @@ pub(super) fn reject_any_storage(
 
 fn nested(what: &str) -> bool {
     what == "an array's element type" || what == "a map's value type"
+}
+
+/// True if storing `t` in plain var gates would put `any` in one: `t` is
+/// `any`, or a record or tuple field is. An array or map field is its own
+/// container, which may hold `any`, and a ref field holds a ref.
+pub(super) fn var_holds_any(t: &Type) -> bool {
+    match t {
+        Type::Opaque => true,
+        Type::Record(fields) => fields.iter().any(|(_, ft)| var_holds_any(ft)),
+        Type::Tuple(elems) => elems.iter().any(var_holds_any),
+        _ => false,
+    }
 }
 
 /// A map key is hashed by value, and a var, array or map ref has none to hash.

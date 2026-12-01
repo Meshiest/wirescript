@@ -65,8 +65,8 @@ list. It starts empty. `rolls.push(...)` adds a value to the end, and
 and so on. Each press of `step` moves `index` on by one, and `% count` wraps it
 back to 0 after the last roll.
 
-Array reads, pushes and lengths are steps, so they all happen inside
-handlers. The sign reads from ordinary variables that the handlers fill in.
+Pushes and lengths are steps, so they happen inside handlers. The sign reads
+from ordinary variables that the handlers fill in.
 
 Roll three times, then press `step` four times. Which roll does the sign show?
 
@@ -86,16 +86,20 @@ Random, a **Push To Array** and a **Get Array Length**. The `step` chain ends
 in a **Get Array Element**. Every one of them has an exec input, because the
 game has no pure gate that reads an array.
 
-So the compiler refuses an array read outside a handler:
+A read outside a handler still works. The compiler gives its Get Array Element
+a trigger of its own: a **Load Event**, a **Container Change Detector** on the
+array, and a **Change Detector** on the index when it can change, joined by
+**Union**s. The read runs when the chip loads and again after every change, so
+`first` follows the array:
 
-```wirescript name=v5-pure-read expect=WS007
+```wirescript name=v5-pure-read
 var rolls: int[] = [4, 2, 6]
-@right out first = rolls[0]
+@right out first: int = rolls[0]
 ```
 
-```text
-Error: [WS007] array index read 'rolls[...]' outside an exec context
-```
+The Container Change Detector fires on the update after the change, so a read
+like this shows a new value one update late. A read inside the handler that
+made the change sees it at once.
 
 `= [4, 2, 6]` makes the array start with those values. It works only for
 values known when you compile.

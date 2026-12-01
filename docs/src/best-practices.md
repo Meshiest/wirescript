@@ -410,8 +410,9 @@ so consumers never observe mid-update state.
 
 ## 4. Bitmasks instead of per-slot arrays
 
-Every `arr[i]` compiles to an array-get gate, and array reads are exec-only. Per-slot
-*boolean* state is far cheaper as a single integer bitmask.
+Every `arr[i]` compiles to an array-get gate, which runs on an exec chain or, outside a
+handler, on a trigger of its own. Per-slot *boolean* state is far cheaper as a single
+integer bitmask.
 
 ```wirescript
 // Instead of: array flagged: bool[]   (an array-get per read, per slot)
@@ -530,10 +531,12 @@ paired write to the mirror, or the aggregate silently goes out of sync.
 
 ## 9. Derive in pure output bindings, not on the exec chain
 
-Array reads are exec-only, so an `on <update>` handler that reads a buffer and *also*
-computes display values inlines the whole decode/format on the exec chain (a `Union` /
-`Branch` / `Var_Set` per step) and needs a cached-result var per output. Cache only the raw
-read, and derive everything else in the **pure** output binding.
+An `on <update>` handler that reads a buffer and *also* computes display values inlines
+the whole decode/format on the exec chain (a `Union` / `Branch` / `Var_Set` per step) and
+needs a cached-result var per output. Cache only the raw read, and derive everything else
+in the **pure** output binding. (The binding could read `buf[0]` itself, on a trigger that
+follows the array, but that read trails a change by one update; see
+[Container Reads Outside a Handler](exec-context.md#container-reads-outside-a-handler).)
 
 ```wirescript
 // Before: decode + format run on the exec chain, cached into a result var
@@ -543,7 +546,7 @@ out color0: color = vC.Value
 
 // After: cache only the raw cell; the binding derives it, pure
 var vP0: int = 0
-on update { vP0 = buf[0] }                // the only exec-only step (the array read)
+on update { vP0 = buf[0] }                // the only exec step (the array read)
 out color0: color = colorOf(vP0.Value)    // pure: no exec chain, no result var
 ```
 
@@ -835,5 +838,5 @@ When a build is unexpectedly huge, walk this list:
 
 - [Chips](chips.md): `mod` vs `chip` semantics, `ref`/`*` params, nested chips
 - [`for` Loops](statements.md#for-loops) and [`fn`](statements.md#fn-function): syntax, bindings and limits
-- [Execution Context](exec-context.md): pure vs exec, and why array reads need exec
+- [Execution Context](exec-context.md): pure vs exec, and how array reads run outside a handler
 - [Builtin Functions](builtins.md): `BitCount` and the other cheap primitives

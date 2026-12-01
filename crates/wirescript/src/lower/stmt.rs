@@ -2055,8 +2055,11 @@ fn assign_ident(ctx: &mut LowerCtx<'_>, s: &Assign, var_name: &str) {
         return;
     }
 
-    // `x = x + <expr>` lowers to Exec_Var_Increment.
-    if let Some((delta_expr, negate)) = match_increment_self(ctx, s) {
+    // `x = x + <expr>` lowers to Exec_Var_Increment. An `any` var's cell has
+    // no increment gate, so it reads, adds and sets as any assignment does.
+    if var_rec.storage != VarStorage::Cell
+        && let Some((delta_expr, negate)) = match_increment_self(ctx, s)
+    {
         let (delta, increment) =
             increment_value(ctx, s, delta_expr, negate, Binding::Var(var_rec.clone()));
         if !increment {

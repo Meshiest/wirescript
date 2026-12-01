@@ -351,13 +351,22 @@ fn method_receiver_type(ctx: &mut TypeCheckCtx<'_>, obj: &Expr) -> Option<Type> 
     Some(ty)
 }
 
-/// Whether `e`, an `Expr::IndexAccess`, folds to a constant (constant receiver
-/// and index), so it emits no gate and the pure-context WS007 does not apply.
-/// Uses [`Admit::NoPlaceholders`]: a `const` parameter's placeholder is not its
-/// call-site value. Only a successful fold counts; a failed one
-/// (`ArrayIndexOutOfRange`) keeps WS007, the only error `let q = t[5]` gets.
-fn index_access_is_const(ctx: &TypeCheckCtx<'_>, e: &Expr) -> bool {
-    ctx.const_eval(e, Admit::NoPlaceholders).is_ok()
+/// Reports a pure index read `e` of a constant container that misses: an
+/// index out of range or a key it lacks (`const t = [1, 2]` then `let q =
+/// t[5]`), in the evaluator's words. At runtime the read would give the gate's
+/// default. Uses [`Admit::NoPlaceholders`]: a `const` parameter's placeholder
+/// is not its call-site value.
+fn report_const_index_miss(ctx: &mut TypeCheckCtx<'_>, e: &Expr) {
+    use crate::const_eval::ConstReason as R;
+    if ctx.exec_mode() != ExecMode::Exec
+        && let Err(err) = ctx.const_eval(e, Admit::NoPlaceholders)
+        && matches!(
+            err.reason,
+            R::ArrayIndexOutOfRange { .. } | R::MapKeyNotFound
+        )
+    {
+        ctx.emit_once(err.code(), err.message(), err.range.clone());
+    }
 }
 
 /// Whether a container method call is exempt from the pure-context WS007: a
@@ -783,18 +792,17 @@ fn expr_has_direct_exec(
             let mut direct = false;
             let mut handled = false;
             if let Expr::FieldAccess { obj, field, .. } = callee.as_ref() {
-                let mutates = match scan_receiver_type(ctx, locals, obj) {
-                    Some(Type::Array(_)) => {
-                        crate::catalog::arrays::array_method(field).map(|m| m.mutates)
-                    }
-                    Some(Type::Map(_, _)) => {
-                        crate::catalog::maps::map_method(field).map(|m| m.mutates)
-                    }
+                let method = match scan_receiver_type(ctx, locals, obj) {
+                    Some(Type::Array(_)) => crate::catalog::arrays::array_method(field)
+                        .map(|m| (m.mutates, m.lowering.reads_purely(m.mutates))),
+                    Some(Type::Map(_, _)) => crate::catalog::maps::map_method(field)
+                        .map(|m| (m.mutates, m.lowering.reads_purely(m.mutates))),
                     _ => None,
                 };
-                if let Some(mutates) = mutates {
+                // A read that follows the container needs no exec chain.
+                if let Some((mutates, pure)) = method {
                     handled = true;
-                    if !container_call_exec_exempt(ctx, mutates, obj, args) {
+                    if !pure && !container_call_exec_exempt(ctx, mutates, obj, args) {
                         direct = true;
                     }
                 }
@@ -842,13 +850,9 @@ fn expr_has_direct_exec(
             }
             direct
         }
+        // An index read follows its container with no exec chain.
         Expr::IndexAccess { obj, index, .. } => {
-            let is_container = matches!(
-                scan_receiver_type(ctx, locals, obj),
-                Some(Type::Array(_) | Type::Map(_, _))
-            );
-            let mut direct = is_container && !index_access_is_const(ctx, e);
-            direct |= expr_has_direct_exec(ctx, obj, locals, edges);
+            let mut direct = expr_has_direct_exec(ctx, obj, locals, edges);
             direct |= expr_has_direct_exec(ctx, index, locals, edges);
             direct
         }
@@ -3033,29 +3037,11 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
             check_index_type(ctx, &ot, index);
             match &ot {
                 Type::Array(inner) => {
-                    if ctx.exec_mode() != ExecMode::Exec && !index_access_is_const(ctx, e) {
-                        ctx.emit(
-                            "WS007",
-                            format!(
-                                "array index read '{}[...]' outside an exec context",
-                                target_name(obj).unwrap_or("<expr>".into())
-                            ),
-                            range.clone(),
-                        );
-                    }
+                    report_const_index_miss(ctx, e);
                     inner.as_ref().clone()
                 }
                 Type::Map(_, v) => {
-                    if ctx.exec_mode() != ExecMode::Exec && !index_access_is_const(ctx, e) {
-                        ctx.emit(
-                            "WS007",
-                            format!(
-                                "map index read '{}[...]' outside an exec context",
-                                target_name(obj).unwrap_or("<expr>".into())
-                            ),
-                            range.clone(),
-                        );
-                    }
+                    report_const_index_miss(ctx, e);
                     v.as_ref().clone()
                 }
                 // `s[i]` is the single Unicode character at `i`, so it yields a
@@ -4212,6 +4198,7 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
                 // array index read is. A read on a `const` receiver is exempt, since that one
                 // should fold.
                 if ctx.exec_mode() != ExecMode::Exec
+                    && !method.lowering.reads_purely(method.mutates)
                     && !container_call_exec_exempt(ctx, method.mutates, obj, args)
                 {
                     ctx.emit(
@@ -4276,6 +4263,7 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
                 // `Exec_*` gate, so a pure-context call (mutation OR read) is
                 // rejected as WS007; a read on a `const` receiver is exempt.
                 if ctx.exec_mode() != ExecMode::Exec
+                    && !method.lowering.reads_purely(method.mutates)
                     && !container_call_exec_exempt(ctx, method.mutates, obj, args)
                 {
                     ctx.emit(

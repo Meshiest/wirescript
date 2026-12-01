@@ -674,23 +674,19 @@ fn const_container_length_folds_in_pure_context() {
     }
 }
 
-/// A `const`-receiver container read that cannot fold (a runtime key) has no
-/// pure-context form, since there is no exec chain to sequence the gate on, and
-/// is reported. Returning the receiver's own ref port would let the container
-/// reference stand in for the value with no diagnostic, because typecheck
-/// exempted the read (`container_call_exec_exempt`) expecting a fold.
+/// A `const`-receiver container read that cannot fold (a runtime key) reads
+/// the materialized container in pure context, on a trigger that fires on load
+/// and on a change to the key. Returning the receiver's own ref port would let
+/// the container reference stand in for the value with no diagnostic, because
+/// typecheck exempted the read (`container_call_exec_exempt`) expecting a fold.
 #[test]
-fn an_unfoldable_const_container_read_in_pure_context_is_reported() {
+fn an_unfoldable_const_container_read_in_pure_context_follows_its_key() {
     for src in [
         "const m = { \"a\": 1, \"b\": 2 }\nin k: string\nout o = m.get(k)",
         "const m = { \"a\": 1 }\nin k: string\nout o = m.has(k)",
         "const a = [1, 2, 3]\nin x: int\nout o = a.find(x)",
     ] {
-        let r = compile(src);
-        assert!(
-            !r.diagnostics.is_empty(),
-            "an unfoldable const container read in pure context must be reported:\n{src}"
-        );
+        let r = lowers_clean(src);
         assert!(
             !r.module.wires.iter().any(|w| {
                 matches!(w.source.port, WirePort::MapVarRef | WirePort::ArrayVarRef)
@@ -700,6 +696,20 @@ fn an_unfoldable_const_container_read_in_pure_context_is_reported() {
                         .is_some_and(|n| n.gate_class == crate::ir::gate_class::MICROCHIP_OUTPUT)
             }),
             "the container REFERENCE must not stand in for the value:\n{src}"
+        );
+        assert_eq!(
+            nodes_of(&r.module, crate::ir::gate_class::EVENT_LOADED).len(),
+            1,
+            "{src}"
+        );
+        assert_eq!(
+            nodes_of(&r.module, crate::ir::gate_class::CHANGE_DETECTOR_EXEC).len(),
+            1,
+            "the read re-runs when its key changes:\n{src}"
+        );
+        assert!(
+            nodes_of(&r.module, crate::ir::gate_class::CONTAINER_CHANGE_DETECTOR).is_empty(),
+            "a const container never changes, so nothing watches it:\n{src}"
         );
     }
 }

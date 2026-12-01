@@ -49,7 +49,7 @@ pub(super) fn storage_ref_target(ctx: &LowerCtx<'_>, e: &Expr) -> Option<NodeId>
         Binding::Var(v) => match v.storage {
             VarStorage::Var if explicit && !matches!(v.inner_type, Type::Ref(_)) => Some(v.node_id),
             VarStorage::Array | VarStorage::Map => Some(v.node_id),
-            VarStorage::Var | VarStorage::Buffer => None,
+            VarStorage::Var | VarStorage::Buffer | VarStorage::Cell => None,
         },
         _ => None,
     }

@@ -369,9 +369,13 @@ unverified, so prefer the lettered form with them.
 
 ## Array Methods (Exec)
 
-Methods on an `array` variable. All run in exec context (they lower to ArrayVar
-exec gates), so call them inside `on` handlers / mods. Declare arrays with
-`var name: T[]` (see [statements](statements.md)).
+Methods on an `array` variable. They lower to ArrayVar exec gates, so a method
+that changes the array runs in exec context, inside `on` handlers / mods. A read
+that changes nothing and takes no other array (`get`, `length`, `find`, `sum`,
+`min`, `max`, `average`, `join`) also works outside a handler, on a trigger that
+follows the array (see
+[Container Reads Outside a Handler](exec-context.md#container-reads-outside-a-handler)).
+Declare arrays with `var name: T[]` (see [statements](statements.md)).
 
 The element type can be a **record** (`var pts: Point[]`): the array is stored as
 one parallel array per field and each method fans out. `sort`/`shuffle`, the
@@ -1962,7 +1966,8 @@ on tick {
 }
 ```
 
-Methods (exec context, like array methods): `set(key, value)`, `get(key)`,
+Methods (exec context, like array methods; `get`, `has` and `length` also read
+outside a handler): `set(key, value)`, `get(key)`,
 `has(key)`, `remove(key)`, `clear()`, `copyFrom(otherMap)`, `length()`,
 `keys(destArray, includeDead?)`, `values(destArray)`.
 

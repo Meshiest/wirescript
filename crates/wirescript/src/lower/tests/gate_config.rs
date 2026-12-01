@@ -1566,12 +1566,25 @@ fn any_annotation_warns_but_storage_and_probe_do_not() {
             .any(|z| z.code == "WS032"),
         "Opaque() value must not warn"
     );
-    // storage `any` holds a WireValue: neither an error nor a warning
+    // `any` storage holds WireValues (a plain var in a one-element array):
+    // neither an error nor a warning
+    for src in [
+        "var v: any = 0\n",
+        "var v: any[]\n",
+        "var m: Map<int, any>\n",
+    ] {
+        assert!(
+            !diags(src)
+                .iter()
+                .any(|z| z.code == "WS025" || z.code == "WS032"),
+            "`{src}` is allowed and does not warn"
+        );
+    }
+    // a buffer holds one kind of value: an error, with no warning on top
+    let buffer = diags("buffer b: any = 0\n");
     assert!(
-        !diags("var v: any = 0\n")
-            .iter()
-            .any(|z| z.code == "WS025" || z.code == "WS032"),
-        "storage any is allowed and does not warn"
+        buffer.iter().any(|z| z.code == "WS025") && !buffer.iter().any(|z| z.code == "WS032"),
+        "an `any` buffer is WS025 only, got {buffer:?}"
     );
 }
 

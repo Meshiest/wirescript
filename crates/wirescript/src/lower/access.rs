@@ -203,13 +203,31 @@ pub(super) fn binding_to_port(
                 let get_id = chain_var_get(ctx, var_rec, exec, range, props, Some("get rec_field"));
                 return Some(get_id.port(WirePort::Value));
             }
-            Some(var_rec.node_id.port(WirePort::Value))
+            Some(pure_var_value(ctx, var_rec, range))
         }
         // Reading an output's value (a namespaced `L.count`) sources its
         // rerouter. Writes go through `lookup_output`/`emit`, never here.
         Binding::Output(out) => Some(out.node_id.port(WirePort::RerOutput)),
         Binding::Record(_) | Binding::Chip(_) | Binding::Namespace(_) => None,
     }
+}
+
+/// The value of the var `var_rec` with no exec chain: its gate's `Value`
+/// output. An `any` var's cell has none, so it is read on a trigger that
+/// follows it, as a container read is.
+pub(super) fn pure_var_value(
+    ctx: &mut LowerCtx<'_>,
+    var_rec: &VarRecord,
+    range: &SourceRange,
+) -> PortRef {
+    if var_rec.storage != VarStorage::Cell {
+        return var_rec.node_id.port(WirePort::Value);
+    }
+    let cell = var_rec.node_id.port(WirePort::ArrayVarRef);
+    let trigger = pure_read_trigger(ctx, cell, &[], range);
+    let get = chain_cell_op(ctx, trigger, var_rec, None, range, Some("any var read"));
+    ctx.current_exec = None;
+    get.port(WirePort::Value)
 }
 
 /// The caller-side field->port record for a call that lowered to a MULTI-output
@@ -840,7 +858,7 @@ pub(super) fn lower_field_access(
         if (field == "Value" || field == "prev")
             && let Some(var_rec) = ctx.lookup_var(name).cloned()
         {
-            return var_rec.node_id.port(WirePort::Value);
+            return pure_var_value(ctx, &var_rec, range);
         }
         // Gate output port access: `input.Forward` resolves to the named
         // port on the gate node the local refers to.
@@ -1022,13 +1040,18 @@ pub(super) fn lower_index_access(
     // container (`lower_expr` reports one with a runtime element).
     if let Expr::Array { .. } = obj
         && let Type::Array(elem) = unwrap_ref(&ctx.type_of(obj))
-        && ctx.current_exec.is_some()
     {
         let array_ref = lower_expr(ctx, obj);
         if is_placeholder_port(ctx, array_ref) {
             return array_ref;
         }
-        if let Some(port) = array_get(ctx, array_ref, *elem, index, range) {
+        let read = |ctx: &mut LowerCtx<'_>| array_get(ctx, array_ref, *elem, index, range);
+        let port = if ctx.current_exec.is_some() {
+            read(ctx)
+        } else {
+            pure_container_read(ctx, array_ref, &[index], range, read)
+        };
+        if let Some(port) = port {
             return port;
         }
     }
@@ -1090,11 +1113,26 @@ fn lower_index_access_runtime(
     index: &Expr,
     range: &SourceRange,
 ) -> Option<PortRef> {
-    ctx.current_exec?;
     let kind = ctx.container_kind(obj)?;
     let ContainerSource::Ref(container) = container_ref(ctx, obj, &kind)? else {
         return None;
     };
+    if ctx.current_exec.is_none() {
+        return pure_container_read(ctx, container, &[index], range, |ctx| {
+            index_read(ctx, container, kind, index, range)
+        });
+    }
+    index_read(ctx, container, kind, index, range)
+}
+
+/// `container[index]` on the current exec chain.
+fn index_read(
+    ctx: &mut LowerCtx<'_>,
+    container: PortRef,
+    kind: ContainerKind,
+    index: &Expr,
+    range: &SourceRange,
+) -> Option<PortRef> {
     // Map subscript `m[k]` is a MapVar_Get (as `m.get(k)`) read at its Value.
     // The Key/Value ports carry the map's concrete types; see
     // `lower_map_method` on why an `any` Key bakes a bad default.
@@ -1252,8 +1290,16 @@ pub(super) fn column_exec_op(
     ret: WirePort,
     note: Option<&'static str>,
 ) -> PortRef {
-    let Some(exec_in) = ctx.current_exec else {
-        return synthesise_unsupported_range(ctx, cols.read(), range);
+    // A get with no exec chain (a record column read outside a handler) runs
+    // on a trigger that follows the column, as `pure_container_read` does.
+    let pure = ctx.current_exec.is_none() && gate_class == cols.get().0;
+    let exec_in = match ctx.current_exec {
+        Some(exec) => exec,
+        None if pure => {
+            let keys: Vec<PortRef> = extra_in.iter().map(|&(_, _, src)| src).collect();
+            pure_read_trigger(ctx, container, &keys, range)
+        }
+        None => return synthesise_unsupported_range(ctx, cols.read(), range),
     };
     let (ref_port, ref_type) = cols.ref_port();
     let mut inputs = vec![
@@ -1276,7 +1322,164 @@ pub(super) fn column_exec_op(
         note,
         ..Default::default()
     };
-    chain_gate(ctx, opts, exec_in, &wired).port(ret)
+    let out = chain_gate(ctx, opts, exec_in, &wired).port(ret);
+    if pure {
+        ctx.current_exec = None;
+    }
+    out
+}
+
+/// A read of `container` with no exec chain, as a value that follows the
+/// container. `keys` (its index, key or other arguments) are lowered first,
+/// with no chain, so a read nested in one gets a trigger of its own. `read`
+/// then builds the read's gate on an exec that fires when the grid loads, on
+/// the update after every change to the container, and on every change to a
+/// key that is not constant. The gate's outputs hold its last result, so the
+/// value trails a write to the container by one update.
+pub(super) fn pure_container_read<R>(
+    ctx: &mut LowerCtx<'_>,
+    container: PortRef,
+    keys: &[&Expr],
+    range: &SourceRange,
+    read: impl FnOnce(&mut LowerCtx<'_>) -> R,
+) -> R {
+    debug_assert!(
+        ctx.current_exec.is_none(),
+        "a pure read runs with no exec chain"
+    );
+    let ports: Vec<PortRef> = keys.iter().map(|k| lower_expr(ctx, k)).collect();
+    let trigger = pure_read_trigger(ctx, container, &ports, range);
+    let addrs: Vec<usize> = keys.iter().map(|k| std::ptr::from_ref(*k).addr()).collect();
+    for (&addr, &port) in addrs.iter().zip(&ports) {
+        ctx.prelowered.insert(addr, port);
+    }
+    ctx.current_exec = Some(trigger);
+    let out = read(ctx);
+    ctx.current_exec = None;
+    for addr in addrs {
+        ctx.prelowered.remove(&addr);
+    }
+    out
+}
+
+/// The exec that re-runs a read of `container` at already lowered `keys`
+/// with no exec chain: loading, the update after the container changes, or a
+/// change to a key that is not a literal.
+fn pure_read_trigger(
+    ctx: &mut LowerCtx<'_>,
+    container: PortRef,
+    keys: &[PortRef],
+    range: &SourceRange,
+) -> PortRef {
+    let mut trigger = container_read_trigger(ctx, container, range);
+    for &key in keys {
+        let literal = ctx
+            .builder
+            .module
+            .nodes
+            .get(&key.node_id)
+            .is_some_and(|n| n.gate_class == gc::LITERAL);
+        if !literal {
+            trigger = key_read_trigger(ctx, trigger, key, range);
+        }
+    }
+    trigger
+}
+
+/// The trigger `kind`, built by `build` unless this scope already has it.
+fn cached_trigger(
+    ctx: &mut LowerCtx<'_>,
+    kind: PureTrigger,
+    build: impl FnOnce(&mut LowerCtx<'_>) -> PortRef,
+) -> PortRef {
+    let key = (kind, ctx.builder.current_scope_id);
+    if let Some(&trigger) = ctx.pure_read_triggers.get(&key) {
+        return trigger;
+    }
+    let trigger = build(ctx);
+    ctx.pure_read_triggers.insert(key, trigger);
+    trigger
+}
+
+/// `trigger`, or a change to the value on `key`.
+fn key_read_trigger(
+    ctx: &mut LowerCtx<'_>,
+    trigger: PortRef,
+    key: PortRef,
+    range: &SourceRange,
+) -> PortRef {
+    cached_trigger(ctx, PureTrigger::Key(trigger, key), |ctx| {
+        let change = ctx.add_gate(AddNodeOpts {
+            gate_class: gc::CHANGE_DETECTOR_EXEC,
+            source_range: range.clone(),
+            ports: GateIO {
+                inputs: vec![PortSpec::new(WirePort::Input.sym(), Type::Any)],
+                outputs: vec![PortSpec::exec(WirePort::OnChanged.sym())],
+            },
+            note: Some("read key change"),
+            ..Default::default()
+        });
+        ctx.connect(key, change.port(WirePort::Input));
+        exec_union(ctx, trigger, change.port(WirePort::OnChanged), range)
+    })
+}
+
+/// The exec that re-runs a pure read of `container`: the grid loading, or the
+/// update after the container changes.
+fn container_read_trigger(
+    ctx: &mut LowerCtx<'_>,
+    container: PortRef,
+    range: &SourceRange,
+) -> PortRef {
+    let loaded = cached_trigger(ctx, PureTrigger::Loaded, |ctx| {
+        let loaded = ctx.add_event(AddNodeOpts {
+            gate_class: gc::EVENT_LOADED,
+            source_range: range.clone(),
+            ports: GateIO {
+                inputs: vec![],
+                outputs: vec![PortSpec::exec(WirePort::ExecOut.sym())],
+            },
+            ..Default::default()
+        });
+        loaded.port(WirePort::ExecOut)
+    });
+    // A container nothing writes (an array literal, a `const`) never changes.
+    if is_immutable_container(ctx, container.node_id) {
+        return loaded;
+    }
+    cached_trigger(ctx, PureTrigger::Container(container), |ctx| {
+        let watch = ctx.add_gate(AddNodeOpts {
+            gate_class: gc::CONTAINER_CHANGE_DETECTOR,
+            source_range: range.clone(),
+            ports: GateIO {
+                inputs: vec![PortSpec::new(WirePort::ContainerRef.sym(), Type::Any)],
+                outputs: vec![PortSpec::exec(WirePort::OnChanged.sym())],
+            },
+            note: Some("container read trigger"),
+            ..Default::default()
+        });
+        ctx.connect(container, watch.port(WirePort::ContainerRef));
+        exec_union(ctx, loaded, watch.port(WirePort::OnChanged), range)
+    })
+}
+
+/// An `Exec_Union` firing on either `a` or `b`.
+fn exec_union(ctx: &mut LowerCtx<'_>, a: PortRef, b: PortRef, range: &SourceRange) -> PortRef {
+    let union = ctx.add_gate(AddNodeOpts {
+        gate_class: gc::UNION,
+        source_range: range.clone(),
+        ports: GateIO {
+            inputs: vec![
+                PortSpec::exec(WirePort::ExecA.sym()),
+                PortSpec::exec(WirePort::ExecB.sym()),
+            ],
+            outputs: vec![PortSpec::exec(WirePort::ExecOut.sym())],
+        },
+        ..Default::default()
+    });
+    ctx.connect(a, union.port(WirePort::ExecA));
+    ctx.connect(b, union.port(WirePort::ExecB));
+    union.port(WirePort::ExecOut)
 }
 
 /// [`column_exec_op`] on an array.
@@ -1528,7 +1731,7 @@ pub(super) fn record_set_walk(
 /// `c[p].f1.f2...`: read a field of a record container's entry. A scalar leaf
 /// yields its column's `Value`; a nested record reads every leaf into
 /// `pending_inline_record` and returns its first leaf port. `None` unless the
-/// path resolves and there is an exec context.
+/// path resolves. With no exec chain, each column read follows its column.
 pub(super) fn lower_record_field_path(
     ctx: &mut LowerCtx<'_>,
     cols: Columns,
@@ -1541,7 +1744,6 @@ pub(super) fn lower_record_field_path(
     }
     let fields = resolve_record_columns(ctx, cols, base)?;
     let binding = navigate_record_fields(&fields, &path)?.clone();
-    ctx.current_exec?;
     let position_port = lower_expr(ctx, position);
     match binding {
         Binding::Var(v) if v.storage == cols.storage() => {
@@ -1558,8 +1760,7 @@ pub(super) fn lower_record_field_path(
 }
 
 /// `pts[i].inner` / `m[k].inner` as a record VALUE: a record-container field
-/// path landing on a nested record. `None` otherwise, or with no exec context
-/// to read on.
+/// path landing on a nested record. `None` otherwise.
 pub(super) fn lower_record_field_path_value(
     ctx: &mut LowerCtx<'_>,
     cols: Columns,
@@ -1574,7 +1775,6 @@ pub(super) fn lower_record_field_path_value(
     let Binding::Record(sub) = navigate_record_fields(&fields, &path)?.clone() else {
         return None;
     };
-    ctx.current_exec?;
     let position_port = lower_expr(ctx, position);
     Some(record_column_read(ctx, cols, &sub, position_port, range))
 }
@@ -1912,7 +2112,6 @@ pub(super) fn lower_record_map_key_value(
 ) -> Option<Fields> {
     let (base, key) = record_map_key_source(expr)?;
     let fields = resolve_record_columns(ctx, Columns::Map, base)?;
-    ctx.current_exec?;
     let key_port = lower_expr(ctx, key);
     Some(record_column_read(
         ctx,
@@ -2154,7 +2353,7 @@ fn element_fields(ctx: &mut LowerCtx<'_>, columns: &Fields, value: &Expr) -> Opt
 
 /// `pts[i]` as a record value: every parallel field array read at the shared
 /// index into a `Binding::Record` of `Local` ports, recursing nested records.
-/// `None` if `base` is not a record array or there is no exec context.
+/// `None` if `base` is not a record array.
 pub(super) fn lower_record_array_index_value(
     ctx: &mut LowerCtx<'_>,
     base: &Expr,
@@ -2162,7 +2361,6 @@ pub(super) fn lower_record_array_index_value(
     range: &SourceRange,
 ) -> Option<Fields> {
     let fields = resolve_record_columns(ctx, Columns::Array, base)?;
-    ctx.current_exec?;
     let index_port = lower_expr(ctx, index);
     Some(record_column_read(
         ctx,
@@ -2554,13 +2752,9 @@ fn lower_container_method_inner(
         let src = lower_expr(ctx, exec_expr);
         ctx.current_exec = Some(src);
     }
-    // An array op with no exec chain has nothing to run on; a map op reports
-    // that itself (`map_exec_op`).
-    if matches!(kind, ContainerKind::Array { .. }) && ctx.current_exec.is_none() {
-        return synthesise_unsupported(ctx, e);
-    }
     let specs = match lowering {
         Lowering::Generic { args: specs, .. } => *specs,
+        Lowering::Custom if ctx.current_exec.is_none() => return synthesise_unsupported(ctx, e),
         Lowering::Custom => {
             return match method {
                 "sortMultiple" => lower_sort_multiple(ctx, recv, args, range),
@@ -2571,10 +2765,48 @@ fn lower_container_method_inner(
     let Some(bound) = bind_method_args(specs, args) else {
         return synthesise_unsupported(ctx, e);
     };
+    if ctx.current_exec.is_none() {
+        // A read whose arguments are all values follows the container on a
+        // trigger of its own. Anything else has nothing to run on; a map op
+        // reports that itself (`map_exec_op`).
+        if lowering.reads_purely(mutates) {
+            let keys: Vec<&Expr> = bound.iter().map(|&(_, x)| x).collect();
+            return pure_container_read(ctx, recv, &keys, range, |ctx| {
+                lower_bound_method(
+                    ctx, recv, kind, method, gate, lowering, specs, &bound, range,
+                )
+            });
+        }
+        if matches!(kind, ContainerKind::Array { .. }) {
+            return synthesise_unsupported(ctx, e);
+        }
+    }
+    lower_bound_method(
+        ctx, recv, kind, method, gate, lowering, specs, &bound, range,
+    )
+}
+
+/// A `Generic` container method on `recv` with its arguments `bound`, on the
+/// current exec chain.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "the method's table entry and its bound arguments, unpacked"
+)]
+fn lower_bound_method(
+    ctx: &mut LowerCtx<'_>,
+    recv: PortRef,
+    kind: &ContainerKind,
+    method: &str,
+    gate: &'static str,
+    lowering: &Lowering,
+    specs: &[MethodArg],
+    bound: &[(usize, &Expr)],
+    range: &SourceRange,
+) -> PortRef {
     let mut inputs: Vec<(WirePort, PortRef)> = Vec::new();
     // Container arguments resolve to their refs first, so an unresolved one
     // reports before any value is lowered.
-    for &(i, arg) in &bound {
+    for &(i, arg) in bound {
         let spec = &specs[i];
         let resolved = match spec.kind {
             ArgKind::Value(_) => continue,

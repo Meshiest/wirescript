@@ -22,7 +22,8 @@ use crate::lower::stmt::{branch_record_fields, set_scalar_var, value_record_fiel
 fn kind(storage: VarStorage) -> Option<Kind> {
     match storage {
         VarStorage::Var => Some(Kind::Var),
-        VarStorage::Array => Some(Kind::Array),
+        // An `any` var's cell is a one-element array.
+        VarStorage::Array | VarStorage::Cell => Some(Kind::Array),
         VarStorage::Map => Some(Kind::Map),
         VarStorage::Buffer => None,
     }

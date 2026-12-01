@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.11
+
+- Wirescript 2.6.0: array and map reads work outside handlers, and a `var`
+  typed `any` holds a value of any kind.
+
 ## 0.1.10
 
 - Wirescript 2.5.0: `@display` pixel screens and `@seat` seats, with

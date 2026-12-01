@@ -694,10 +694,10 @@ fn labels_prefabs_and_event_params_are_checked() {
     check_rows(rows);
 }
 
-/// Exec-only work in a pure position is WS007: a runtime array/map read, or
-/// a pure call of a mod whose inlined body touches a container (reported at
-/// the call site). A compile-time index into a compile-time container emits
-/// no gate, so it is not WS007.
+/// Exec-only work in a pure position is WS007: an exec gate with no trigger,
+/// or a pure call of a mod whose inlined body writes a container (reported at
+/// the call site). A container read is not: it runs on a trigger that follows
+/// the container.
 #[test]
 fn exec_only_work_in_a_pure_position_is_ws007() {
     const WS007: &[Want] = &[Has("WS007")];
@@ -706,28 +706,28 @@ fn exec_only_work_in_a_pure_position_is_ws007() {
             // An exec gate samples where the chain reaches it; in pure position it
             // would lower to a placeholder reading a default for every control.
             ("GetInputs in pure position", "in pl: character\nlet inp = pl.GetInputs()".into(), WS007),
-            ("a map index read outside exec", "var m: Map<int, int>\nlet x = m[1]".into(), WS007),
+            // A container read follows the container on a trigger of its own.
+            ("a map index read outside exec", "var m: Map<int, int>\nlet x = m[1]".into(), &[NoErrors]),
             ("a const index into a const array", "const t = [10, 20]\nconst z = t[1]".into(), &[Lacks("WS007")]),
             // Only the WS007 half: a bare `const`-bound map literal is a separate
             // WS026 error, so this shape never reaches emit.
             ("a const index into a const map", "const m = { :k => 5 }\nconst z = m[:k]".into(), &[Lacks("WS007")]),
-            // A `const` receiver does not make a runtime index compile-time.
-            ("a runtime index into a const array", "const t = [10, 20]\nvar someVar: int\nlet x = t[someVar]".into(), WS007),
-            ("a const index into a runtime array", "var runtimeArr: int[]\nlet x = runtimeArr[1]".into(), WS007),
+            ("a runtime index into a const array", "const t = [10, 20]\nvar someVar: int\nlet x = t[someVar]".into(), &[NoErrors]),
+            ("a const index into a runtime array", "var runtimeArr: int[]\nlet x = runtimeArr[1]".into(), &[NoErrors]),
             // A `const` param's value in its own body is a placeholder zero seeded
-            // before any call site exists; folding `t[m]` with it would suppress
-            // WS007 for an index that is unknown here. The anon `chip {}` puts the
-            // statements in pure context so WS007 is reachable at all.
-            ("a const index from a const param's placeholder", "mod f(m: const int) {\n  chip {\n    const t = [10, 20]\n    const z = t[m]\n  }\n}\nin go: exec\non go { f(1) }".into(), WS007),
+            // before any call site exists, so `t[m]` must not report a miss with
+            // it: each call folds the read with its own `m`.
+            ("a const index from a const param's placeholder", "mod f(m: const int) {\n  chip {\n    const t = [10, 20]\n    const z = t[m]\n  }\n}\nin go: exec\non go { f(1) }".into(), &[NoErrors]),
             // Assigning a scalar `let` checked clean and emitted no gate.
             ("an assignment to a scalar let", "in start: exec\nvar x: int = 3\nlet y = x + 1\non start { y = 5 }".into(), WS007),
             ("an array let stays writable through its methods", "in start: exec\nvar xs: int[] = []\nlet ys = xs\non start { ys.push(1) }".into(), &[NoErrors]),
-            ("a pure call of a map-reading mod", format!("var m: Map<int, string>\nin go: exec\non go {{ m.set(1, \"x\") }}\n{tag}\nout bad = tag(1)"), WS007),
+            ("a pure call of a map-reading mod", format!("var m: Map<int, string>\nin go: exec\non go {{ m.set(1, \"x\") }}\n{tag}\nout ok = tag(1)"), &[NoErrors]),
             ("the same mod called from a handler", format!("var m: Map<int, string>\nvar res: string\n{tag}\nin go: exec\non go {{ m.set(1, \"x\"); res = tag(1) }}"), &[NoErrors]),
             ("an uncalled map-reading mod", format!("var m: Map<int, string>\nin go: exec\non go {{ m.set(1, \"x\") }}\n{tag}"), &[NoErrors]),
             ("a pure arithmetic mod called from pure", "mod dbl(k: int) -> int { return k * 2 }\nout good = dbl(21)".into(), &[NoErrors]),
-            ("a pure call of a transitively map-reading mod", "var m: Map<int, string>\nin go: exec\non go { m.set(1, \"x\") }\nmod inner(k: int) -> string { let v = m.get(k); return v.Value }\nmod outer(k: int) -> string { return inner(k) }\nout bad = outer(1)".into(), WS007),
-            ("a pure call of a subscript-reading mod", "var m: Map<int, string>\nin go: exec\non go { m.set(1, \"x\") }\nmod tag(k: int) -> string { return m[k] }\nout bad = tag(1)".into(), WS007),
+            ("a pure call of a transitively map-reading mod", "var m: Map<int, string>\nin go: exec\non go { m.set(1, \"x\") }\nmod inner(k: int) -> string { let v = m.get(k); return v.Value }\nmod outer(k: int) -> string { return inner(k) }\nout ok = outer(1)".into(), &[NoErrors]),
+            ("a pure call of a subscript-reading mod", "var m: Map<int, string>\nin go: exec\non go { m.set(1, \"x\") }\nmod tag(k: int) -> string { return m[k] }\nout ok = tag(1)".into(), &[NoErrors]),
+            ("a pure call of a map-writing mod", "var m: Map<int, string>\nmod put(k: int) -> int { m.set(k, \"x\")\n return k }\nout bad = put(1)".into(), WS007),
             // `exec = <trigger>` supplies the exec context the pure call lacks.
             ("a pure call with an `exec =` override", format!("var m: Map<int, string>\nin go: exec\n{tag}\nout bad = tag(1, exec = go)"), &[Lacks("WS007")]),
             // `sort` is an array method name, but this is a pure self mod on a record.
@@ -1467,22 +1467,83 @@ fn storage_signals_and_triggers_are_checked() {
     let bad_buf: &[Want] = &[Has("WS003")];
     let good_buf: &[Want] = &[Lacks("WS003"), NoErrors];
     let rows: &[(&str, String, &[Want])] = &[
-        // A var holds a `WireValue` already, and an `any` array or map stores
-        // `WireValue` elements (the game's Any Value).
+        // An `any` array or map stores `WireValue` elements (the game's Any
+        // Value), and a plain `any` var is a one-element `any[]`. A buffer, a
+        // field of a record or tuple var and an enum payload slot are each a
+        // plain var gate, which holds one kind of value.
         ("an `any` var", "var foo: any = 0".into(), OK),
         ("a static `any` var", "static var foo: any = 0".into(), OK),
+        (
+            "an `any` var holding a container",
+            "var foo: any = [1, 2]".into(),
+            &[Has("WS003")],
+        ),
         (
             "an `any` array",
             "var arr: any[] = [1, \"two\", 3.5]".into(),
             OK,
         ),
-        ("an `any` buffer", "buffer buf: any = 0".into(), OK),
+        (
+            "an `any` buffer",
+            "buffer buf: any = 0".into(),
+            &[Has("WS025")],
+        ),
         (
             "a handler-local `any` var",
             "in t: exec\non t { var foo: any = 0 }".into(),
             OK,
         ),
         ("an `any`-valued map", "var m: Map<string, any>".into(), OK),
+        (
+            "an `any` record field",
+            "var r: { a: any }".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "a nested `any` record field",
+            "var r: { a: int, b: { c: any } }".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "an `any` tuple element",
+            "var t: (any, int)".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "an `any` enum payload",
+            "enum E { Empty, Some(any) }".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "a named `any` enum payload",
+            "enum E { Empty, Named { v: any } }".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "an `Option<any>`",
+            "var o: Option<any>".into(),
+            &[Has("WS025")],
+        ),
+        (
+            "an `any` field in a record array",
+            "type Box = { a: any, b: int }\nvar bs: Box[]".into(),
+            OK,
+        ),
+        (
+            "an `any` field in a record map",
+            "type Box = { a: any, b: int }\nvar m: Map<int, Box>".into(),
+            OK,
+        ),
+        (
+            "an `any[]` record field",
+            "var r: { xs: any[], n: int }".into(),
+            OK,
+        ),
+        (
+            "a generic enum payload",
+            "enum E<T> { Empty, Some(T) }".into(),
+            OK,
+        ),
         (
             "an `any` map key",
             "var m: Map<any, int>".into(),
