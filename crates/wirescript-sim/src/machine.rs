@@ -102,7 +102,8 @@ struct SpawnedCopy {
     ends_at: Option<f64>,
 }
 
-/// Where spawned copies' entity ids start, clear of the world's ids.
+/// Where spawned copies' entity ids start, clear of the world's ids. The
+/// pasted grid itself is this id; copies count up from the next one.
 const SPAWN_OBJECTS: u64 = 1 << 52;
 
 /// The most gates spawning may grow a run to before it is called runaway.
@@ -131,6 +132,8 @@ const MAX_QUEUE_RECORDS: usize = 256;
 struct Send {
     name: String,
     global: bool,
+    /// The object a targeted send addresses (`None` for an untargeted one).
+    target: Option<Value>,
     data: Vec<Option<Value>>,
 }
 
@@ -778,7 +781,15 @@ impl Machine {
                     }
                 }
                 if let Some(o) = self.graph.gate(g).output("ExecOut") {
-                    self.fire_chain(g, o)?;
+                    // Each delivery starts with its Unions unpassed: a receiver
+                    // two sends reach on one tick runs past an `if` that
+                    // rejoins both times (race refs probe, 5/5 in game).
+                    // Roots after it on the tick still see what it passed.
+                    let tick_frame = std::mem::take(&mut self.unions_passed[0]);
+                    let result = self.fire_chain(g, o);
+                    let passed = std::mem::replace(&mut self.unions_passed[0], tick_frame);
+                    self.unions_passed[0].extend(passed);
+                    result?;
                 }
                 Ok(())
             }
@@ -1101,6 +1112,7 @@ impl Machine {
                 });
             }
             Op::ArrayVar | Op::MapVar | Op::FunctionDefinition => return Ok(Some(Value::Ref(g))),
+            Op::ReadBrickGrid => return Ok(Some(Value::Object(self.grid_entity(g)))),
             Op::Unsupported if !gate.inputs.iter().any(|i| i.exec_pin) => {
                 let e = self.error(
                     g,
@@ -1502,18 +1514,21 @@ impl Machine {
             Op::SendEvent { global } => {
                 let gate = self.graph.gate(g);
                 let name = gate.field_str("EventName").unwrap_or_default();
-                if self.read_named(g, "Target")?.is_some_and(|t| t != Value::Object(0)) {
-                    return Err(self.error(g, "a targeted custom event needs a scripted world"));
-                }
+                // An unwired Target is an untargeted send; a wired one
+                // addresses that object, and a null one reaches nobody.
+                let target = match gate.input("Target") {
+                    Some(i) if gate.inputs[i as usize].source.is_some() => {
+                        Some(self.read_named(g, "Target")?.unwrap_or(Value::Object(0)))
+                    }
+                    _ => None,
+                };
                 let mut data = Vec::with_capacity(8);
                 for k in 1..=8 {
                     data.push(self.read_named(g, &format!("DataIn{k}"))?);
                 }
-                if self.outbox.iter().any(|(s, _)| *s == g) {
-                    // One send gate fired again on the same tick: the game caps it.
-                } else {
-                    self.outbox.push((g, Send { name, global, data }));
-                }
+                // Every firing sends: one gate in a `for` reached 8 distinct
+                // targets in one tick (2R1B probe P4, 8/8).
+                self.outbox.push((g, Send { name, global, target, data }));
             }
             Op::BufferTicks | Op::BufferSeconds => {
                 let countdown = self.countdown(g, true);
@@ -1684,6 +1699,21 @@ impl Machine {
             self.fill_array(g, &port, items)?;
         }
         Ok(result.fire.and_then(|f| self.graph.gate(g).output(&f)))
+    }
+
+    /// The entity of the build gate `g` sits in: the innermost spawned copy
+    /// holding it, or `SPAWN_OBJECTS` for the pasted grid.
+    fn grid_entity(&self, g: GateId) -> u64 {
+        let mut best: Option<&SpawnedCopy> = None;
+        for s in &self.state {
+            let State::Spawner(copies) = s else { continue };
+            for c in copies {
+                if c.gates.contains(&g) && best.is_none_or(|b| c.gates.len() < b.gates.len()) {
+                    best = Some(c);
+                }
+            }
+        }
+        best.map_or(SPAWN_OBJECTS, |c| c.entity)
     }
 
     /// Destroy the spawned copy whose entity is `id`, wherever it came from;
@@ -1978,8 +2008,17 @@ impl Machine {
                 continue;
             };
             for &r in &receivers.clone() {
-                let global = matches!(self.graph.gate(r).op, Op::EventCustom { global: true });
-                if global == send.global {
+                let gate = self.graph.gate(r);
+                let global = matches!(gate.op, Op::EventCustom { global: true });
+                // An object receiver hears only sends targeted at the build it
+                // sits in; any other receiver hears only untargeted sends.
+                let object = gate.field_bool("bIsObjectEvent") == Some(true);
+                let reaches = match &send.target {
+                    None => !object,
+                    Some(Value::Object(t)) => object && *t != 0 && self.grid_entity(r) == *t,
+                    Some(_) => false,
+                };
+                if global == send.global && reaches {
                     self.late_events.push_back((r, Activation::Event(send.data.clone())));
                 }
             }

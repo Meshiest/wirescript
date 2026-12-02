@@ -90,6 +90,9 @@ pub enum Op {
     PrefabSpawner,
     /// Destroys the spawned copy its `Entity` names.
     DestroyPrefab,
+    /// The build its gate sits in: the spawned copy holding it, or the
+    /// pasted grid.
+    ReadBrickGrid,
     /// A gate of a destroyed copy: it does nothing.
     Dead,
     /// A Text Decal: it keeps the `Text` wired into it, which a display's
@@ -206,6 +209,7 @@ impl Op {
             "Exec_PrefabSpawner" => Self::PrefabSpawner,
             "TextDisplay" => Self::TextDisplay,
             "Exec_Entity_DestroySpawnedPrefab" => Self::DestroyPrefab,
+            "Internal_ReadBrickGrid" => Self::ReadBrickGrid,
             "Internal_InputSplitter"
             | "Internal_Seat"
             | "Expr_Gamemode_IsBuilderTeam"

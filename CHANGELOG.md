@@ -1,5 +1,14 @@
 # Wirescript Changelog
 
+## 2.6.1
+
+### Simulator
+
+- Targeted custom events: `entity.SendCustomEvent(...)` reaches only the `isObject = true` receivers in that spawned copy or grid, and an untargeted send reaches only the others. `ReadBrickGrid()` gives the build its gate sits in.
+- A custom event delivered twice to one receiver on the same tick runs both deliveries in full; the second used to stop where an `if` rejoined.
+- A send gate fired several times in one tick, as in a `for`, sends every time instead of once.
+- An unwired operand of `max`, `min`, `clamp` and the other extended math gates reads 0 (`max(t, 0)`), and `Replace` with its limits at their defaults replaces every match.
+
 ## 2.6.0
 
 ### Container reads and `any` vars

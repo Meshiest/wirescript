@@ -986,19 +986,26 @@ fn string_find(s: Option<&Value>, needle: Option<&Value>) -> Option<Value> {
 /// Certified: an empty search string leaves `s` unchanged (Rust's
 /// `str::replace("", x)` inserts `x` everywhere). Probes had at most one
 /// match, so replace-first vs replace-all is unknown: two or more refuse.
+/// `limits` is the gate's (MaxReplacements, Start). The table probed one
+/// match; with both limits at their defaults the simulator replaces every
+/// match, as race's `test_lib.ws` measured in game (`sanitizeName("a<b<c")`
+/// is `"a&lt;b&lt;c"`).
 fn string_replace(
     s: Option<&Value>,
     search: Option<&Value>,
     repl: Option<&Value>,
+    limits: (Option<&Value>, Option<&Value>),
     mode: Mode,
 ) -> Option<Value> {
     let (s, search, repl) = (ascii_str(s?)?, ascii_str(search?)?, ascii_str(repl?)?);
     if search.is_empty() {
         return string_result_ok(s, mode);
     }
-    if s.matches(search).count() >= 2 {
+    let default_limits = limits.0.is_none_or(|m| as_int(Some(m)).is_some_and(|m| m <= 0))
+        && limits.1.is_none_or(|v| as_int(Some(v)) == Some(0));
+    if s.matches(search).count() >= 2 && !(mode == Mode::Sim && default_limits) {
         return None;
-    } // replace-first vs -all unprobed
+    }
     string_result_ok(&s.replace(search, repl), mode)
 }
 /// Certified: whitespace-trimmed, strict-integer-only text parses; anything
@@ -1515,12 +1522,20 @@ fn eval_in(gate_class: &str, inputs: &[Option<Value>], mode: Mode) -> Option<Val
     // Certified: an unwired input reads 0. The constructors' laws take floats,
     // so the simulator hands them 0.0 for one.
     let zero_filled: Vec<Option<Value>>;
+    // The extended-math laws take numbers, so the simulator hands them an
+    // integer 0 for one (`max(t, 0)` with the 0 folded away).
     let inputs = if mode == Mode::Sim
         && matches!(short, G_MAKE_VECTOR | G_MAKE_ROTATION | G_MAKE_QUATERNION)
     {
         zero_filled = inputs
             .iter()
             .map(|v| Some(v.clone().unwrap_or(Value::Float(0.0))))
+            .collect();
+        &zero_filled[..]
+    } else if mode == Mode::Sim && EXTENDED_MATH.contains(&short) {
+        zero_filled = inputs
+            .iter()
+            .map(|v| Some(v.clone().unwrap_or(Value::Int(0))))
             .collect();
         &zero_filled[..]
     } else {
@@ -1564,7 +1579,7 @@ fn eval_in(gate_class: &str, inputs: &[Option<Value>], mode: Mode) -> Option<Val
         G_ENDS_WITH => string_ends_with(a, b, mode)?,
         G_SUBSTRING => string_substring(a, b, c, mode)?,
         G_FIND => string_find(a, b)?,
-        G_REPLACE => string_replace(a, b, c, mode)?,
+        G_REPLACE => string_replace(a, b, c, (one(4), one(5)), mode)?,
         G_PARSE_INT => string_parse_int(a)?,
         G_PARSE_NUMBER => string_parse_number(a)?,
         G_MAKE_VECTOR => make_vector(a, b, c)?,

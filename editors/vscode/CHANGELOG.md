@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.12
+
+- Wirescript 2.6.1: the simulator runs targeted custom events and
+  `ReadBrickGrid`, and handles sends from loops and two events reaching one
+  receiver on a tick as the game does.
+
 ## 0.1.11
 
 - Wirescript 2.6.0: array and map reads work outside handlers, and a `var`
