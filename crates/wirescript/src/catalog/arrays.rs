@@ -55,7 +55,7 @@ impl ArrayMethod {
     }
 }
 
-use ArgTy::{Bool, Elem, Entity, Int, String as Str, Zone};
+use ArgTy::{Bool, Brick, Elem, Entity, Int, String as Str, Vector, Zone};
 use WirePort as P;
 
 /// Every method callable on an array, in a stable display order.
@@ -292,6 +292,33 @@ pub static ARRAY_METHODS: &[ArrayMethod] = &[
             result: P::ExecOut,
             port_types: &[(P::TagFilter, Type::Any)],
         },
+    },
+    // As with the other fills, the receiver's element type is not checked:
+    // `fillFromBrickComponents` fills a `Component[]`, `fillFromBoxBricks` a
+    // `brick[]`.
+    ArrayMethod {
+        name: "fillFromBrickComponents",
+        mutates: true,
+        gate: gc::BRICK_GET_COMPONENTS,
+        doc: "Fill this array with every component on a brick",
+        lowering: generic(&[val("brick", P::Brick, Brick)], P::ExecOut),
+    },
+    // Unwired, `grid` is the global grid. Gives the number of bricks found
+    // (`Count`), whether the selector's limit cut the list short
+    // (`Truncated`), and a `Failed` exec output for a box it refuses.
+    ArrayMethod {
+        name: "fillFromBoxBricks",
+        mutates: true,
+        gate: gc::BRICK_GET_IN_BOX,
+        doc: "Fill this array with the bricks overlapping a box on a grid",
+        lowering: generic(
+            &[
+                val("min", P::Min, Vector),
+                val("max", P::Max, Vector),
+                opt("grid", P::Grid, Entity),
+            ],
+            P::Count,
+        ),
     },
     // `sortMultiple` is variadic (up to 7 parallel arrays, then an optional
     // `descending?`); its empty params opt it out of `check_args`'s arity and

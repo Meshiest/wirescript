@@ -111,12 +111,140 @@ fn get_aim_is_one_gate_with_both_ports() {
 
 #[test]
 fn give_weapon_lowers_to_set_inventory_entry_with_asset() {
-    // `char.GiveWeapon($BRItemBase/Weapon_Pistol, 0)` lowers to the
+    // `char.GiveWeapon($Item/pistol, 0)` lowers to the
     // SetInventoryEntry gate, carrying the weapon as an asset property.
-    let r = compile_ok("in p: character\non p {\n  p.GiveWeapon($BRItemBase/Weapon_Pistol, 0)\n}");
+    let r = compile_ok("in p: character\non p {\n  p.GiveWeapon($Item/pistol, 0)\n}");
     assert_eq!(
         asset_prop(&r, gc::CHARACTER_SET_INVENTORY_ENTRY, "ItemTypeIfItem"),
-        ("BRItemBase", "Weapon_Pistol")
+        ("BRItemBase", "base:weapons/pistol")
+    );
+}
+
+#[test]
+fn add_inventory_entry_bakes_its_entry_settings() {
+    // The entry's settings are properties of the gate, which the emitter
+    // writes as its `Entry`: none of them wires.
+    let r = compile_ok(
+        "on CharacterSpawned() -> (character) {
+  character.AddInventoryEntry(item = $Item/bow, count = 2)
+}",
+    );
+    assert_eq!(
+        asset_prop(&r, gc::CHARACTER_ADD_INVENTORY_ENTRY, "ItemType"),
+        ("BRItemBase", "base:weapons/bow")
+    );
+    let node = r
+        .module
+        .nodes
+        .values()
+        .find(|n| n.gate_class == gc::CHARACTER_ADD_INVENTORY_ENTRY)
+        .unwrap();
+    assert_eq!(
+        node.properties.get(&crate::intern::intern("Count")),
+        Some(&crate::ir::Literal::Int(2))
+    );
+    let r = compile_ok(
+        "on CharacterSpawned() -> (character) {
+  character.AddInventoryEntry(brick = $Item/bow, size = Vec(2.0, 4.0, 6.0))
+}",
+    );
+    let node = r
+        .module
+        .nodes
+        .values()
+        .find(|n| n.gate_class == gc::CHARACTER_ADD_INVENTORY_ENTRY)
+        .unwrap();
+    assert!(matches!(
+        node.properties.get(&crate::intern::intern("ProceduralSize")),
+        Some(crate::ir::Literal::Vector { .. })
+    ));
+}
+
+#[test]
+fn player_rule_calls_bake_rule_and_property() {
+    // `$Rule/<name>` is the gate's RuleType, the rule's class name, and
+    // `$Rule/<name>/<property>` also its PropertyName: both settings, never wires.
+    let r = compile_ok(
+        "on CharacterSpawned() -> (character) {
+  character.AddPlayerRule($Rule/HealthRegeneration)
+  character.SetPlayerRuleProperty($Rule/HealthRegeneration/RegenPerSecond, 2.5)
+}",
+    );
+    let prop = |class: &str, name: &str| {
+        r.module
+            .nodes
+            .values()
+            .find(|n| n.gate_class == class)
+            .and_then(|n| n.properties.get(&crate::intern::intern(name)).cloned())
+    };
+    let class = || {
+        Some(crate::ir::Literal::String(
+            "BRGameModeTeamRule_HealthRegeneration".into(),
+        ))
+    };
+    assert_eq!(prop(gc::ADD_PLAYER_RULE, "RuleType"), class());
+    assert_eq!(prop(gc::ADD_PLAYER_RULE, "PropertyName"), None);
+    assert_eq!(prop(gc::SET_PLAYER_RULE_PROPERTY, "RuleType"), class());
+    assert_eq!(
+        prop(gc::SET_PLAYER_RULE_PROPERTY, "PropertyName"),
+        Some(crate::ir::Literal::String("RegenPerSecond".into()))
+    );
+}
+
+#[test]
+fn team_rule_calls_bake_rule_and_property() {
+    let r = compile_ok(
+        "on CharacterSpawned() -> (character) {
+  let team = character.GetTeam()
+  team.AddTeamRule($Rule/HealthRegeneration)
+  team.SetTeamRuleProperty($Rule/RestrictedView/ControlMode, ControlModePolicy.ForceThirdPerson)
+}",
+    );
+    let node = |class: &str| {
+        r.module
+            .nodes
+            .values()
+            .find(|n| n.gate_class == class)
+            .unwrap_or_else(|| panic!("a {class} gate"))
+    };
+    let prop = |class: &str, name: &str| {
+        node(class)
+            .properties
+            .get(&crate::intern::intern(name))
+            .cloned()
+    };
+    let string = |s: &str| Some(crate::ir::Literal::String(s.into()));
+    assert_eq!(
+        prop(gc::ADD_TEAM_RULE, "RuleType"),
+        string("BRGameModeTeamRule_HealthRegeneration")
+    );
+    assert_eq!(prop(gc::ADD_TEAM_RULE, "PropertyName"), None);
+    assert_eq!(
+        prop(gc::SET_TEAM_RULE_PROPERTY, "PropertyName"),
+        string("ControlMode")
+    );
+    assert_eq!(
+        prop(gc::SET_TEAM_RULE_PROPERTY, "Value"),
+        Some(crate::ir::Literal::Int(2))
+    );
+}
+
+#[test]
+fn an_enum_rule_setting_bakes_its_member() {
+    let r = compile_ok(
+        "on CharacterSpawned() -> (character) {
+  character.SetPlayerRuleProperty($Rule/RestrictedView/ControlMode, ControlModePolicy.ForceThirdPerson)
+}",
+    );
+    let set = r
+        .module
+        .nodes
+        .values()
+        .find(|n| n.gate_class == gc::SET_PLAYER_RULE_PROPERTY)
+        .expect("a Set Player Rule Property gate");
+    assert_eq!(
+        set.properties.get(&crate::intern::intern("Value")),
+        Some(&crate::ir::Literal::Int(2))
     );
 }
 
@@ -202,11 +330,11 @@ fn quat_make_split_dot_lower_to_their_gates() {
 #[test]
 fn inventory_family_carries_asset_properties() {
     let r = compile_ok(
-        "in p: character\non p {\n  p.AddInventoryItem($BRItemBase/Weapon_Pistol)\n  p.SetInventoryItem($BRItemBase/Weapon_Bow, slot = 2)\n  p.AddInventoryItemAdv($BRItemBase/Weapon_Pistol, damage = 2.0, itemName = \"Big Iron\")\n}",
+        "in p: character\non p {\n  p.AddInventoryItem($Item/pistol)\n  p.SetInventoryItem($Item/bow, slot = 2)\n  p.AddInventoryItemAdv($Item/pistol, damage = 2.0, itemName = \"Big Iron\")\n}",
     );
     assert_eq!(
         asset_prop(&r, gc::CHARACTER_ADD_INVENTORY_ITEM, "Item").1,
-        "Weapon_Pistol"
+        "base:weapons/pistol"
     );
     assert!(has_gate(&r, gc::CHARACTER_SET_INVENTORY_ITEM));
     assert!(has_gate(&r, gc::CHARACTER_ADD_INVENTORY_ITEM_ADV));
@@ -215,7 +343,7 @@ fn inventory_family_carries_asset_properties() {
 #[test]
 fn adv_inventory_projectile_scale_reaches_its_port() {
     let r = compile_ok(
-        "in p: character\nin s: float\non p {\n  p.AddInventoryItemAdv($BRItemBase/Weapon_Pistol, projectileScale = 2.0)\n  p.SetInventoryItemAdv($BRItemBase/Weapon_Bow, 1, projectileScale = 2.0)\n  p.AddInventoryItemAdv($BRItemBase/Weapon_Bow, projectileScale = s)\n}",
+        "in p: character\nin s: float\non p {\n  p.AddInventoryItemAdv($Item/pistol, projectileScale = 2.0)\n  p.SetInventoryItemAdv($Item/bow, 1, projectileScale = 2.0)\n  p.AddInventoryItemAdv($Item/bow, projectileScale = s)\n}",
     );
     let port = crate::intern::intern("ProjectileScaleMultiplier");
     let scale_of = |id: &crate::ir::NodeId, n: &crate::ir::Node| {
@@ -704,5 +832,235 @@ fn player_scale_reads_and_writes_through_the_character_scale_gates() {
     ] {
         let src = format!("in go: exec\nin c: character\non go {{\n  {call}\n}}\n");
         assert_eq!(errs(&src), [code], "{call}");
+    }
+}
+
+/// Each brick builtin, and the brick fills, lower to their own gate: the
+/// receiver and every argument wire into the gate's ports, each result field
+/// reads from its own port, and a `Failed` exec output is reachable with
+/// `on r.Failed`.
+#[test]
+fn brick_builtins_lower_to_their_gates_and_ports() {
+    use WirePort as P;
+    const DECLS: &str = "in go: exec\nin b: brick\nin asset: entity\nin p: vector\nin n: int\n\
+        in c: color\nin g: entity\nin e: entity\nvar hit: brick\nvar s: string = \"\"\n\
+        var v: vector\nvar v2: vector\nvar rr: rotator\nvar ent: entity\nvar ent2: entity\n\
+        var i: int\nvar f: bool\nvar comps: Component[]\nvar bricks: brick[]\n";
+    let rows: &[(&str, &str, &[WirePort], &[WirePort])] = &[
+        (
+            gc::BRICK_PLACE,
+            "let r = PlaceBrick(asset, p, size = p, orientation = n, color = c, material = n, grid = g)\n  \
+             hit = r.Brick\n  on r.Failed { s = \"x\" }",
+            &[
+                P::BrickAsset,
+                P::Position,
+                P::Size,
+                P::Orientation,
+                P::Color,
+                P::Material,
+                P::Grid,
+            ],
+            &[P::Brick, P::Failed],
+        ),
+        (
+            gc::BRICK_DELETE,
+            "let r = b.DeleteBrick()\n  on r.Failed { s = \"x\" }",
+            &[P::Brick],
+            &[P::Failed],
+        ),
+        (
+            gc::BRICK_GET_ASSET,
+            "ent = b.GetBrickAsset()",
+            &[P::Brick],
+            &[P::BrickAsset],
+        ),
+        (
+            gc::BRICK_GET_AT_LOCAL_POSITION,
+            "hit = GetBrickAtLocalPosition(p, grid = g)",
+            &[P::Position, P::Grid],
+            &[P::Brick],
+        ),
+        (
+            gc::BRICK_GET_COMPONENTS,
+            "comps.fillFromBrickComponents(b)",
+            &[P::ArrayVarRef, P::Brick],
+            &[],
+        ),
+        (
+            gc::BRICK_GET_GRID,
+            "let r = b.GetBrickGrid()\n  ent = r.Grid\n  ent2 = r.OuterGrid",
+            &[P::Brick],
+            &[P::Grid, P::OuterGrid],
+        ),
+        (
+            gc::BRICK_GET_IN_BOX,
+            "let r = bricks.fillFromBoxBricks(p, v, g)\n  i = r.Count\n  f = r.Truncated\n  \
+             on r.Failed { s = \"x\" }",
+            &[P::ArrayVarRef, P::Min, P::Max, P::Grid],
+            &[P::Count, P::BTruncated, P::Failed],
+        ),
+        (
+            gc::BRICK_GET_LOCAL_POSITION,
+            "v = b.GetBrickLocalPosition()",
+            &[P::Brick],
+            &[P::Position],
+        ),
+        (
+            gc::BRICK_GET_LOCATION,
+            "v = b.GetBrickLocation()",
+            &[P::Brick],
+            &[P::Location],
+        ),
+        (
+            gc::BRICK_GET_LOCATION_ROTATION,
+            "let r = b.GetBrickLocationRotation()\n  v = r.Location\n  rr = r.Rotation",
+            &[P::Brick],
+            &[P::Location, P::Rotation],
+        ),
+        (
+            gc::BRICK_GET_ORIENTATION,
+            "i = b.GetBrickOrientation()",
+            &[P::Brick],
+            &[P::Orientation],
+        ),
+        (
+            gc::BRICK_GET_OWNER,
+            "let r = b.GetBrickOwner()\n  ent = r.Owner\n  s = r.OwnerName",
+            &[P::Brick],
+            &[P::Owner, P::OwnerName],
+        ),
+        (
+            gc::BRICK_GET_ROTATION,
+            "rr = b.GetBrickRotation()",
+            &[P::Brick],
+            &[P::Rotation],
+        ),
+        (
+            gc::BRICK_GET_SIZE,
+            "let r = b.GetBrickSize()\n  v = r.Size\n  v2 = r.Extent",
+            &[P::Brick],
+            &[P::Size, P::Extent],
+        ),
+        (
+            gc::BRICK_SET_LOCAL_POSITION,
+            "let r = b.SetBrickLocalPosition(p)\n  on r.Failed { s = \"x\" }",
+            &[P::Brick, P::Position],
+            &[P::Failed],
+        ),
+        (
+            gc::BRICK_SET_LOCAL_POSITION_ORIENTATION,
+            "let r = b.SetBrickLocalPositionOrientation(p, n)\n  on r.Failed { s = \"x\" }",
+            &[P::Brick, P::Position, P::Orientation],
+            &[P::Failed],
+        ),
+        (
+            gc::BRICK_SET_ORIENTATION,
+            "let r = b.SetBrickOrientation(n)\n  on r.Failed { s = \"x\" }",
+            &[P::Brick, P::Orientation],
+            &[P::Failed],
+        ),
+        (
+            gc::BRICK_SET_SIZE,
+            "let r = b.SetBrickSize(v, p)\n  on r.Failed { s = \"x\" }",
+            &[P::Brick, P::Size, P::Position],
+            &[P::Failed],
+        ),
+        (
+            gc::COMPONENT_GET_BRICK,
+            "hit = b.GetComponent($Component/PointLight).GetComponentBrick()",
+            &[P::Component],
+            &[P::Brick],
+        ),
+        (
+            gc::ENTITY_GET_DROP_CONTENTS,
+            "let r = e.GetDropContents()\n  s = r.Kind .. r.Name\n  i = r.Count\n  \
+             f = r.Infinite && r.IsDrop\n  ent = r.Dropper",
+            &[P::Entity],
+            &[
+                P::Kind,
+                P::Name,
+                P::Count,
+                P::BInfinite,
+                P::BIsDrop,
+                P::Dropper,
+            ],
+        ),
+    ];
+    for (class, body, inputs, outputs) in rows {
+        let src = format!("{DECLS}on go {{\n  {body}\n}}\n");
+        let r = compile_ok(&src);
+        assert!(!has_unsupported(&r.module), "{class}: _Unsupported");
+        let gate = find_gate(&r, class);
+        for port in inputs.iter().chain([&P::Exec]) {
+            assert!(
+                source_of(&r, gate, *port).is_some(),
+                "{class}: nothing wired into {port}"
+            );
+        }
+        for port in *outputs {
+            assert!(
+                r.module
+                    .wires
+                    .iter()
+                    .any(|w| w.source.node_id == gate && w.source.port == *port),
+                "{class}: nothing read from {port}"
+            );
+        }
+    }
+}
+
+/// `grid` defaults to the global grid: left out, the gate's `Grid` stays
+/// unwired. The other optional `PlaceBrick` inputs keep their defaults too.
+#[test]
+fn brick_grid_param_is_optional() {
+    use WirePort as P;
+    for (class, call, unwired) in [
+        (
+            gc::BRICK_PLACE,
+            "PlaceBrick(asset, p)",
+            &[P::Grid, P::Size, P::Orientation, P::Color, P::Material][..],
+        ),
+        (
+            gc::BRICK_GET_AT_LOCAL_POSITION,
+            "GetBrickAtLocalPosition(p)",
+            &[P::Grid][..],
+        ),
+        (
+            gc::BRICK_GET_IN_BOX,
+            "bricks.fillFromBoxBricks(p, p)",
+            &[P::Grid][..],
+        ),
+    ] {
+        let r = compile_ok(&format!(
+            "in go: exec\nin asset: entity\nin p: vector\nvar bricks: brick[]\non go {{\n  {call}\n}}\n"
+        ));
+        let gate = find_gate(&r, class);
+        for port in unwired {
+            assert_eq!(source_of(&r, gate, *port), None, "{call}: {port} is wired");
+        }
+    }
+}
+
+/// The brick builtins type their arguments and results: a brick is not a
+/// position, and a brick method does not take an entity receiver.
+#[test]
+fn brick_builtins_are_typed() {
+    for (body, code) in [
+        ("let o: int = b.GetBrickOrientation()", None),
+        (
+            "let x: brick = PlaceBrick(e, Vec(0.0, 0.0, 0.0)).Brick",
+            None,
+        ),
+        ("let o: string = b.GetBrickOwner().OwnerName", None),
+        ("let k: string = e.GetDropContents().Kind", None),
+        ("let x = GetBrickAtLocalPosition(b)", Some("WS003")),
+        ("e.DeleteBrick()", Some("WS003")),
+        ("b.SetBrickLocalPosition(3)", Some("WS003")),
+    ] {
+        let src = format!("in go: exec\nin b: brick\nin e: entity\non go {{\n  {body}\n}}\n");
+        match code {
+            None => assert_eq!(errs(&src), [] as [&str; 0], "{body}"),
+            Some(c) => assert_eq!(errs(&src), [c], "{body}"),
+        }
     }
 }

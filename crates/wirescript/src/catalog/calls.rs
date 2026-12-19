@@ -15,6 +15,7 @@ use crate::ir::Type;
 use crate::ir::gate_class as gc;
 use crate::ir::port_registry::WirePort;
 
+mod brick;
 mod color;
 mod entity;
 mod flow;
@@ -23,6 +24,7 @@ mod inventory;
 mod math;
 mod messaging;
 mod player;
+mod rules;
 mod spawn_events;
 mod string;
 mod vector;
@@ -110,14 +112,23 @@ impl CallSpec {
     /// Whether running the call does something beyond producing its value: an
     /// exec call with no output (a setter, a send, a message), or one of the
     /// exec calls whose output comes with an action (showing text, spawning a
-    /// prefab, stepping a counter or a toggle). Exec reads (`GetLocation`,
-    /// `Random`, `CharacterOf`) have none.
+    /// prefab, stepping a counter or a toggle, changing a brick). Exec reads
+    /// (`GetLocation`, `Random`, `CharacterOf`) have none.
     pub fn has_effect(&self) -> bool {
         self.exec
             && (self.outputs.is_empty()
                 || matches!(
                     self.name,
-                    "DisplayText" | "SpawnPrefab" | "Cycle" | "Toggle"
+                    "DisplayText"
+                        | "SpawnPrefab"
+                        | "Cycle"
+                        | "Toggle"
+                        | "PlaceBrick"
+                        | "DeleteBrick"
+                        | "SetBrickLocalPosition"
+                        | "SetBrickOrientation"
+                        | "SetBrickLocalPositionOrientation"
+                        | "SetBrickSize"
                 ))
     }
 
@@ -288,6 +299,7 @@ fn character_exec(
 fn build_calls() -> HashMap<&'static str, CallSpec> {
     let mut m: HashMap<&'static str, CallSpec> = HashMap::default();
 
+    brick::register(&mut m);
     color::register(&mut m);
     entity::register(&mut m);
     flow::register(&mut m);
@@ -296,6 +308,7 @@ fn build_calls() -> HashMap<&'static str, CallSpec> {
     math::register(&mut m);
     messaging::register(&mut m);
     player::register(&mut m);
+    rules::register(&mut m);
     spawn_events::register(&mut m);
     string::register(&mut m);
     vector::register(&mut m);

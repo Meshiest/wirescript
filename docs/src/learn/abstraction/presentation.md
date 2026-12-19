@@ -72,7 +72,7 @@ This is the scoreboard from [Chips](chips.md), with annotations added:
 - `@bottom` and `@top` put a pin on the chip's bottom or top edge instead of
   a side.
 - `@color` and `@material` on `Tally` style its microchip brick. `Metal` is
-  one of the brick materials. `Glow` lights the `rounds` variable's brick.
+  one of the brick materials. `Glow` makes the `rounds` variable's brick glow.
 - `@label("Rounds: ${rounds}")` on a top-level `var` is a live label, which
   shows the value as it changes.
 

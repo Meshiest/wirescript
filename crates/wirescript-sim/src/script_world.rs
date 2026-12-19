@@ -268,6 +268,9 @@ pub struct Body {
     /// What each inventory slot holds.
     pub inventory: BTreeMap<i64, Held>,
     pub slot: i64,
+    /// The player rules given by Add Player Rule, by rule class, each
+    /// with the property values written to it.
+    pub rules: BTreeMap<String, BTreeMap<String, Value>>,
 }
 
 impl Default for Body {
@@ -279,6 +282,7 @@ impl Default for Body {
             chamber: BTreeMap::new(),
             inventory: BTreeMap::new(),
             slot: 0,
+            rules: BTreeMap::new(),
         }
     }
 }
@@ -289,6 +293,9 @@ pub enum Held {
     Item(String),
     Brick(String),
     Entity(String),
+    /// A prefab entry, by its `Prefabs/...` path. The game's Get Inventory
+    /// Entry has no output for one.
+    Prefab(String),
 }
 
 /// A team the script declares.
@@ -296,6 +303,9 @@ pub enum Held {
 pub struct Team {
     pub name: String,
     pub id: u64,
+    /// The team's temporary rules given by Add Team Rule, by rule class, each
+    /// with the property values written to it. A round start clears them.
+    pub rules: BTreeMap<String, BTreeMap<String, Value>>,
 }
 
 /// What a sweep reports.
@@ -676,6 +686,7 @@ impl ScriptWorld {
                         self.teams.push(Team {
                             name: name(team),
                             id,
+                            rules: BTreeMap::new(),
                         });
                         let t = self.teams.len() - 1;
                         for m in members {
@@ -1100,6 +1111,9 @@ impl ScriptWorld {
             }
             Action::Round => {
                 self.rounds += 1;
+                for t in &mut self.teams {
+                    t.rules.clear();
+                }
                 one(event(
                     "Event_Gamemode_RoundStart",
                     vec![("RoundNumber", Value::Int(self.rounds))],
@@ -1299,15 +1313,39 @@ fn asset_field(v: Option<&BrdbValue>) -> String {
     }
 }
 
-/// What a `SetInventoryEntry` / `AddInventoryEntry` gives, from its saved
-/// entry plan.
+/// What a `SetInventoryEntry` / `AddInventoryEntry` gives: the member its
+/// saved `Entry` holds, else (a Set gate) what its entry plan names.
 fn entry_held(inputs: &dyn GateInputs) -> Held {
-    let plan = inputs.gate().field("EntryPlan");
-    let part = |name: &str| match plan {
-        Some(BrdbValue::Struct(s)) => match s.get(name) {
-            Some(BrdbValue::Asset(Some(n))) => Some(format!("asset {n}")),
+    let asset = |v: Option<&BrdbValue>| match v {
+        Some(BrdbValue::Asset(Some(n))) => Some(format!("asset {n}")),
+        _ => None,
+    };
+    let member = match inputs.gate().field("Entry") {
+        Some(BrdbValue::Struct(entry)) => match entry.get("Item") {
+            Some(BrdbValue::Struct(m)) => Some(m),
             _ => None,
         },
+        _ => None,
+    };
+    let from_entry = member.and_then(|m| match m.get_name() {
+        "BRInventoryEntryItem" => asset(m.get("ItemType")).map(Held::Item),
+        "BRInventoryEntryBrick" => match m.get("BrickType") {
+            Some(BrdbValue::Struct(w)) => asset(w.get("BrickAsset")).map(Held::Brick),
+            _ => None,
+        },
+        "BRInventoryEntryEntity" => asset(m.get("EntityType")).map(Held::Entity),
+        "BRInventoryEntryPrefab" => match m.get("Prefab") {
+            Some(BrdbValue::String(p)) => Some(Held::Prefab(p.clone())),
+            _ => None,
+        },
+        _ => None,
+    });
+    if let Some(held) = from_entry {
+        return held;
+    }
+    let plan = inputs.gate().field("EntryPlan");
+    let part = |name: &str| match plan {
+        Some(BrdbValue::Struct(s)) => asset(s.get(name)),
         _ => None,
     };
     part("ItemTypeIfItem").map_or_else(
@@ -1626,6 +1664,9 @@ impl World for ScriptWorld {
             s if s.starts_with("Exec_Character_") => {
                 self.character_gate(tick, s, inputs, &mut out)?;
             }
+            s if s.contains("PlayerRule") || s.contains("TeamRule") => {
+                self.rule_gate(s, inputs, &mut out)?;
+            }
             s if s.starts_with("Exec_Entity_") => self.entity_gate(tick, s, inputs, &mut out)?,
             s if s.starts_with("Exec_PlayerState_") || s == "Exec_FindPlayer" => {
                 self.player_gate(tick, id, s, inputs, &mut out)?;
@@ -1633,6 +1674,83 @@ impl World for ScriptWorld {
             _ => self.other_gate(tick, short, inputs, &mut out)?,
         }
         Ok(out)
+    }
+}
+
+impl ScriptWorld {
+    /// A player or team rule gate, acting on a player's own copies of rules or
+    /// a team's temporary ones. A copy's property holds what a program wrote to
+    /// it, and a property it has not written reads as nothing. A player's copy
+    /// overrides their team's, and starts from it. The game's configured team
+    /// rules and gamemode rules are not modeled, so without a copy there is no
+    /// rule and a read gives nothing where the game reads those rules' settings
+    /// or defaults. As in the game, a property write gives the player or team a
+    /// copy first.
+    fn rule_gate(
+        &mut self,
+        short: &str,
+        inputs: &mut dyn GateInputs,
+        out: &mut WorldResult,
+    ) -> Result<(), String> {
+        let gate = short.strip_prefix("Exec_").unwrap_or(short);
+        let (op, team_gate) = match (gate.split_once("PlayerRule"), gate.split_once("TeamRule")) {
+            (Some((a, b)), _) => (format!("{a}{b}"), false),
+            (None, Some((a, b))) => (format!("{a}{b}"), true),
+            (None, None) => return Err(unmodeled(inputs)),
+        };
+        // The player whose copies a player gate acts on, and the team whose
+        // copies apply: a team gate's own, or the player's team.
+        let (player, team) = if team_gate {
+            (None, self.team_of_object(read(inputs, "Team")?.as_ref()))
+        } else {
+            let who = self.who(inputs, "Character")?;
+            let team = who.as_ref().and_then(|n| self.players.get(n)?.team);
+            (who, team)
+        };
+        let rule = read_text(inputs, "RuleType")?;
+        let property = read_text(inputs, "PropertyName")?;
+        let team_copy = team.and_then(|t| self.teams[t].rules.get(&rule).cloned());
+        let applying = player
+            .as_ref()
+            .and_then(|n| self.players.get(n)?.body.rules.get(&rule).cloned())
+            .or_else(|| team_copy.clone());
+        // The copies the gate gives, takes and writes.
+        let own = match (&player, team) {
+            (Some(n), _) => Some(&mut self.player(n).body.rules),
+            (None, Some(t)) if team_gate => Some(&mut self.teams[t].rules),
+            _ => None,
+        };
+        match (op.as_str(), own) {
+            ("Add", Some(rules)) => {
+                rules
+                    .entry(rule)
+                    .or_insert_with(|| team_copy.unwrap_or_default());
+            }
+            ("Remove", Some(rules)) => {
+                rules.remove(&rule);
+            }
+            ("Add" | "Remove", None) => {}
+            ("Has", _) => {
+                out.outputs
+                    .push(("bHasRule".into(), Value::Bool(applying.is_some())));
+            }
+            ("SetProperty", own) => {
+                let v = read(inputs, "Value")?.unwrap_or_default();
+                if let Some(rules) = own {
+                    rules
+                        .entry(rule)
+                        .or_insert_with(|| team_copy.unwrap_or_default())
+                        .insert(property, v);
+                }
+            }
+            ("GetProperty", _) => {
+                if let Some(v) = applying.as_ref().and_then(|r| r.get(&property)) {
+                    out.outputs.push(("Value".into(), v.clone()));
+                }
+            }
+            _ => return Err(unmodeled(inputs)),
+        }
+        Ok(())
     }
 }
 
@@ -1822,7 +1940,7 @@ impl ScriptWorld {
                     Some(Held::Item(a)) => (Some(a), None, None),
                     Some(Held::Brick(a)) => (None, Some(a), None),
                     Some(Held::Entity(a)) => (None, None, Some(a)),
-                    None => (None, None, None),
+                    Some(Held::Prefab(_)) | None => (None, None, None),
                 };
                 for (port, asset) in [
                     ("Item", item),

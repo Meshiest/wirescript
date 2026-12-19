@@ -40,7 +40,7 @@ chip sign -> decal Text
 
 ```wirescript name=pp7-dispenser
 // The item each press hands out.
-const ITEM = $BRItemBase/Weapon_HealthPotion
+const ITEM = $Item/health_potion
 // How many the dispenser holds until it is restocked.
 const STOCK = 10
 // How many one player may take until it is restocked.
@@ -103,7 +103,7 @@ on restock {
 ## Change it
 
 - Hand out something else: change `ITEM`. The editor lists the item names
-  after you type `$BRItemBase/`.
+  after you type `$Item/`.
 - Change `STOCK` and `PER_PLAYER`. A large `STOCK` makes a free dispenser.
 - Give each player a random item: put three items in a `const` array and
   pick one with `Random` ([Weighted Loot](../random/weighted-loot.md)).
@@ -117,7 +117,7 @@ button right now. The handler runs whenever it changes
 lets only a rise through: one new press, by anyone. A release lowers the
 count and gives nothing. **Held** stays on while anyone holds the button, so
 it would miss a second player pressing during that time.
-`$BRItemBase/...` names one of the game's items.
+`$Item/...` names one of the game's items.
 It is written into the gate, so it needs no wire. How many items each player
 took is a map keyed by user id, and `.Found` covers a player who has not
 taken any yet ([Maps](../values/maps.md)). `if ...

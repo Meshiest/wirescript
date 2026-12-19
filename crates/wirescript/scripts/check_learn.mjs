@@ -144,12 +144,35 @@ export function inlinePrefabs(code) {
  * inventory does not list. The compiler accepts any name, so a misspelled
  * sound or item would compile and then do nothing in game. Prefab paths
  * (`$./x.brz`) are not assets.
+ *
+ * A name the game gives as a content ID (`base:weapons/pistol`) may be written
+ * in full, without `base:` (`weapons/pistol`), or as its last segment alone
+ * (`pistol`, any case), as the compiler resolves it (`analysis/assets.rs`). A
+ * full ID from another package is a mod's, which no inventory lists. The
+ * compiler's short types stand for a game type, and `$Ammo`'s short names also
+ * drop `ammo_` (`$Ammo/light` is `base:resources/ammo_light`).
  */
 export function unknownAssets(code, inventory) {
   const known = new Map(inventory.assetTypes.map((t) => [t.type, new Set(t.assets.map((a) => a.name))]));
+  const shortTypes = { Item: ['BRItemBase', ''], Music: ['MusicDescriptor', ''], Ammo: ['BRWeaponResource', 'ammo_'] };
+  const isKnown = (refType, name) => {
+    const [type, prefix] = shortTypes[refType] ?? [refType, ''];
+    const names = known.get(type);
+    if (!names) return false;
+    if (names.has(name) || names.has(`base:${name}`)) return true;
+    const ids = [...names].filter((n) => n.includes(':'));
+    const pkg = name.includes(':') ? name.split(':')[0] : null;
+    if (pkg && pkg !== 'base') return ids.length > 0;
+    if (/[/:]/.test(name)) return false;
+    const want = name.toLowerCase();
+    return ids.some((n) => {
+      const short = n.split(/[/:]/).pop();
+      return short === want || (prefix && short === prefix + want);
+    });
+  };
   const unknown = [];
-  for (const [ref, type, name] of code.matchAll(/\$([A-Za-z_]\w*)\/(\w+)/g)) {
-    if (!known.get(type)?.has(name)) unknown.push(ref);
+  for (const [ref, type, name] of code.matchAll(/\$([A-Za-z_]\w*)\/((?:[\w./-]|:(?=\w))+)/g)) {
+    if (!isKnown(type, name)) unknown.push(ref);
   }
   return unknown;
 }

@@ -85,10 +85,27 @@ test('inline prefabs are found, nested ones too, ignoring strings and comments',
 });
 
 test('asset references must be in the inventory; prefab paths are not assets', () => {
-  const inventory = { assetTypes: [{ type: 'BRItemBase', assets: [{ name: 'Weapon_Bandage' }] }] };
-  assert.deepEqual(unknownAssets('let a = $BRItemBase/Weapon_Bandage\nlet p = $./box.brz', inventory), []);
-  assert.deepEqual(unknownAssets('let a = $BRItemBase/Weapon_Bandaid\nlet s = $Nope/X', inventory), [
-    '$BRItemBase/Weapon_Bandaid',
-    '$Nope/X',
-  ]);
+  const inventory = {
+    assetTypes: [
+      { type: 'BRItemBase', assets: [{ name: 'base:weapons/bandage' }] },
+      { type: 'BRWeaponResource', assets: [{ name: 'base:resources/ammo_light' }] },
+      { type: 'BrickFontDescriptor', assets: [{ name: 'Aaaiight' }] },
+    ],
+  };
+  const ok = [
+    '$Item/base:weapons/bandage',
+    '$Item/weapons/bandage',
+    '$Item/bandage',
+    '$Item/Bandage',
+    '$Item/my_mod:weapons/zapper',
+    '$BRItemBase/bandage',
+    '$Ammo/Light',
+    '$Ammo/base:resources/ammo_light',
+    '$BrickFontDescriptor/Aaaiight',
+  ];
+  assert.deepEqual(unknownAssets(`${ok.join('\n')}\nlet p = $./box.brz`, inventory), []);
+  assert.deepEqual(
+    unknownAssets('let a = $Item/bandaid\nlet b = $Item/other/bandage\nlet s = $Nope/X', inventory),
+    ['$Item/bandaid', '$Item/other/bandage', '$Nope/X'],
+  );
 });

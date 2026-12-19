@@ -1,5 +1,31 @@
 # Wirescript Changelog
 
+## 2.7.0
+
+### Game update
+
+- Bricks are values a program can place, read, move and delete:
+  - `PlaceBrick(asset, position, size?, orientation?, color?, material?, grid?)` places a brick and gives it as `Brick`, continuing on its `Failed` exec when the game refuses. `brick.DeleteBrick()` removes one.
+  - `brick.GetBrickAsset()`, `GetBrickLocalPosition()`, `GetBrickLocation()`, `GetBrickRotation()`, `GetBrickLocationRotation()`, `GetBrickOrientation()`, `GetBrickSize()`, `GetBrickGrid()` and `GetBrickOwner()` read a brick.
+  - `SetBrickLocalPosition`, `SetBrickOrientation`, `SetBrickLocalPositionOrientation` and `SetBrickSize` move and resize one, continuing on `Failed` when refused.
+  - `GetBrickAtLocalPosition(position, grid?)` finds the brick at a position, `bricks.fillFromBoxBricks(min, max, grid?)` the bricks in a box, `comps.fillFromBrickComponents(brick)` a brick's components, and `component.GetComponentBrick()` the brick a component is on.
+- `character.AddInventoryEntry(...)` adds an item, brick, entity or prefab entry, set by exactly one of `item`, `brick`, `entityType` or `prefab` (WS028), with a `count`. It is the only way to give a player a prefab.
+- Player rules: `character.AddPlayerRule($Rule/HealthRegeneration)`, `RemovePlayerRule`, `HasPlayerRule`, and `GetPlayerRuleProperty`/`SetPlayerRuleProperty` with `$Rule/<name>/<property>`, typed by the property. They act on the player's own copy of a rule, which lasts until they die, and never change the gamemode's or team's rules. `HasPlayerRule` and `GetPlayerRuleProperty` read the rule the player is under, from any of the three. The editor completes `$Rule/` references and shows them on hover. Rule settings that take an enum (Restricted View's `ControlMode`, Restricted Base Rotation's `BaseRotation`) take its members.
+- Team rules: `team.AddTeamRule($Rule/HealthRegeneration)`, `RemoveTeamRule`, `HasTeamRule`, and `GetTeamRuleProperty`/`SetTeamRuleProperty`, checked like the player rule calls. They act on the team's temporary copy of a rule, which lasts until the next round or a reset, and never change the gamemode's rules or the team's configuration.
+- `$Music/<track>` names one of the game's music tracks, and `$Ammo/<name>` an ammo type (`$Ammo/Light`), which the ammo built-ins take; a weapon such as `$Item/pistol` is not one.
+- Items, pickups, projectiles and weapon resources are named by content ID, as the game now names them: `$Item/base:weapons/pistol`, or without `base:` (`$Item/weapons/pistol`), or by short name (`$Item/pistol`, any case). The world stores the full ID. A mod's content ID (`$Item/my_mod:weapons/zapper`) is taken unchecked. The old names (`Weapon_Pistol`) no longer name anything.
+- `$Item/<name>` names an item; the editor offers it in place of `$BRItemBase/`, which still works.
+- `ShowHint`'s `title` and `text` and `HasRole`'s `role` take any string, a computed one included: the game made them wire inputs.
+- `entity.GetDropContents()` reads what a dropped item holds, how many, and who dropped it.
+- The brick and entity inventory calls (`AddInventoryBrick`, `SetInventoryBrick`, `AddInventoryEntity`, `SetInventoryEntity`) take a `count`.
+- `Sweep` takes `detectDrops`, off unless set, unlike its other `detect*` flags.
+- A container method whose gate has a `Failed` exec output, such as `fillFromBoxBricks`, gives it as an exec field of its result.
+- The property map is refreshed for the update: the new Draggable, Pickup (brick, entity, item and prefab) and Read Brick components have properties, and Item Spawn's are gone. Text properties, such as a text display's `Text` and prompt labels, read and write as `string`.
+- `BrickMaterial` follows the game's materials: `Lantern` is new, so the members are `Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Lantern`, `Metal` and `Hologram`. `@material(Metal)` and `@material(Hologram)` set the right material again; they had shifted by one.
+- Function Definition's `Definition` output and Function Call's `Definition` input are typed `functionRef` in the gate inventory, since the game now wires a function definition to its calls.
+- `Cycle(count, reset?)` takes the Counter gate's new Reset input: while `reset` is true it holds at 0. The simulator models it, and a `count` of 0 counts up without wrapping, as the game now does.
+- The game no longer marks the damage and ammo gates (`SetDamage`, `IncDamage` and the ammo setters) as admin, so a chip using them loads for every player.
+
 ## 2.6.1
 
 ### Simulator

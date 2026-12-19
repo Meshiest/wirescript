@@ -1,0 +1,30 @@
+; wsir 1
+source_filename = "cycle_counter.ws"
+
+; A Counter (`Exec_Cycle`) with Count 3 and one with Count 0, pulsed each tick
+; n by a clock: up on ticks 1 to 4, down on 5 and 6, up on 7 and 8, then not
+; at all. Reset is true on tick 7 and from tick 10 on. Each pulse prints
+; `n dir counter3 counter0`; each idle tick prints `n idle counter3`.
+module @cycle_counter {
+  %n = Var { InitialValue = 0, label = "n" } : () -> (Value: int, VarRef: *int)
+  %2 = Clock(IntervalSeconds: 0.0) : (IntervalSeconds: float) -> (Pulse: exec) !kind event !chain 0
+  %3 = Exec_Var_Increment(Exec: %2, VarRef: %n.VarRef, Value: 1) : (Exec: exec, VarRef: *int, Value: int) -> (ExecOut: exec) !chain 0
+  %4 = Exec_Var_Get(Exec: %3, VarRef: %n.VarRef) { Value = 0 } : (Exec: exec, VarRef: *int) -> (Value: int, ExecOut: exec) !chain 0
+  %5 = Expr_CompareLessOrEqual(InputA: %4.Value, InputB: 8) : (InputA: int, InputB: int) -> (bOutput: bool) !chain 0
+  %6 = Exec_Branch(Exec: %4.ExecOut, bCond: %5) : (Exec: exec, bCond: bool) -> (ExecOutA: exec, ExecOutB: exec) !chain 0
+  %7 = Expr_CompareGreaterOrEqual(InputA: %4.Value, InputB: 5) : (InputA: int, InputB: int) -> (bOutput: bool) !chain 0
+  %8 = Expr_CompareLessOrEqual(InputA: %4.Value, InputB: 6) : (InputA: int, InputB: int) -> (bOutput: bool) !chain 0
+  %9 = Expr_LogicalAND(bInputA: %7, bInputB: %8) : (bInputA: bool, bInputB: bool) -> (bOutput: bool) !chain 0
+  %10 = Exec_Branch(Exec: %6.ExecOutA, bCond: %9) : (Exec: exec, bCond: bool) -> (ExecOutA: exec, ExecOutB: exec) !chain 0
+  %11 = Expr_CompareEqual(InputA: %4.Value, InputB: 7) : (InputA: int, InputB: int) -> (bOutput: bool) !chain 0
+  %12 = Expr_CompareGreaterOrEqual(InputA: %4.Value, InputB: 10) : (InputA: int, InputB: int) -> (bOutput: bool) !chain 0
+  %13 = Expr_LogicalOR(bInputA: %11, bInputB: %12) : (bInputA: bool, bInputB: bool) -> (bOutput: bool) !chain 0
+  %c3 = Exec_Cycle(Exec: %10.ExecOutB, ExecDown: %10.ExecOutA, Count: 3, bReset: %13) : (Exec: exec, ExecDown: exec, Count: int, bReset: bool) -> (ExecOut: exec, ExecOutDown: exec, Output: int) !chain 0
+  %c0 = Exec_Cycle(Exec: %c3.ExecOut, ExecDown: %c3.ExecOutDown, Count: 0) : (Exec: exec, ExecDown: exec, Count: int) -> (ExecOut: exec, ExecOutDown: exec, Output: int) !chain 0
+  %16 = Expr_String_FormatText(InputA: %4.Value, InputB: %c3.Output, InputC: %c0.Output) { FormatString = "{0} up {1} {2}" } : (InputA: any, InputB: any, InputC: any) -> (Output: string) !chain 0
+  %17 = Exec_Gamemode_BroadcastChatMessage(Exec: %c0.ExecOut, Message: %16) : (Exec: exec, Message: any) -> (ExecOut: exec) !chain 0
+  %18 = Expr_String_FormatText(InputA: %4.Value, InputB: %c3.Output, InputC: %c0.Output) { FormatString = "{0} down {1} {2}" } : (InputA: any, InputB: any, InputC: any) -> (Output: string) !chain 0
+  %19 = Exec_Gamemode_BroadcastChatMessage(Exec: %c0.ExecOutDown, Message: %18) : (Exec: exec, Message: any) -> (ExecOut: exec) !chain 0
+  %20 = Expr_String_FormatText(InputA: %4.Value, InputB: %c3.Output) { FormatString = "{0} idle {1}" } : (InputA: any, InputB: any) -> (Output: string) !chain 0
+  %21 = Exec_Gamemode_BroadcastChatMessage(Exec: %6.ExecOutB, Message: %20) : (Exec: exec, Message: any) -> (ExecOut: exec) !chain 0
+}

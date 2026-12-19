@@ -49,6 +49,8 @@ mod parked_kick;
 mod styles;
 use parked_kick::*;
 mod config;
+
+pub(crate) mod rules;
 use config::*;
 mod custom_events;
 pub use custom_events::*;

@@ -109,7 +109,7 @@
         {
           "comment": "External asset reference: $AssetType/AssetName",
           "name": "meta.reference.asset.wirescript",
-          "match": "(\\$)([A-Za-z_][A-Za-z0-9_.-]*)(/)([A-Za-z0-9_./-]+)",
+          "match": "(\\$)([A-Za-z_][A-Za-z0-9_.-]*)(/)((?:[A-Za-z0-9_./-]|:(?=[A-Za-z0-9_]))+)",
           "captures": {
             "1": { "name": "punctuation.definition.asset.wirescript" },
             "2": { "name": "entity.name.namespace.asset.wirescript" },

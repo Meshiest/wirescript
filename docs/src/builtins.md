@@ -234,7 +234,7 @@ let mixed = red.ColorBlend(orange, 0.5)
 
 | Function | Signature | Description |
 |----------|-----------|-------------|
-| `Cycle(count)` | `(count: int) -> int` exec | Returns 0,1,…,count-1 advancing each exec pulse |
+| `Cycle(count, reset?)` | `(count: int, reset?: bool) -> int` exec | Returns 0,1,…,count-1 advancing each exec pulse, then wraps to 0; a `count` of 0 counts up without wrapping. While `reset` is true it holds at 0 |
 | `Toggle()` | `() -> bool` exec | Flips between false/true each exec pulse |
 
 ## Select / Swap (Pure)
@@ -408,6 +408,8 @@ rejected with `WS050`. See [Records as storage](types.md#records-as-storage).
 | `arr.slice(source, start, count)` | `(source: T[], start: int, count: int) -> bool` | Copy `source[start..start+count]` into this array; gives `true` if the range was out of bounds |
 | `arr.fillFromPlayers()` | `()` | Fill with all current players |
 | `arr.fillFromTeam(team)` | `(team: entity)` | Fill with the members of a team |
+| `arr.fillFromBoxBricks(min, max, grid?)` | `(min: vector, max: vector, grid?: entity) -> {Count: int, Truncated: bool, Failed: exec}` | Fill a `brick[]` with the bricks overlapping a box (see [Finding bricks](#finding-bricks)) |
+| `arr.fillFromBrickComponents(brick)` | `(brick: brick)` | Fill a `Component[]` with every component on a brick |
 
 Element access uses bracket syntax: `arr[i]` reads (with `.value` / `.bOutOfBounds`),
 `arr[i] = x` writes.
@@ -689,6 +691,17 @@ GetVelocity(entity: entity) -> {Vector: vector, Rotation: rotator}
 
 Get both linear and angular velocity at once.
 
+### GetDropContents
+```
+entity.GetDropContents() -> { Kind: string, Name: string, Count: int, Infinite: bool, Dropper: entity, IsDrop: bool }
+```
+
+Read what a dropped item holds: `Kind` and `Name` describe it as text, `Count`
+is how many it holds, `Infinite` whether that count never runs out, and
+`Dropper` who dropped it. `IsDrop` is `false` for an entity that is not a
+dropped item. The call auto-unwraps to `Kind`. The gate declares `Kind` and
+`Name` as `any`; both carry strings.
+
 ```wirescript
 on trigger {
   let pos = entity.GetLocation()
@@ -953,8 +966,7 @@ ShowHint(character: character, title: string, text: string)
 ```
 
 Display a hint popup to a character. Receiver on `character`. `title` and
-`text` are gate settings, so they must be constants: a variable or computed
-string is `WS028`.
+`text` take any string, a computed one included.
 
 ```wirescript
 on CharacterSpawned() -> (character) {
@@ -1004,27 +1016,107 @@ Grant or revoke a temporary permission tag on a character. Receiver on `characte
 character.GiveWeapon(weapon, slot?)                  // set a slot to an item asset
 character.AddInventoryItem(item)                     // append an item
 character.SetInventoryItem(item, slot?)              // set a slot to an item
-character.AddInventoryBrick(brick, size?)            // append a placeable brick
-character.SetInventoryBrick(brick, slot?, size?)
-character.AddInventoryEntity(entityType)             // append a spawnable entity
-character.SetInventoryEntity(entityType, slot?)
+character.AddInventoryBrick(brick, size?, count?)    // append a placeable brick
+character.SetInventoryBrick(brick, slot?, size?, count?)
+character.AddInventoryEntity(entityType, count?)     // append a spawnable entity
+character.SetInventoryEntity(entityType, slot?, count?)
 character.AddInventoryItemAdv(item, damage?, speed?, scale?, itemName?, projectile?, projectileScale?)
 character.SetInventoryItemAdv(item, slot?, damage?, speed?, scale?, itemName?, projectile?, projectileScale?)
+character.AddInventoryEntry(item? | brick? | entityType? | prefab?, size?, count?)
 ```
 
 Give items, procedural bricks, or spawnable entities to a character's
-inventory. Asset args are `$Type/Name` references (`$BRItemBase/...` for
+inventory. Asset args are `$Type/Name` references (`$Item/...` for
 items, a brick asset for bricks, an entity type for entities), inlined into
 the gate's data. The `Adv` variants add per-item overrides: damage/weapon
 speed/scale multipliers, a display-name override, a projectile override, and
-a projectile size multiplier (`projectileScale`, default `1.0`).
+a projectile size multiplier (`projectileScale`, default `1.0`). The brick and
+entity variants take a `count`, how many the entry holds.
 All receive on `character`.
+
+`AddInventoryEntry` appends one entry built from its settings: exactly one of
+`item`, `brick`, `entityType` or `prefab` (WS028 otherwise), with a `count` and,
+for a brick, a procedural `size`. It is the only way to hand out a prefab: the
+prefab is any [prefab reference](expressions.md#prefab-references), bundled into
+the save as `SpawnPrefab`'s is. Every setting is constant (WS028), since
+the game's Add Inventory Entry gate has no inputs for them; use the
+gates above when the asset comes from a wire.
 
 ```wirescript
 on CharacterSpawned() -> (character) {
-  character.GiveWeapon($BRItemBase/Weapon_Pistol, 0)
-  character.AddInventoryItemAdv($BRItemBase/Weapon_Bow,
+  character.GiveWeapon($Item/pistol, 0)
+  character.AddInventoryItemAdv($Item/bow,
     damage = 2.0, itemName = "Longbow of Doom")
+  character.AddInventoryEntry(prefab = $./tree.brz, count = 3)
+}
+```
+
+### Player rules
+```
+character.AddPlayerRule(rule: $Rule/<name>)
+character.RemovePlayerRule(rule: $Rule/<name>)
+character.HasPlayerRule(rule: $Rule/<name>) -> bool
+character.GetPlayerRuleProperty(rule: $Rule/<name>/<property>) -> <property's type>
+character.SetPlayerRuleProperty(rule: $Rule/<name>/<property>, value)
+```
+
+Give a player their own copy of one of the game's team rules
+(`HealthRegeneration`, `WaterDamage`, `DropInventoryOnDeath`, ...), take it
+away again, or ask whether a rule applies to them. A player's own copy starts
+from the rule they are under (their team's or the gamemode's settings) and
+overrides it until they die. The gates never change the gamemode's or the
+team's own rules: `RemovePlayerRule` takes the player's copy away, and they
+go back to their team's or the gamemode's.
+
+`HasPlayerRule` is true when the rule applies to the player at all: from
+their own copy, their team or the gamemode. The property calls read and write
+one of the rule's settings: `GetPlayerRuleProperty` reads the setting of the
+rule the player is under, or the rule's default when none applies, in the
+setting's own type (`RegenPerSecond` is a `float`, `bDropItems` a `bool`).
+`SetPlayerRuleProperty` takes a value of that type and writes it into the
+player's own copy, giving them one first if they have none.
+
+The rule is a constant [`$Rule` reference](expressions.md#rules),
+completed by the editor; a string, a rule that does not exist, or a rule
+where a property goes (or the other way round) is `WS110`. All receive on
+`character`.
+
+```wirescript
+on CharacterSpawned() -> (character) {
+  character.AddPlayerRule($Rule/HealthRegeneration)
+  let regen = character.GetPlayerRuleProperty($Rule/HealthRegeneration/RegenPerSecond)
+  character.SetPlayerRuleProperty($Rule/HealthRegeneration/RegenPerSecond, regen * 2.0)
+}
+```
+
+### Team rules
+```
+team.AddTeamRule(rule: $Rule/<name>)
+team.RemoveTeamRule(rule: $Rule/<name>)
+team.HasTeamRule(rule: $Rule/<name>) -> bool
+team.GetTeamRuleProperty(rule: $Rule/<name>/<property>) -> <property's type>
+team.SetTeamRuleProperty(rule: $Rule/<name>/<property>, value)
+```
+
+The team counterparts of the [player rules](#player-rules): give a team a
+temporary copy of a rule, take it away, ask whether a rule applies to it, and
+read or write one of the rule's settings. A team's copy starts from the rule
+it is under and overrides the team's configured rule until the next round or
+a reset; the calls never change the gamemode's rules or the team's own
+configuration. A player's own copy still overrides their team's.
+
+`HasTeamRule` is true when the rule applies to the team at all: from its
+temporary copy, its configuration or the gamemode. `GetTeamRuleProperty`
+reads the setting of the rule the team is under, or the rule's default when
+none applies, and `SetTeamRuleProperty` writes into the team's copy, giving
+it one first. The rule is a constant [`$Rule` reference](expressions.md#rules),
+checked as for the player rules (`WS110`). All receive on the team `entity`
+(or take it as the first argument).
+
+```wirescript
+on RoundStart() {
+  let red = GetTeamByName("Red")
+  red.SetTeamRuleProperty($Rule/HealthRegeneration/RegenPerSecond, 5.0)
 }
 ```
 
@@ -1227,6 +1319,132 @@ on go {
 }
 ```
 
+### PlaceBrick
+```
+PlaceBrick(asset: entity, position: vector, size?: vector, orientation?: int,
+           color?: color, material?: int, grid?: entity) -> { Brick: brick, Failed: exec }
+```
+
+Place a new brick, owned by the gate's owner, at `position` on `grid`.
+Left out, `grid` is the global grid. The game places it only if it fits there
+and the owner may build there. `asset` is a brick asset: what
+`brick.GetBrickAsset()` or an inventory entry's `BrickAsset` gives. Gates and
+microchips are refused. `position` is where the brick's center goes, in grid
+units (10 to a stud). `size` sizes a procedural brick in the units
+`GetBrickSize()` gives, and `orientation` takes the value
+`GetBrickOrientation()` gives. `material` is an int, so a
+`BrickMaterial` member is passed as `BrickMaterial.Glow.ToInt()`. The call
+auto-unwraps to the new `Brick`.
+
+A gate that changes a brick does so only when the game allows it. When the game
+refuses, the gate continues on its `Failed` exec field instead of on to the
+next statement, so handle the refusal with `on r.Failed { ... }`. The
+statements after the call run only when it worked. A brick that would overlap
+another is refused.
+
+```wirescript
+in copy: exec
+in original: brick
+
+on copy {
+  let size = original.GetBrickSize()
+  let r = PlaceBrick(original.GetBrickAsset(),
+    original.GetBrickLocalPosition() + Vec(0.0, 0.0, 100.0),
+    size = size.Size, color = Color(0.2, 0.6, 1.0),
+    grid = original.GetBrickGrid().Grid)
+  on r.Failed { BroadcastChatMessage("no room for the copy") }
+}
+```
+
+### DeleteBrick
+```
+brick.DeleteBrick() -> { Failed: exec }
+```
+
+Delete a brick after the current update, if the gate's owner may build on it.
+Receiver on `brick`.
+
+### Reading a brick
+```
+brick.GetBrickAsset() -> entity
+brick.GetBrickLocalPosition() -> vector
+brick.GetBrickOrientation() -> int
+brick.GetBrickSize() -> { Size: vector, Extent: vector }
+brick.GetBrickLocation() -> vector
+brick.GetBrickRotation() -> rotator
+brick.GetBrickLocationRotation() -> { Location: vector, Rotation: rotator }
+brick.GetBrickGrid() -> { Grid: entity, OuterGrid: entity }
+brick.GetBrickOwner() -> { Owner: entity, OwnerName: string }
+```
+
+`GetBrickAsset` gives the brick asset the brick was placed from, for
+`PlaceBrick`. `GetBrickLocalPosition` and `GetBrickOrientation` read where the
+brick's center sits and which way it faces on its own grid. `GetBrickSize`
+gives its `Size`, its full measurements in grid units (a 1x1 brick is
+`10, 10, 12`), and its `Extent`, the size after its orientation. `GetBrickLocation`,
+`GetBrickRotation` and `GetBrickLocationRotation` read its world-space
+transform; inside a microchip, they read the outermost microchip brick's.
+`GetBrickGrid` gives the grid the brick is on, and `OuterGrid`, the grid its
+outermost microchip brick is on when the brick is inside a microchip.
+`GetBrickOwner` gives the owner's name, and the owner player itself only while
+they are online. All receive on `brick`.
+
+### Moving and resizing a brick
+```
+brick.SetBrickLocalPosition(position: vector) -> { Failed: exec }
+brick.SetBrickOrientation(orientation: int) -> { Failed: exec }
+brick.SetBrickLocalPositionOrientation(position: vector, orientation: int) -> { Failed: exec }
+brick.SetBrickSize(size: vector, position: vector) -> { Failed: exec }
+```
+
+Move or turn a brick on its own grid, or both in one step, if it fits there
+and the gate's owner may build on it. `SetBrickSize` resizes a procedural
+brick and places it at `position`. When the game refuses, each continues on
+`Failed` (see [PlaceBrick](#placebrick)). All receive on `brick`.
+
+```wirescript
+in lift: exec
+in platform: brick
+
+on lift {
+  let r = platform.SetBrickLocalPosition(platform.GetBrickLocalPosition() + Vec(0.0, 0.0, 12.0))
+  on r.Failed { BroadcastChatMessage("something is in the way") }
+}
+```
+
+### Finding bricks
+```
+GetBrickAtLocalPosition(position: vector, grid?: entity) -> brick
+bricks.fillFromBoxBricks(min: vector, max: vector, grid?: entity) -> { Count: int, Truncated: bool, Failed: exec }
+components.fillFromBrickComponents(brick: brick)
+component.GetComponentBrick() -> brick
+```
+
+`GetBrickAtLocalPosition` gives the brick containing a position on `grid`.
+`fillFromBoxBricks` replaces a `brick[]` with the bricks overlapping the box
+from `min` to `max` on `grid`, within the game's limits: `Count` is how many it
+found, auto-unwrapped, and `Truncated` is `true` when the limit cut the list
+short. Both use the global grid when `grid` is left out, and find others'
+bricks only if the gate's owner may detect others' entities.
+`fillFromBrickComponents` replaces a `Component[]` with every component on a
+brick. Their function-call forms are `GetBricksInBox(bricks, min, max, grid?)`
+and `GetComponentsOfBrick(components, brick)` (see
+[Callable gate builtins](#callable-gate-builtins)). `GetComponentBrick` gives
+the brick a component reference is on, and receives on any component
+reference.
+
+```wirescript
+in clear: exec
+var found: brick[]
+
+on clear {
+  let r = found.fillFromBoxBricks(Vec(-100.0, -100.0, 0.0), Vec(100.0, 100.0, 50.0))
+  for b in found {
+    b.DeleteBrick()
+  }
+}
+```
+
 ## Environment and Components (Exec)
 
 ### Environment settings
@@ -1265,17 +1483,16 @@ with their own types (`light.Brightness` is a `float`). The game converts a
 written value to the property's type and leaves a wired property alone.
 `RemoveComponent` removes the brick's component of that type after the current
 update, unless an `AddComponent` of its type runs first. It takes the brick,
-not a reference. No gate gives a reference's brick, so `component.Remove()` is
-`WS110`. The component types are the ones a
+not a reference, so `component.Remove()` is `WS110`: write
+`component.GetComponentBrick().RemoveComponent($Component/<type>)`. The component types are the ones a
 player can add to a brick (see [Components](expressions.md#components)), and
 the editor completes a reference's properties.
 
 A reference can be passed to a `mod` taking `Component<PointLight>`, or
 `Component` for a reference of any type. It can be
 stored in a `var`, an array (`Component<PointLight>[]`) or a map value, but not
-used as a map key (`WS039`). The property lists come from the
-save schema, so they may name fields the game's own picker does not offer
-(unverified).
+used as a map key (`WS039`). The property lists are the ones the game's own
+Property Name picker offers.
 
 ```wirescript
 in go: exec
@@ -1633,7 +1850,7 @@ Spawns an explosion of a given projectile/explosion class.
 
 ```wirescript
 on hit {
-  SpawnExplosion($BRWeaponProjectile/Grenade, instigator = attacker, scale = 2.0, damage = 1.5)
+  SpawnExplosion($BRWeaponProjectile/stick_grenade, instigator = attacker, scale = 2.0, damage = 1.5)
 }
 ```
 
@@ -1652,7 +1869,7 @@ from the gate's brick.
 
 ```wirescript
 on hit {
-  SpawnExplosionAt(Vec(0.0, 0.0, 200.0), $BRWeaponProjectile/Grenade, instigator = attacker)
+  SpawnExplosionAt(Vec(0.0, 0.0, 200.0), $BRWeaponProjectile/stick_grenade, instigator = attacker)
 }
 ```
 
@@ -1673,14 +1890,16 @@ on hit {
 | `detectPlayers1` to `detectPlayers4` | `bool` | No | Detect players on collision channels 1-4 (**default true**) |
 | `detectPhysics` | `bool` | No | Detect physics-simulating objects (**default true**) |
 | `detectMap` | `bool` | No | Detect the static world / environment (**default true**) |
+| `detectDrops` | `bool` | No | Detect dropped items (**default false**) |
 | `ignoreOwningGrid` | `bool` | No | Exclude the grid this gate sits on, so it cannot hit itself (**default true**) |
 | `collisionChannel` | `SweepCollisionChannel` | No | Collision channel to sweep on (`EBRSweepCollisionChannel`: 0 Physics, 1 Weapon, 2 Interaction, 3 Tool, 4-7 Player1-4, 8 NoAdditionalRestriction, the default) |
 
-> **Detection is on by default.** Every `detect*` flag defaults to `true`, so a
-> Sweep with none set hits bricks, players, physics objects and the map. Turn off
-> what it should pass through: `detectPlayers1 = false` (to `4`) to ignore
-> players, `detectMap = false` to ignore the static world. `SweepSimple`'s
-> `detect*` flags default to `true` the same way.
+> **Detection is on by default.** Every `detect*` flag but `detectDrops`
+> defaults to `true`, so a Sweep with none set hits bricks, players, physics
+> objects and the map. Turn off what it should pass through:
+> `detectPlayers1 = false` (to `4`) to ignore players, `detectMap = false` to
+> ignore the static world. `SweepSimple`'s `detect*` flags default to `true`
+> the same way.
 
 Returns a record with fields:
 - `HitDistance: float`: Distance to hit point
@@ -1795,6 +2014,23 @@ character.GetWeaponChamberAmmo(resource: entity, slot: int) -> int
 character.IncWeaponChamberAmmo(resource: entity, slot: int, amount: int)
 character.SetWeaponChamberAmmo(resource: entity, slot: int, amount: int)
 ```
+
+`resource` is an ammo type, an `$Ammo/<name>` reference: `$Ammo/light`,
+`medium`, `heavy`, `magnum`, `shotgun`, `black_powder`, `explosive`, `plasma`,
+`pulse`, `arrow` or `mana`, in any case (`$Ammo/Light`). The name is the
+resource's content ID without its `base:resources/ammo_`, and the full ID works
+too (`$Ammo/base:resources/ammo_light`). A weapon is not one.
+
+```wirescript
+on ChatCommand("ammo", "Fills your light ammo") -> (controller, arguments) {
+  let c = controller.CharacterOf()
+  c.GrantAmmo($Ammo/Light, 60)
+}
+```
+
+A player keeps a reserve of each ammo type, apart from their inventory
+slots. `GrantAmmo` adds `amount` to it and `SetAmmo` sets it, both held to
+the limits the team's rules allow, and `GetAmmo` reads it.
 
 The `CharacterFiredWeapon(character, direction, start, weapon, weaponName)` event fires when a player
 fires a weapon (`direction`/`start` are vectors). `Sweep`/`SweepSimple` results also
@@ -2065,7 +2301,7 @@ the same operation; the receiver is the first argument:
 | `ResizeArray(a, n, x)` | `a.resize(n, x)` | | `ArrayMinimum(a)` | `a.min()` |
 | `JoinArray(a, sep?)` | `a.join(sep?)` | | | |
 
-**Array fills** (Gamemode / Zone gates, the function-call twins of the
+**Array fills** (Gamemode / Zone / Brick gates, the function-call twins of the
 [`fillFrom*` array methods](#zone-array-fills-exec-array-methods)):
 
 | Builtin | Same as |
@@ -2074,6 +2310,8 @@ the same operation; the receiver is the first argument:
 | `FillArrayFromTeamMembers(a, team)` | `a.fillFromTeam(team)` |
 | `GetPlayersInZone(a, zone, tagFilter?)` | `a.fillFromZonePlayers(zone, tagFilter?)` |
 | `GetEntitiesInZone(a, zone, tagFilter?)` | `a.fillFromZoneEntities(zone, tagFilter?)` |
+| `GetBricksInBox(a, min, max, grid?)` | `a.fillFromBoxBricks(min, max, grid?)` |
+| `GetComponentsOfBrick(a, brick)` | `a.fillFromBrickComponents(brick)` |
 
 **Maps**: map to the [map methods](#maps-var-m-mapk-v) of the same name:
 

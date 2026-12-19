@@ -50,7 +50,7 @@ Several lessons end with a part you can use as it is:
 | [Welcome Zone](welcome-zone.md) | Attached Zone, Text Decal | [Maps](../values/maps.md) |
 | [Teleporter Pad](teleporter-pad.md) | Attached Zone, Teleport Destination | [Maps](../values/maps.md) |
 | [Shooting Gallery](shooting-gallery.md) | Target, Text Decal, Button | [Looping Over a Map](../loops/looping-over-a-map.md), [Rich Text](../strings/rich-text.md), [Per-Player State](../references/per-player-state.md) |
-| [Healing Zone](healing-zone.md) (needs admin to load) | Attached Zone | [Looping Over a List](../loops/looping-over-a-list.md) |
+| [Healing Zone](healing-zone.md) | Attached Zone | [Looping Over a List](../loops/looping-over-a-list.md) |
 | [Launch Pad](launch-pad.md) | Attached Zone | [Reacting to the Game](../reacting-to-the-game.md), [Vectors and Colors](../values/vectors-and-colors.md) |
 | [Item Dispenser](item-dispenser.md) | Button, Text Decal | [Maps](../values/maps.md) |
 | [Paint Gun](paint-gun.md) | Switch, Button, Point Light | [Remote Control](../input/remote-control.md), [Forking and Merging](../events/forking-and-merging.md), [Game Enums](../enums/game-enums.md), [Weighted Loot](../random/weighted-loot.md) |

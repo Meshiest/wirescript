@@ -690,8 +690,8 @@ the compiler discovers them from the game's own config enums (the same ones
 that back a gate's settings-menu fields), so the exact set and its variants
 track whatever build the compiler was generated against.
 
-`BrickMaterial` (`Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Metal`,
-`Hologram`) is built in the same way from the game's brick material enum. It is
+`BrickMaterial` (`Plastic`, `Glass`, `TranslucentPlastic`, `Glow`,
+`Lantern`, `Metal`, `Hologram`) is built in the same way from the game's brick material enum. It is
 the value [`@material`](statements.md#color--material-brick-color-and-material)
 takes rather than a gate setting. Its members are bare only as that argument
 (`@material(Glow)`); everywhere else write them qualified, `BrickMaterial.Glow`.

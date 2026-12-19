@@ -38,13 +38,17 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
     );
 
     // Stateful exec value gates
-    // Advance per exec pulse: Cycle returns 0..Count-1, Toggle flips a bool.
+    // Advance per exec pulse: Cycle returns 0..Count-1 (Count 0 counts up
+    // without wrapping, `reset` holds it at 0 while true), Toggle flips a bool.
     m.insert(
         "Cycle",
         CallSpec {
             name: "Cycle",
             gate_class: gc::EXEC_CYCLE,
-            params: vec![CallParam::req("count", WirePort::Count, Type::Int)],
+            params: vec![
+                CallParam::req("count", WirePort::Count, Type::Int),
+                CallParam::opt("reset", WirePort::BReset, Type::Bool),
+            ],
             exec: true,
             outputs: vec![CallOutput::plain(WirePort::Output, Type::Int)],
             receiver: None,

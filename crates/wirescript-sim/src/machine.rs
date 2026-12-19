@@ -389,6 +389,11 @@ impl Machine {
                     self.timed.push(id);
                     State::Dampen([0.0; 4])
                 }
+                // Reset holds Output at 0 every tick it is true, pulsed or not.
+                Op::Cycle if g.input("bReset").is_some() => {
+                    self.timed.push(id);
+                    State::None
+                }
                 Op::PrefabSpawner => {
                     self.timed.push(id);
                     State::Spawner(Vec::new())
@@ -1551,10 +1556,18 @@ impl Machine {
             Op::Cycle => {
                 let down = self.graph.gate(g).inputs[i as usize].name == "ExecDown";
                 let count = self.read_named(g, "Count")?.and_then(|v| v.as_int()).unwrap_or(0);
+                let reset = self.read_named(g, "bReset")?.is_some_and(|v| v.truthy());
                 if let Some(o) = self.graph.gate(g).output("Output") {
                     let now = self.outs[g as usize][o as usize].as_ref().and_then(Value::as_int).unwrap_or(0);
                     let step = if down { -1 } else { 1 };
-                    let next = if count <= 0 { 0 } else { (now + step).rem_euclid(count) };
+                    // Count 0 counts without wrapping; Reset holds it at 0.
+                    let next = if reset {
+                        0
+                    } else if count <= 0 {
+                        now.wrapping_add(step)
+                    } else {
+                        (now + step).rem_euclid(count)
+                    };
                     self.set_out(g, o, Some(Value::Int(next)));
                 }
                 if down {
@@ -1868,6 +1881,15 @@ impl Machine {
                     let State::Dampen(velocity) = &mut self.state[g as usize] else { continue };
                     let next = dampen(now.as_ref(), target, smooth, dt, velocity);
                     self.set_out_named(g, "Value", next);
+                }
+                Op::Cycle => {
+                    if !self.read_named(g, "bReset")?.is_some_and(|v| v.truthy()) {
+                        continue;
+                    }
+                    let Some(o) = self.graph.gate(g).output("Output") else { continue };
+                    if self.outs[g as usize][o as usize].as_ref().and_then(Value::as_int) != Some(0) {
+                        self.set_out(g, o, Some(Value::Int(0)));
+                    }
                 }
                 _ => {}
             }

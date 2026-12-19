@@ -178,6 +178,14 @@ pub(in crate::lower) fn lower_builtin_call(
         let Some(&arg_expr) = bound.get(p.name) else {
             continue;
         };
+        // A constant member of an enum rule setting's enum is written as its
+        // number.
+        if p.port == WirePort::Value
+            && let Some(n) = rule_enum_member(spec, &bound, arg_expr)
+        {
+            properties.insert(p.port.sym(), Literal::Int(n));
+            continue;
+        }
         if let ParamOutcome::Wire =
             bake_or_wire_param(ctx, spec, p, arg_expr, &mut properties, &mut vec2_axes)
         {
@@ -314,6 +322,25 @@ fn bind_builtin_args<'a>(
     bound
 }
 
+/// The number of `value` when `spec` is Set Player/Team Rule Property, its
+/// rule setting is an enum and `value` is a constant member of it.
+fn rule_enum_member(
+    spec: &crate::catalog::calls::CallSpec,
+    bound: &HashMap<&str, &Expr>,
+    value: &Expr,
+) -> Option<i64> {
+    if !crate::typecheck::rules::sets_rule_property(spec.gate_class) {
+        return None;
+    }
+    let (_, property) = crate::typecheck::rules::rule_arg(bound.get("rule")?)?;
+    let crate::catalog::properties::PropertyType::Enum(e) =
+        crate::catalog::properties::property_type(property?)
+    else {
+        return None;
+    };
+    crate::typecheck::props::enum_member_of(&e, value)
+}
+
 /// Bake the constant argument `arg_expr` of param `p` into the gate's data, or
 /// report that it takes a wire.
 fn bake_or_wire_param(
@@ -324,6 +351,28 @@ fn bake_or_wire_param(
     properties: &mut HashMap<Sym, Literal>,
     vec2_axes: &mut Vec2Axes,
 ) -> ParamOutcome {
+    // A player or team rule gate's `$Rule/<name>` is its RuleType setting, the rule's
+    // class name; `$Rule/<name>/<property>` also sets PropertyName. Typecheck
+    // has checked the reference (WS110).
+    if p.port == WirePort::RuleType {
+        match crate::typecheck::rules::rule_arg(arg_expr) {
+            Some((rule, property)) => {
+                properties.insert(p.port.sym(), Literal::String(rule.option.clone()));
+                if let Some(prop) = property {
+                    properties.insert(
+                        WirePort::PropertyName.sym(),
+                        Literal::String(prop.name.clone()),
+                    );
+                }
+            }
+            None => ctx.error(
+                "WS110",
+                format!("`{}` takes the rule as a constant `$Rule/<name>`", spec.name),
+                arg_expr.range(),
+            ),
+        }
+        return ParamOutcome::Handled;
+    }
     // A dotted port is a Vector2D composite sub-port: a constant axis is
     // baked below, a runtime axis wires the float sub-port.
     if let Some((parent, axis)) = p.port.as_str().split_once('.') {
@@ -415,8 +464,11 @@ fn bake_or_wire_param(
         // wire-variant data field; other gates get a wired Make* gate
         // from the materialize pass. A rerouter has no data struct, so
         // an inlined property would be dropped at emit: it always wires.
+        // `AddInventoryEntry`'s brick `size` is a vector field of its entry,
+        // written by the emitter, so it inlines too.
         let inlinable = spec.gate_class != gc::REROUTER
-            && (!matches!(
+            && (spec.gate_class == gc::CHARACTER_ADD_INVENTORY_ENTRY
+                || !matches!(
                 lit,
                 Literal::Vector { .. }
                     | Literal::Rotator { .. }

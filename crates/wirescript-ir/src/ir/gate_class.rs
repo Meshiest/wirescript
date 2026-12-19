@@ -252,6 +252,18 @@ pub const PLAYERSTATE_HAS_ROLE: &str = "BrickComponentType_Exec_PlayerState_HasR
 // Character inventory
 pub const CHARACTER_SET_INVENTORY_ENTRY: &str =
     "BrickComponentType_Exec_Character_SetInventoryEntry";
+pub const CHARACTER_ADD_INVENTORY_ENTRY: &str =
+    "BrickComponentType_Exec_Character_AddInventoryEntry";
+pub const ADD_PLAYER_RULE: &str = "BrickComponentType_Exec_AddPlayerRule";
+pub const REMOVE_PLAYER_RULE: &str = "BrickComponentType_Exec_RemovePlayerRule";
+pub const HAS_PLAYER_RULE: &str = "BrickComponentType_Exec_HasPlayerRule";
+pub const GET_PLAYER_RULE_PROPERTY: &str = "BrickComponentType_Exec_GetPlayerRuleProperty";
+pub const SET_PLAYER_RULE_PROPERTY: &str = "BrickComponentType_Exec_SetPlayerRuleProperty";
+pub const ADD_TEAM_RULE: &str = "BrickComponentType_Exec_AddTeamRule";
+pub const REMOVE_TEAM_RULE: &str = "BrickComponentType_Exec_RemoveTeamRule";
+pub const HAS_TEAM_RULE: &str = "BrickComponentType_Exec_HasTeamRule";
+pub const GET_TEAM_RULE_PROPERTY: &str = "BrickComponentType_Exec_GetTeamRuleProperty";
+pub const SET_TEAM_RULE_PROPERTY: &str = "BrickComponentType_Exec_SetTeamRuleProperty";
 
 // Stateful exec value gates
 pub const EXEC_CYCLE: &str = "BrickComponentType_Exec_Cycle";
@@ -403,6 +415,28 @@ pub const CONTAINER_CHANGE_DETECTOR: &str = "BrickComponentType_Expr_ContainerCh
 pub const EVENT_LOADED: &str = "BrickComponentType_Event_Loaded";
 pub const GET_BRICK_PROPERTY: &str = "BrickComponentType_Exec_GetBrickProperty";
 pub const SET_BRICK_PROPERTY: &str = "BrickComponentType_Exec_SetBrickProperty";
+pub const COMPONENT_GET_BRICK: &str = "BrickComponentType_Exec_Component_GetBrick";
+
+// Brick gates
+pub const BRICK_DELETE: &str = "BrickComponentType_Exec_Brick_Delete";
+pub const BRICK_GET_ASSET: &str = "BrickComponentType_Exec_Brick_GetAsset";
+pub const BRICK_GET_AT_LOCAL_POSITION: &str = "BrickComponentType_Exec_Brick_GetAtLocalPosition";
+pub const BRICK_GET_COMPONENTS: &str = "BrickComponentType_Exec_Brick_GetComponents";
+pub const BRICK_GET_GRID: &str = "BrickComponentType_Exec_Brick_GetGrid";
+pub const BRICK_GET_IN_BOX: &str = "BrickComponentType_Exec_Brick_GetInBox";
+pub const BRICK_GET_LOCAL_POSITION: &str = "BrickComponentType_Exec_Brick_GetLocalPosition";
+pub const BRICK_GET_LOCATION: &str = "BrickComponentType_Exec_Brick_GetLocation";
+pub const BRICK_GET_LOCATION_ROTATION: &str = "BrickComponentType_Exec_Brick_GetLocationRotation";
+pub const BRICK_GET_ORIENTATION: &str = "BrickComponentType_Exec_Brick_GetOrientation";
+pub const BRICK_GET_OWNER: &str = "BrickComponentType_Exec_Brick_GetOwner";
+pub const BRICK_GET_ROTATION: &str = "BrickComponentType_Exec_Brick_GetRotation";
+pub const BRICK_GET_SIZE: &str = "BrickComponentType_Exec_Brick_GetSize";
+pub const BRICK_PLACE: &str = "BrickComponentType_Exec_Brick_Place";
+pub const BRICK_SET_LOCAL_POSITION: &str = "BrickComponentType_Exec_Brick_SetLocalPosition";
+pub const BRICK_SET_LOCAL_POSITION_ORIENTATION: &str =
+    "BrickComponentType_Exec_Brick_SetLocalPositionOrientation";
+pub const BRICK_SET_ORIENTATION: &str = "BrickComponentType_Exec_Brick_SetOrientation";
+pub const BRICK_SET_SIZE: &str = "BrickComponentType_Exec_Brick_SetSize";
 pub const FUNCTION_CALL: &str = "BrickComponentType_FunctionCall";
 
 // Quaternion make/split/dot
@@ -435,6 +469,7 @@ pub const ENTITY_GET_SPEED: &str = "BrickComponentType_Exec_Entity_GetSpeed";
 pub const ENTITY_GET_TEAM: &str = "BrickComponentType_Exec_Entity_GetTeam";
 pub const ENTITY_SET_TEAM: &str = "BrickComponentType_Exec_Entity_SetTeam";
 pub const ENTITY_IS_FROZEN: &str = "BrickComponentType_Exec_Entity_IsFrozen";
+pub const ENTITY_GET_DROP_CONTENTS: &str = "BrickComponentType_Exec_Entity_GetDropContents";
 pub const CHARACTER_GET_AMMO: &str = "BrickComponentType_Exec_Character_GetAmmo";
 pub const CHARACTER_GRANT_AMMO: &str = "BrickComponentType_Exec_Character_GrantAmmo";
 pub const CHARACTER_SET_AMMO: &str = "BrickComponentType_Exec_Character_SetAmmo";

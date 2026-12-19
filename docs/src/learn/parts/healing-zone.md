@@ -8,9 +8,6 @@
 </div>
 <!-- /learn-links -->
 
-Needs admin to load: it changes players' health with the **Set Player
-Damage** gate, which only an admin can place.
-
 Stand in the zone and your wounds heal a little every second. Turned around,
 the same chip makes a zone that hurts.
 
@@ -35,7 +32,7 @@ zone "Zone Ref" -> chip room
 
 ## Code
 
-```wirescript name=pp5-healing admin
+```wirescript name=pp5-healing
 // Damage healed per tick of the zone.
 const HEAL = 10.0
 // Seconds between ticks.
@@ -59,7 +56,7 @@ on Clock(interval = EVERY) {
 
 ## Wire it
 
-1. Compile the chip and paste it in-game, as an admin.
+1. Compile the chip and paste it in-game.
 2. Wire the Attached Zone's **Zone Ref** to `room`.
 
 ## Check it in game

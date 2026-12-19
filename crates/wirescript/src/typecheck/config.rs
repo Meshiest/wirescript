@@ -285,3 +285,48 @@ pub(super) fn validate_data_driven_config(
         ),
     }
 }
+
+/// The `AddInventoryEntry` arguments that choose what its one entry holds.
+const INVENTORY_ENTRY_KINDS: [&str; 4] = ["item", "brick", "entityType", "prefab"];
+
+/// `AddInventoryEntry` writes a single entry, so exactly one of `item`,
+/// `brick`, `entityType` or `prefab` is given, and `size` shapes only a brick
+/// (WS028). `args` are bound as `check_args` binds them: positional ones by
+/// index, the receiver first.
+pub(super) fn check_inventory_entry_kind(
+    ctx: &mut TypeCheckCtx<'_>,
+    spec: &CallSpec,
+    args: &[CallArg],
+    range: &SourceRange,
+) {
+    if spec.gate_class != crate::ir::gate_class::CHARACTER_ADD_INVENTORY_ENTRY {
+        return;
+    }
+    let bound: Vec<&str> = args
+        .iter()
+        .enumerate()
+        .filter_map(|(i, a)| match a {
+            CallArg::Positional(_) => spec.params.get(i).map(|p| p.name),
+            CallArg::Named { name, .. } => Some(name.as_str()),
+            CallArg::Spread(_) => None,
+        })
+        .collect();
+    let kinds = INVENTORY_ENTRY_KINDS
+        .iter()
+        .filter(|k| bound.contains(k))
+        .count();
+    if kinds != 1 {
+        ctx.emit(
+            "WS028",
+            "AddInventoryEntry takes exactly one of item, brick, entityType or prefab".to_string(),
+            range.clone(),
+        );
+    }
+    if bound.contains(&"size") && !bound.contains(&"brick") {
+        ctx.emit(
+            "WS028",
+            "AddInventoryEntry's size applies only to a brick entry".to_string(),
+            range.clone(),
+        );
+    }
+}

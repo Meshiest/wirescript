@@ -498,7 +498,7 @@ let c = (a + b) * c
 asset and prefab references
 ================================================================================
 
-let a = $BRItemBase/Weapon_Pistol
+let a = $Item/base:weapons/pistol
 let b = $BrickFontDescriptor/IosevkaTerm
 let c = $./turret.brz
 let d = $/abs/path/file.brz

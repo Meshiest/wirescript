@@ -127,7 +127,10 @@ The game's **Lighting** environment (stored as `Studio`).
 
 | Property | Reads and writes as |
 |---|---|
-| `Scenarios` | not available: an array, which a property gate cannot carry |
+| `bLivingRoomLight` | `bool` |
+| `bKitchenLight` | `bool` |
+| `bBarLight` | `bool` |
+| `bPantryLight` | `bool` |
 
 ### `Environment.Universe`
 

@@ -844,8 +844,8 @@ chip {
   they style its Variable gate brick, or every field's gate for a record.
 - `@color` takes a `color`, from `Color(r, g, b)` (linear, 0 to 1) or
   `ColorSRGB(r, g, b, a)` (bytes, 0 to 255). `@material` takes a
-  `BrickMaterial`: `Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Metal` or
-  `Hologram` (see [Built-in game enums](enums.md#built-in-game-enums)). A bare
+  `BrickMaterial`: `Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Lantern`,
+  `Metal` or `Hologram` (see [Built-in game enums](enums.md#built-in-game-enums)). A bare
   member name works as the whole argument, `@material(Glow)`, as well as the
   qualified `BrickMaterial.Glow`. A value of another type is `WS003`.
 - A constant value is set on the brick itself. On a **top-level `var`** the

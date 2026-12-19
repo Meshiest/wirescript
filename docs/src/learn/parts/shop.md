@@ -43,8 +43,8 @@ button3 Character -> chip buyer2
 const EARN = 1                                // coins per press of the earn button
 const PRICE_1 = 3                             // price of item 1
 const PRICE_2 = 10                            // price of item 2
-const ITEM_1 = $BRItemBase/Weapon_Bandage     // item 1
-const ITEM_2 = $BRItemBase/Weapon_Pickaxe     // item 2
+const ITEM_1 = $Item/bandage     // item 1
+const ITEM_2 = $Item/pickaxe     // item 2
 
 @left in earn: int
 @left in earner: character
@@ -132,7 +132,7 @@ on Change(buy2) {
 ## Change it
 
 - Sell other items: the editor lists every item name after
-  `$BRItemBase/`. Change `ITEM_1` and `PRICE_1`.
+  `$Item/`. Change `ITEM_1` and `PRICE_1`.
 - Earn coins from a **Target** instead of a button: make `earn` an
   `exec` pin, change its handler to `on earn` without the `pressed` check,
   and wire **Just Hit** to
@@ -157,7 +157,7 @@ press, never a release. Each button keeps its own last count (`lastEarn`,
 `last1`, `last2`). **Held** stays on while anyone holds the button, so a
 second player's press during that time would not turn it on again, though
 **Press Count** and **Character** both change. `AddInventoryItem` adds an
-item to the buyer's inventory. The item is a constant `$BRItemBase/...`
+item to the buyer's inventory. The item is a constant `$Item/...`
 asset reference, chosen when the chip is compiled.
 
 Back to [Parts](README.md).

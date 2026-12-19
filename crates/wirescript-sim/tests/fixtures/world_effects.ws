@@ -5,8 +5,8 @@ on ChatCommand("boom", "Makes noise") -> (controller, arguments) {
   PlayGlobalAudio($BrickOneShotAudioDescriptor/BOSA_Buttons_Button_1_Press)
   c.PlayClientAudio($BrickOneShotAudioDescriptor/BOSA_Buttons_Button_1_Press, volume = 0.5)
   c.PlayAudioAt($BrickOneShotAudioDescriptor/BOSA_Buttons_Button_2_Press, pitch = 2.0)
-  SpawnExplosion($BRWeaponProjectile/Projectile_Bazooka, instigator = c, offset = Vec(0.0, 0.0, 50.0))
-  SpawnExplosionAt(c.GetLocation(), $BRWeaponProjectile/Projectile_Bazooka)
+  SpawnExplosion($BRWeaponProjectile/bazooka, instigator = c, offset = Vec(0.0, 0.0, 50.0))
+  SpawnExplosionAt(c.GetLocation(), $BRWeaponProjectile/bazooka)
 }
 
 on ChatCommand("look", "Sweeps ahead") -> (controller, arguments) {

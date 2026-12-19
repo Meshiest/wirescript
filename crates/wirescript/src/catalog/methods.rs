@@ -24,6 +24,8 @@ pub enum ArgTy {
     Bool,
     String,
     Entity,
+    Vector,
+    Brick,
     /// A `zone` rerouter reference; on the wire it is the entity object it
     /// carries.
     Zone,
@@ -41,6 +43,8 @@ impl ArgTy {
             (Self::Bool, _) => Type::Bool,
             (Self::String, _) => Type::String,
             (Self::Entity, _) => Type::Entity,
+            (Self::Vector, _) => Type::Vector,
+            (Self::Brick, _) => Type::Brick,
             (Self::Zone, _) => Type::Zone,
         }
     }
@@ -231,9 +235,10 @@ pub fn method_return_type(gate: &str, lowering: &Lowering, kind: &ContainerKind)
 }
 
 /// The value outputs of `gate` on a receiver of `kind`, as lowering declares
-/// them: the catalog's outputs minus the exec-out and minus any output that
-/// shares its name with an input (the gate's pass-through of that input, e.g.
-/// `find`'s `Value`). A generic `any` output carries the container's element
+/// them: the catalog's outputs minus the `ExecOut` the call chains through and
+/// minus any output that shares its name with an input (the gate's
+/// pass-through of that input, e.g. `find`'s `Value`). Another exec output
+/// (`Failed`) stays, as an exec field of the result. A generic `any` output carries the container's element
 /// (an array's element, a map's value). `result` comes first, the output emit
 /// reads a gate's value type from; the rest keep the catalog's order.
 pub fn gate_outputs(
@@ -259,13 +264,13 @@ pub fn gate_outputs(
         .component
         .outputs
         .iter()
-        .filter(|p| p.ty != super::RawPortType::Exec && !inputs.contains(p.name.as_str()))
+        .filter(|p| p.name != "ExecOut" && !inputs.contains(p.name.as_str()))
         .map(|p| {
             let port = WirePort::from_name(&p.name);
             let ty = port_types
                 .iter()
                 .find(|(q, _)| *q == port)
-                .map_or_else(|| p.ty.to_type(elem, &Type::Any), |(_, t)| t.clone());
+                .map_or_else(|| p.ty.to_type(elem, &Type::Exec), |(_, t)| t.clone());
             (port, ty)
         })
         .collect();

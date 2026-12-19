@@ -5,7 +5,7 @@
 
 **Before this:** [Spawning a Prefab](spawning.md)
 
-**Next steps:** [Prefab Files](prefab-files.md)
+**Next steps:** [Prefab Files](prefab-files.md), [Prefabs in the Inventory](inventory.md)
 
 </div>
 <!-- /learn-links -->

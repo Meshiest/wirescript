@@ -349,7 +349,7 @@ on Loaded() {
 }
 ```
 
-Nothing in the language creates a brick, and no gate reads one. A brick comes from the editor, a port or an event.
+A brick comes from the editor, a port, an event, or a gate that finds or places one: `PlaceBrick`, `GetBrickAtLocalPosition`, `fillFromBoxBricks`, `GetComponentBrick`, a `Sweep`'s `HitBrick` and `GetMicrochipBrick()`. The [brick builtins](builtins.md#bricks-exec) read, move, resize and delete it.
 
 ### Array Types (`T[]`)
 

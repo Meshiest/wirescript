@@ -5,7 +5,7 @@
 
 **Before this:** [Remembering Values](state.md)
 
-**Next steps:** [Is It Working?](is-it-working.md), [Lists](values/lists.md), [Taking Text Apart](strings/taking-text-apart.md), [Templates Chosen at Run Time](templates/runtime-templates.md), [Exec Pins](events/exec-pins.md), [Mods](abstraction/mods.md), [Records](data/records.md), [Counting Loops](loops/counting-loops.md), [Dice](random/dice.md), [Seat Controls](input/seat-controls.md), [Object References](references/object-references.md), [Spawning a Prefab](prefabs/spawning.md), [Distance and Direction](space/distance-and-direction.md), [Easing](motion/easing.md), [Messages to One Player](screen/messages-to-one-player.md)
+**Next steps:** [Is It Working?](is-it-working.md), [Lists](values/lists.md), [Taking Text Apart](strings/taking-text-apart.md), [Templates Chosen at Run Time](templates/runtime-templates.md), [Exec Pins](events/exec-pins.md), [Mods](abstraction/mods.md), [Records](data/records.md), [Counting Loops](loops/counting-loops.md), [Dice](random/dice.md), [Seat Controls](input/seat-controls.md), [Object References](references/object-references.md), [Spawning a Prefab](prefabs/spawning.md), [Distance and Direction](space/distance-and-direction.md), [Easing](motion/easing.md), [Messages to One Player](screen/messages-to-one-player.md), [Placing Bricks](bricks/placing-bricks.md)
 
 **Parts that use this:** [Toggle Light](parts/toggle-light.md), [Zone Chime](parts/zone-chime.md), [Drawbridge](parts/drawbridge.md), [Clock Sign](parts/clock-sign.md), [Pressure Pad Door](parts/pressure-pad-door.md), [Launch Pad](parts/launch-pad.md)
 

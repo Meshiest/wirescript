@@ -1,5 +1,5 @@
 //! An asset reference compared against an entity value
-//! (`weapon == $BRItemBase/Weapon_Pickaxe`) must register the asset in the
+//! (`weapon == $Item/pickaxe`) must register the asset in the
 //! world's external-asset table and compare against it as a real `weak_object`
 //! reference, never a null object.
 
@@ -9,7 +9,7 @@ use wirescript::{CompileInput, compile_to_world};
 #[test]
 fn asset_compare_registers_asset() {
     let src = "on CharacterDamaged() -> (c, dmg, atk, weapon, wname) {\n\
-               if weapon == $BRItemBase/Weapon_Pickaxe {\n\
+               if weapon == $Item/pickaxe {\n\
                }\n\
                }";
     let r = match compile_to_world(
@@ -22,7 +22,7 @@ fn asset_compare_registers_asset() {
     let refs = &r.world.global_data.external_asset_references;
     assert!(
         refs.iter()
-            .any(|(t, n)| t.as_str() == "BRItemBase" && n.as_str() == "Weapon_Pickaxe"),
+            .any(|(t, n)| t.as_str() == "BRItemBase" && n.as_str() == "base:weapons/pickaxe"),
         "the pickaxe asset should be registered as an external reference, got {refs:?}"
     );
 

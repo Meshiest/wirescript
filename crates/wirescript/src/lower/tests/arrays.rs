@@ -165,7 +165,8 @@ fn every_canonical_array_method_lowers() {
         a.fill(3)\n  a.resize(4, 0)\n  let s = a.sum()\n  let lo = a.min()\n  let hi = a.max()\n  \
         let av = a.average()\n  let j = a.join(\", \")\n  b.append(a)\n  b.copyFrom(a)\n  b.slice(a, 0, 2)\n  \
         a.fillFromPlayers()\n  a.fillFromTeam(ent)\n  a.fillFromZoneEntities(z)\n  \
-        a.fillFromZonePlayers(z)\n  a.sortMultiple(b)\n}";
+        a.fillFromZonePlayers(z)\n  a.fillFromBrickComponents(GetMicrochipBrick())\n  \
+        bricks.fillFromBoxBricks(Vec(0.0, 0.0, 0.0), Vec(1.0, 1.0, 1.0))\n  a.sortMultiple(b)\n}";
     let r = compile_ok(src);
     assert!(
         !has_unsupported(&r.module),

@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
     // Character inventory
-    // `char.GiveWeapon($BRItemBase/Weapon_Pistol, slot)` sets an inventory slot
+    // `char.GiveWeapon($Item/pistol, slot)` sets an inventory slot
     // to an item asset, carried as the nested EntryPlan.ItemTypeIfItem that the
     // emitter builds.
     m.insert(
@@ -21,8 +21,31 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
         ),
     );
 
+    // `char.AddInventoryEntry(prefab = $./tree.brz, count = 3)` appends one
+    // entry built from its settings: exactly one of an item, a brick, an entity
+    // type or a prefab (typecheck's WS028), all constant. The emitter writes it
+    // as the gate's `Entry` (a `BRInventoryEntryVariant`); these ports name
+    // fields of that entry, not of the gate.
+    m.insert(
+        "AddInventoryEntry",
+        character_exec(
+            "AddInventoryEntry",
+            gc::CHARACTER_ADD_INVENTORY_ENTRY,
+            vec![
+                CallParam::req("character", WirePort::Character, Type::Character),
+                CallParam::opt("item", WirePort::ItemType, Type::Entity),
+                CallParam::opt("brick", WirePort::BrickAsset, Type::Entity),
+                CallParam::opt("entityType", WirePort::EntityType, Type::Entity),
+                CallParam::opt("prefab", WirePort::Prefab, Type::PrefabRef),
+                CallParam::opt("size", WirePort::ProceduralSize, Type::Vector),
+                CallParam::opt("count", WirePort::Count, Type::Int),
+            ],
+            vec![],
+        ),
+    );
+
     // Character inventory family
-    // Asset args ($BRItemBase/..., $BrickTypeAsset/..., entity types) inline
+    // Asset args ($Item/..., $BrickTypeAsset/..., entity types) inline
     // into the gate's class/object data fields (like GiveWeapon).
     m.insert(
         "AddInventoryItem",
@@ -58,6 +81,7 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
                 CallParam::req("character", WirePort::Character, Type::Character),
                 CallParam::req("brick", WirePort::BrickAsset, Type::Entity),
                 CallParam::opt("size", WirePort::ProceduralSize, Type::Vector),
+                CallParam::opt("count", WirePort::Count, Type::Int),
             ],
             vec![],
         ),
@@ -72,6 +96,7 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
                 CallParam::req("brick", WirePort::BrickAsset, Type::Entity),
                 CallParam::opt("slot", WirePort::Slot, Type::Int),
                 CallParam::opt("size", WirePort::ProceduralSize, Type::Vector),
+                CallParam::opt("count", WirePort::Count, Type::Int),
             ],
             vec![],
         ),
@@ -84,6 +109,7 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
             vec![
                 CallParam::req("character", WirePort::Character, Type::Character),
                 CallParam::req("entityType", WirePort::EntityType, Type::Entity),
+                CallParam::opt("count", WirePort::Count, Type::Int),
             ],
             vec![],
         ),
@@ -97,6 +123,7 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
                 CallParam::req("character", WirePort::Character, Type::Character),
                 CallParam::req("entityType", WirePort::EntityType, Type::Entity),
                 CallParam::opt("slot", WirePort::Slot, Type::Int),
+                CallParam::opt("count", WirePort::Count, Type::Int),
             ],
             vec![],
         ),
@@ -180,32 +207,26 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
             vec![CallOutput::plain(WirePort::Amount, Type::Int)],
         ),
     );
-    m.insert(
-        "GrantAmmo",
-        character_exec(
-            "GrantAmmo",
-            gc::CHARACTER_GRANT_AMMO,
-            vec![
-                CallParam::req("character", WirePort::Character, Type::Character),
-                CallParam::req("resource", WirePort::Resource, Type::Entity),
-                CallParam::req("amount", WirePort::Amount, Type::Int),
-            ],
-            vec![],
-        ),
-    );
-    m.insert(
-        "SetAmmo",
-        character_exec(
-            "SetAmmo",
-            gc::CHARACTER_SET_AMMO,
-            vec![
-                CallParam::req("character", WirePort::Character, Type::Character),
-                CallParam::req("resource", WirePort::Resource, Type::Entity),
-                CallParam::req("amount", WirePort::Amount, Type::Int),
-            ],
-            vec![],
-        ),
-    );
+    // `char.GrantAmmo(resource, amount)` adds to the character's reserve of
+    // that ammo; `SetAmmo` sets it.
+    for (name, gate_class) in [
+        ("GrantAmmo", gc::CHARACTER_GRANT_AMMO),
+        ("SetAmmo", gc::CHARACTER_SET_AMMO),
+    ] {
+        m.insert(
+            name,
+            character_exec(
+                name,
+                gate_class,
+                vec![
+                    CallParam::req("character", WirePort::Character, Type::Character),
+                    CallParam::req("resource", WirePort::Resource, Type::Entity),
+                    CallParam::req("amount", WirePort::Amount, Type::Int),
+                ],
+                vec![],
+            ),
+        );
+    }
     m.insert(
         "GetInventoryEntry",
         character_exec(

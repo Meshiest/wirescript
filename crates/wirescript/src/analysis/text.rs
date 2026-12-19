@@ -311,11 +311,14 @@ impl AssetRef {
 
 /// Find every `$` reference in `source`, skipping strings and comments, with
 /// 0-based char line/col spans. Mirrors the lexer's rule: `$` then path chars
-/// `[A-Za-z0-9_/.-]`, where the char right after `$` is an ident-start, `.`,
-/// or `/` (so a bare `$` or `${...}` interpolation is not a reference).
+/// `[A-Za-z0-9_/.-]`, and a content ID's `:` when an ident char follows it,
+/// where the char right after `$` is an ident-start, `.`, or `/` (so a bare `$`
+/// or `${...}` interpolation is not a reference).
 pub fn find_asset_refs(source: &str) -> Vec<AssetRef> {
-    fn is_path_char(c: char) -> bool {
-        c.is_ascii_alphanumeric() || matches!(c, '_' | '/' | '.' | '-')
+    fn is_path_char(c: char, next: Option<&char>) -> bool {
+        c.is_ascii_alphanumeric()
+            || matches!(c, '_' | '/' | '.' | '-')
+            || (c == ':' && next.is_some_and(|n| n.is_ascii_alphanumeric() || *n == '_'))
     }
     let mut out = Vec::new();
     let mut in_string: Option<char> = None;
@@ -364,7 +367,7 @@ pub fn find_asset_refs(source: &str) -> Vec<AssetRef> {
                     .is_some_and(|n| n.is_ascii_alphabetic() || matches!(n, '_' | '.' | '/')) =>
                 {
                     let mut j = i + 1;
-                    while j < chars.len() && is_path_char(chars[j]) {
+                    while j < chars.len() && is_path_char(chars[j], chars.get(j + 1)) {
                         j += 1;
                     }
                     let path: String = chars[i + 1..j].iter().collect();

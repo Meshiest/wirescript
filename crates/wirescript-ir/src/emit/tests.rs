@@ -313,7 +313,7 @@ fn every_gate_data_field_serializes_a_literal() {
                     }),
                     "class" | "object" => Some(Literal::Asset {
                         asset_type: "BRItemBase".into(),
-                        asset_name: "Weapon_Pickaxe".into(),
+                        asset_name: "base:weapons/pickaxe".into(),
                     }),
                     // arrays, composite structs, dynamic containers: not
                     // literal-representable; the writer fills defaults.
@@ -391,7 +391,7 @@ fn field_enum_values_lists_justification() {
 #[test]
 fn enum_fields_resolve_names_to_their_engine_ints() {
     const EASING: &str = "BCSComponentVertex_Expr_MathEasing";
-    const ITEM_SPAWN: &str = "BrickComponentData_ItemSpawn";
+    const PICKUP_ITEM: &str = "BrickComponentData_Pickup_Item";
     const BOT_SPAWN: &str = "BrickComponentData_BotSpawn";
     let name = |s: &str| Literal::String(s.into());
     let rows: Vec<(&str, &str, &str, Literal, Option<u8>)> = vec![
@@ -474,28 +474,28 @@ fn enum_fields_resolve_names_to_their_engine_ints() {
         ),
         (
             "a brick direction",
-            ITEM_SPAWN,
+            PICKUP_ITEM,
             "PickupOffsetDirection",
             name("X_Positive"),
             Some(0),
         ),
         (
             "the last brick direction",
-            ITEM_SPAWN,
+            PICKUP_ITEM,
             "PickupOffsetDirection",
             name("Z_Negative"),
             Some(5),
         ),
         (
             "a brick axis",
-            ITEM_SPAWN,
+            PICKUP_ITEM,
             "PickupAnimationAxis",
             name("X"),
             Some(0),
         ),
         (
             "the last brick axis",
-            ITEM_SPAWN,
+            PICKUP_ITEM,
             "PickupAnimationAxis",
             name("Z"),
             Some(2),

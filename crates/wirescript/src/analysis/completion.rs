@@ -725,10 +725,18 @@ pub fn completions(
             let frag = &before[dollar + 1..];
             if frag
                 .chars()
-                .all(|c| c.is_alphanumeric() || c == '_' || c == '/')
+                .all(|c| c.is_alphanumeric() || c == '_' || c == '/' || c == ':')
             {
                 if let Some(slash) = frag.rfind('/') {
-                    for name in asset_names(&frag[..slash]) {
+                    // Past a content ID's package or `/` (`$Item/base:‸`), the
+                    // rest of the ID, so a short name never lands after `base:`.
+                    let names = frag
+                        .split_once('/')
+                        .and_then(|(ty, name)| {
+                            crate::analysis::assets::content_id_completions(ty, name)
+                        })
+                        .unwrap_or_else(|| asset_names(&frag[..slash]));
+                    for name in names {
                         items.push(Completion::new(name, CompletionKind::Constant));
                     }
                 } else {

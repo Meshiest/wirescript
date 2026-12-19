@@ -1370,13 +1370,18 @@ fn fill_array_builtins_lower_to_their_gates() {
 var players: character[]
 var ents: character[]
 var team: entity
+var comps: Component[]
+var bricks: brick[]
 in zoneA: zone
+in b: brick
 in t: exec
 on t {
   FillArrayFromPlayers(players)
   FillArrayFromTeamMembers(players, team)
   GetPlayersInZone(players, zoneA)
   GetEntitiesInZone(ents, zoneA)
+  GetComponentsOfBrick(comps, b)
+  let n: int = GetBricksInBox(bricks, Vec(0.0, 0.0, 0.0), Vec(10.0, 10.0, 10.0))
 }";
     let r = compile_ok(src);
     assert!(
@@ -1388,6 +1393,8 @@ on t {
         gc::GAMEMODE_FILL_FROM_TEAM,
         gc::ZONE_GET_PLAYERS,
         gc::ZONE_GET_ENTITIES,
+        gc::BRICK_GET_COMPONENTS,
+        gc::BRICK_GET_IN_BOX,
     ] {
         assert!(has_gate(&r, cls), "expected gate {cls} from a fill builtin");
     }

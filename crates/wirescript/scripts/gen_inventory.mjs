@@ -201,6 +201,8 @@ function buildPorts(portDict, curatedByName) {
         type = curatedType; // curated precision wins
       } else if (scalar) {
         type = scalar; // enrich from the dump's concrete UE type
+      } else if (name === "Definition" && meta.structType === "BCSComponentHandle") {
+        type = "functionRef"; // Function Definition's output and Function Call's input
       } else if (STRUCT_TYPE[meta.structType]) {
         type = STRUCT_TYPE[meta.structType]; // a StructProperty the dump names (BrickHandle, ...)
       } else {

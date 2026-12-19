@@ -173,7 +173,7 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
     );
 
     // PlayerState role check
-    // `ctrl.HasRole("Admin")`: RoleName is a config string; returns a bool.
+    // `ctrl.HasRole("Admin")`: RoleName is a string input; returns a bool.
     m.insert(
         "HasRole",
         controller_exec(

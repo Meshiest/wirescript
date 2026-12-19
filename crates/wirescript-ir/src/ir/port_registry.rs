@@ -74,12 +74,15 @@ wire_ports! {
     BDetectPlayers4 = "bDetectPlayers4",
     BDetectPhysics = "bDetectPhysics",
     BDetectMap = "bDetectMap",
+    BDetectDrops = "bDetectDrops",
     BIgnoreOwningGrid = "bIgnoreOwningGrid",
     AdditionalIgnoredEntities = "AdditionalIgnoredEntities",
     IndexA = "IndexA",
     IndexB = "IndexB",
     Size = "Size",
     Count = "Count",
+    // Counter (`Exec_Cycle`): holds Output at 0 while true.
+    BReset = "bReset",
     SourceRef = "SourceRef",
     // Callable loop microchip ports (shell driver/output + entry-gate data).
     FirstIndex = "FirstIndex",
@@ -115,6 +118,9 @@ wire_ports! {
     DisplayName = "DisplayName",
     BHasPermission = "bHasPermission",
     BHasRole = "bHasRole",
+    BHasRule = "bHasRule",
+    PropertyName = "PropertyName",
+    RuleType = "RuleType",
     // Ports for the messaging, tags, audio, quaternions, inventory family,
     // and damage/zone-event builtins.
     Title = "Title",
@@ -734,6 +740,21 @@ wire_ports! {
     Output7 = "Output7",
     // A function definition shell's binding output, and the call's input for it.
     Definition = "Definition",
+    // Brick gates: placing, moving, resizing and reading bricks, and the exec
+    // output they continue on when the change is refused.
+    Failed = "Failed",
+    Grid = "Grid",
+    OuterGrid = "OuterGrid",
+    Orientation = "Orientation",
+    Owner = "Owner",
+    OwnerName = "OwnerName",
+    Extent = "Extent",
+    BTruncated = "bTruncated",
+    // Get Drop Contents' outputs.
+    BInfinite = "bInfinite",
+    BIsDrop = "bIsDrop",
+    Dropper = "Dropper",
+    Kind = "Kind",
 }
 
 #[cfg(test)]

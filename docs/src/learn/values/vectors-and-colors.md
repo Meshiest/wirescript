@@ -5,7 +5,7 @@
 
 **Before this:** [True and False](true-and-false.md)
 
-**Next steps:** [Converting Values](converting-values.md), [Random Colors](../random/random-colors.md), [Distance and Direction](../space/distance-and-direction.md), [Blending Values](../motion/blending-values.md)
+**Next steps:** [Converting Values](converting-values.md), [Random Colors](../random/random-colors.md), [Distance and Direction](../space/distance-and-direction.md), [Blending Values](../motion/blending-values.md), [Placing Bricks](../bricks/placing-bricks.md)
 
 **Parts that use this:** [Launch Pad](../parts/launch-pad.md)
 

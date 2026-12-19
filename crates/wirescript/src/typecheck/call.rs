@@ -23,6 +23,10 @@ fn union_output_type(
     range: &SourceRange,
 ) -> Type {
     let declared = c.outputs[out_index].ty.clone();
+    // Get Player Rule Property gives its `$Rule/<name>/<property>`'s type.
+    if let Some(t) = super::rules::rule_property_output(c, args) {
+        return t;
+    }
     // Get/Add Component give a reference of the type their `$Component/...` names.
     if matches!(
         c.gate_class,

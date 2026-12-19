@@ -1,6 +1,7 @@
 //! The property map: every environment and component property the Get/Set
-//! Environment Property and Get/Set Component Property gates can name, with its
-//! type. Generated per game build by brickadia-zoo (`just property-map`) and
+//! Environment Property and Get/Set Component Property gates can name, and every
+//! player rule type and rule property the player rule gates can name, with
+//! its type. Generated per game build by brickadia-zoo (`just property-map`) and
 //! baked in like the gate inventory; never hand-edited.
 //!
 //! An environment's `option` and a component's `option` are the exact strings
@@ -18,6 +19,8 @@ use crate::ir::Type;
 pub struct PropertyMap {
     pub environments: Vec<Environment>,
     pub components: Vec<Component>,
+    #[serde(default)]
+    pub rules: Vec<Rule>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -46,11 +49,24 @@ pub struct Component {
 }
 
 #[derive(Debug, Deserialize)]
+pub struct Rule {
+    /// What the player rule gates' Rule Type setting names
+    /// (`BRGameModeTeamRule_HealthRegeneration`).
+    pub option: String,
+    /// What the game's picker shows (`Health Regeneration`).
+    pub label: String,
+    pub properties: Vec<Property>,
+}
+
+#[derive(Debug, Deserialize)]
 pub struct Property {
     /// What the gate's Property Name setting stores.
     pub name: String,
+    /// What the game's picker shows (`Regen / sec`), when the map has it.
+    #[serde(default)]
+    pub label: Option<String>,
     /// float | int | bool | string | color | vector | rotator | quat | enum |
-    /// object | class | struct | array
+    /// object | class | struct | array | unknown
     #[serde(rename = "type")]
     pub ty: String,
     #[serde(rename = "enum", default)]
@@ -104,6 +120,9 @@ pub fn property_type(p: &Property) -> PropertyType {
         "struct" => match p.struct_type.as_deref() {
             Some("Rotator3f") => Value(Type::Rotator),
             Some("Vector3f") => Value(Type::Vector),
+            // The game's text fields (a text display's Text, prompt labels);
+            // the gates carry them as wire strings.
+            Some("WireString") => Value(Type::String),
             Some(s) => Unsupported(format!("a `{s}` struct, which has no Wirescript type")),
             None => Unsupported("a struct the map does not name".into()),
         },
@@ -112,8 +131,50 @@ pub fn property_type(p: &Property) -> PropertyType {
             p.class.as_deref().unwrap_or(&p.ty)
         )),
         "array" => Unsupported("an array, which a property gate cannot carry".into()),
+        "unknown" => Unsupported("a type the game does not report".into()),
         other => Unsupported(format!("an unknown property type `{other}`")),
     }
+}
+
+/// The player rule type whose stored option (its class) is `option`.
+pub fn rule(option: &str) -> Option<&'static Rule> {
+    property_map().rules.iter().find(|r| r.option == option)
+}
+
+/// Every player rule type with the name a program spells it by: the game's
+/// label with each word capitalized and the spaces dropped (`Drop Inventory on
+/// Death` is `DropInventoryOnDeath`), in the picker's order.
+pub fn rule_names() -> &'static [(String, &'static Rule)] {
+    use std::sync::OnceLock;
+    static NAMES: OnceLock<Vec<(String, &'static Rule)>> = OnceLock::new();
+    NAMES.get_or_init(|| {
+        property_map()
+            .rules
+            .iter()
+            .map(|r| (rule_name(&r.label), r))
+            .collect()
+    })
+}
+
+fn rule_name(label: &str) -> String {
+    label
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|w| !w.is_empty())
+        .map(|w| {
+            let mut cs = w.chars();
+            cs.next()
+                .map(|c| c.to_ascii_uppercase().to_string() + cs.as_str())
+                .unwrap_or_default()
+        })
+        .collect()
+}
+
+/// The player rule type a program names `name` (`HealthRegeneration`).
+pub fn rule_by_name(name: &str) -> Option<&'static Rule> {
+    rule_names()
+        .iter()
+        .find(|(n, _)| n == name)
+        .map(|(_, r)| *r)
 }
 
 /// The environment whose stored option is `option`.
@@ -144,6 +205,12 @@ impl Component {
     }
 }
 
+impl Rule {
+    pub fn property(&self, name: &str) -> Option<&Property> {
+        self.properties.iter().find(|p| p.name == name)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -160,6 +227,7 @@ mod tests {
             .iter()
             .map(|e| (&e.option, &e.properties))
             .chain(map.components.iter().map(|c| (&c.option, &c.properties)))
+            .chain(map.rules.iter().map(|r| (&r.option, &r.properties)))
         {
             for p in props {
                 match property_type(p) {
@@ -189,7 +257,7 @@ mod tests {
             PropertyType::Enum("EBRReverbEffect".into())
         );
         assert!(matches!(
-            get("Studio", "Scenarios"),
+            get("Universe", "NebulaTexture"),
             PropertyType::Unsupported(_)
         ));
         let light = component("Component_PointLight").unwrap();
@@ -200,6 +268,20 @@ mod tests {
         assert_eq!(
             property_type(light.property("Color").unwrap()),
             PropertyType::Value(Type::Color)
+        );
+        assert_eq!(
+            rule_by_name("DropInventoryOnDeath").map(|r| r.option.as_str()),
+            Some("BRGameModeTeamRule_DropOnDeath")
+        );
+        let regen = rule("BRGameModeTeamRule_HealthRegeneration").unwrap();
+        assert_eq!(
+            property_type(regen.property("RegenPerSecond").unwrap()),
+            PropertyType::Value(Type::Float)
+        );
+        let text = component("Component_TextDisplay").unwrap();
+        assert_eq!(
+            property_type(text.property("Text").unwrap()),
+            PropertyType::Value(Type::String)
         );
     }
 

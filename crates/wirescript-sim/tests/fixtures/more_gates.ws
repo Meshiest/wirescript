@@ -24,6 +24,54 @@
   PrintToConsole("rolled")
 }
 
+@test mod cycle_counts_up_without_a_count() {
+  var n: int = 0
+  for i in 0..5 {
+    n = Cycle(0)
+  }
+  if n != 5 {
+    BroadcastChatMessage("FAIL: Cycle(0) is ${n} after five pulses")
+  }
+}
+
+var seen: int[]
+
+@test mod cycle_reset_on_a_pulse() {
+  seen.clear()
+  for i in 0..6 {
+    seen.push(Cycle(10, reset = i >= 3 && i < 5))
+  }
+  if seen.join(",") != "1,2,3,0,0,1" {
+    BroadcastChatMessage("FAIL: Cycle with Reset gave ${seen.join(",")}")
+  }
+}
+
+var held: bool = false
+var nudges: int = 0
+
+chip HeldCounter(go: exec, hold: bool) -> (v: int) {
+  on go {
+    out v = Cycle(10, reset = hold)
+  }
+}
+
+let heldCount = HeldCounter(Change(nudges), held)
+
+@test mod cycle_reset_holds_between_pulses() {
+  nudges += 1
+  await SleepTicks(_, delay = 2)
+  nudges += 1
+  await SleepTicks(_, delay = 2)
+  if heldCount != 2 {
+    BroadcastChatMessage("FAIL: two pulses counted to ${heldCount}")
+  }
+  held = true
+  await SleepTicks(_, delay = 2)
+  if heldCount != 0 {
+    BroadcastChatMessage("FAIL: Cycle is ${heldCount} while Reset is held")
+  }
+}
+
 var keys: int[]
 var names: string[]
 

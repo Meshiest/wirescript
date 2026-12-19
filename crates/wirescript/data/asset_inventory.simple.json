@@ -4,268 +4,265 @@
     {
       "type": "BRItemBase",
       "key": "Item",
-      "count": 87,
+      "count": 86,
       "assets": [
         {
-          "name": "BP_ItemBase"
+          "name": "base:weapons/anti_materiel_rifle"
         },
         {
-          "name": "Weapon_APCarbine"
+          "name": "base:weapons/ap_carbine"
         },
         {
-          "name": "Weapon_AntiMaterielRifle"
+          "name": "base:weapons/arming_sword"
         },
         {
-          "name": "Weapon_ArmingSword"
+          "name": "base:weapons/assault_rifle"
         },
         {
-          "name": "Weapon_AssaultRifle"
+          "name": "base:weapons/auto_shotgun"
         },
         {
-          "name": "Weapon_AutoShotgun"
+          "name": "base:weapons/bandage"
         },
         {
-          "name": "Weapon_Bandage"
+          "name": "base:weapons/barrage_launcher"
         },
         {
-          "name": "Weapon_Battleaxe"
+          "name": "base:weapons/battleaxe"
         },
         {
-          "name": "Weapon_Bazooka"
+          "name": "base:weapons/bazooka"
         },
         {
-          "name": "Weapon_BoltActionRifle"
+          "name": "base:weapons/bolt_action_rifle"
         },
         {
-          "name": "Weapon_Bow"
+          "name": "base:weapons/bow"
         },
         {
-          "name": "Weapon_BoxPistol"
+          "name": "base:weapons/box_pistol"
         },
         {
-          "name": "Weapon_BullpupRifle"
+          "name": "base:weapons/bullpup_rifle"
         },
         {
-          "name": "Weapon_BullpupSMG"
+          "name": "base:weapons/bullpup_smg"
         },
         {
-          "name": "Weapon_ChargedLongsword"
+          "name": "base:weapons/charged_longsword"
         },
         {
-          "name": "Weapon_Claws"
+          "name": "base:weapons/classic_assault_rifle"
         },
         {
-          "name": "Weapon_CoachGun"
+          "name": "base:weapons/claws"
         },
         {
-          "name": "Weapon_CrystalKalis"
+          "name": "base:weapons/coach_gun"
         },
         {
-          "name": "Weapon_Derringer"
+          "name": "base:weapons/crystal_kalis"
         },
         {
-          "name": "Weapon_Dynamite"
+          "name": "base:weapons/derringer"
         },
         {
-          "name": "Weapon_FlintlockPistol"
+          "name": "base:weapons/dynamite"
         },
         {
-          "name": "Weapon_GrenadeLauncher"
+          "name": "base:weapons/flintlock_pistol"
         },
         {
-          "name": "Weapon_GuardPistol"
+          "name": "base:weapons/grenade_launcher"
         },
         {
-          "name": "Weapon_Handaxe"
+          "name": "base:weapons/guard_pistol"
         },
         {
-          "name": "Weapon_HealthPotion"
+          "name": "base:weapons/handaxe"
         },
         {
-          "name": "Weapon_HeavyAssaultRifle"
+          "name": "base:weapons/health_potion"
         },
         {
-          "name": "Weapon_HeavySMG"
+          "name": "base:weapons/heavy_smg"
         },
         {
-          "name": "Weapon_HeroSword"
+          "name": "base:weapons/hero_sword"
         },
         {
-          "name": "Weapon_HighPowerPistol"
+          "name": "base:weapons/high_power_pistol"
         },
         {
-          "name": "Weapon_HoloBlade"
+          "name": "base:weapons/holo_blade"
         },
         {
-          "name": "Weapon_HuntingShotgun"
+          "name": "base:weapons/hunting_shotgun"
         },
         {
-          "name": "Weapon_ImpactGrenade"
+          "name": "base:weapons/impact_grenade"
         },
         {
-          "name": "Weapon_ImpulseGrenade"
+          "name": "base:weapons/jumper_grenade"
         },
         {
-          "name": "Weapon_Knife"
+          "name": "base:weapons/knife"
         },
         {
-          "name": "Weapon_LaserAxe"
+          "name": "base:weapons/laser_axe"
         },
         {
-          "name": "Weapon_LaserCleaver"
+          "name": "base:weapons/laser_cleaver"
         },
         {
-          "name": "Weapon_LeverActionRifle"
+          "name": "base:weapons/lever_action_rifle"
         },
         {
-          "name": "Weapon_LightMachineGun"
+          "name": "base:weapons/light_machine_gun"
         },
         {
-          "name": "Weapon_Longsword"
+          "name": "base:weapons/longsword"
         },
         {
-          "name": "Weapon_MagnumPistol"
+          "name": "base:weapons/magnum_pistol"
         },
         {
-          "name": "Weapon_MediSyringe"
+          "name": "base:weapons/medi_syringe"
         },
         {
-          "name": "Weapon_MicroSMG"
+          "name": "base:weapons/micro_smg"
         },
         {
-          "name": "Weapon_Minigun"
+          "name": "base:weapons/minigun"
         },
         {
-          "name": "Weapon_MissileLauncher"
+          "name": "base:weapons/missile_launcher"
         },
         {
-          "name": "Weapon_PDW"
+          "name": "base:weapons/pdw"
         },
         {
-          "name": "Weapon_Pickaxe"
+          "name": "base:weapons/pickaxe"
         },
         {
-          "name": "Weapon_PipeBomb"
+          "name": "base:weapons/pipe_bomb"
         },
         {
-          "name": "Weapon_Pistol"
+          "name": "base:weapons/pistol"
         },
         {
-          "name": "Weapon_PlasmaPistol"
+          "name": "base:weapons/plasma_pistol"
         },
         {
-          "name": "Weapon_PlasmaSMG"
+          "name": "base:weapons/plasma_smg"
         },
         {
-          "name": "Weapon_PulseCarbine"
+          "name": "base:weapons/pulse_carbine"
         },
         {
-          "name": "Weapon_PulseRifle"
+          "name": "base:weapons/pulse_rifle"
         },
         {
-          "name": "Weapon_QuadLauncher"
+          "name": "base:weapons/pump_shotgun"
         },
         {
-          "name": "Weapon_Revolver"
+          "name": "base:weapons/revolver"
         },
         {
-          "name": "Weapon_RoadFlare"
+          "name": "base:weapons/road_flare"
         },
         {
-          "name": "Weapon_RocketJumper"
+          "name": "base:weapons/rocket_jumper"
         },
         {
-          "name": "Weapon_RocketLauncher"
+          "name": "base:weapons/rocket_launcher"
         },
         {
-          "name": "Weapon_Sabre"
+          "name": "base:weapons/sabre"
         },
         {
-          "name": "Weapon_SemiAutoRifle"
+          "name": "base:weapons/semi_auto_rifle"
         },
         {
-          "name": "Weapon_ServiceRifle"
+          "name": "base:weapons/service_rifle"
         },
         {
-          "name": "Weapon_ShadowClaws"
+          "name": "base:weapons/shadow_claws"
         },
         {
-          "name": "Weapon_SharpClaws"
+          "name": "base:weapons/sharp_claws"
         },
         {
-          "name": "Weapon_Shotgun"
+          "name": "base:weapons/slug_shotgun"
         },
         {
-          "name": "Weapon_SlugShotgun"
+          "name": "base:weapons/sniper_rifle"
         },
         {
-          "name": "Weapon_Sniper"
+          "name": "base:weapons/soda_can"
         },
         {
-          "name": "Weapon_SodaCan"
+          "name": "base:weapons/spatha"
         },
         {
-          "name": "Weapon_Spatha"
+          "name": "base:weapons/spear"
         },
         {
-          "name": "Weapon_Spear"
+          "name": "base:weapons/sporting_shotgun"
         },
         {
-          "name": "Weapon_SportingShotgun"
+          "name": "base:weapons/stamped_smg"
         },
         {
-          "name": "Weapon_StampedSMG"
+          "name": "base:weapons/stick_grenade"
         },
         {
-          "name": "Weapon_StandardSubmachineGun"
+          "name": "base:weapons/submachine_gun"
         },
         {
-          "name": "Weapon_StickGrenade"
+          "name": "base:weapons/super_shotgun"
         },
         {
-          "name": "Weapon_SubmachineGun"
+          "name": "base:weapons/suppressed_assault_rifle"
         },
         {
-          "name": "Weapon_SuperShotgun"
+          "name": "base:weapons/suppressed_bullpup_smg"
         },
         {
-          "name": "Weapon_SuppressedAssaultRifle"
+          "name": "base:weapons/suppressed_guard_pistol"
         },
         {
-          "name": "Weapon_SuppressedBullpupSMG"
+          "name": "base:weapons/suppressed_heavy_smg"
         },
         {
-          "name": "Weapon_SuppressedGuardPistol"
+          "name": "base:weapons/suppressed_micro_smg"
         },
         {
-          "name": "Weapon_SuppressedHeavySMG"
+          "name": "base:weapons/suppressed_pistol"
         },
         {
-          "name": "Weapon_SuppressedMicroSMG"
+          "name": "base:weapons/suppressed_service_rifle"
         },
         {
-          "name": "Weapon_SuppressedPistol"
+          "name": "base:weapons/suppressed_submachine_gun"
         },
         {
-          "name": "Weapon_SuppressedServiceRifle"
+          "name": "base:weapons/tactical_shotgun"
         },
         {
-          "name": "Weapon_TacticalSMG"
+          "name": "base:weapons/tactical_smg"
         },
         {
-          "name": "Weapon_TacticalShotgun"
+          "name": "base:weapons/tomahawk"
         },
         {
-          "name": "Weapon_Tomahawk"
+          "name": "base:weapons/twin_cannon"
         },
         {
-          "name": "Weapon_TwinCannon"
+          "name": "base:weapons/typewriter_smg"
         },
         {
-          "name": "Weapon_TypewriterSMG"
-        },
-        {
-          "name": "Weapon_Zweihander"
+          "name": "base:weapons/zweihander"
         }
       ]
     },
@@ -275,298 +272,298 @@
       "count": 98,
       "assets": [
         {
-          "name": "BP_ItemPickup_APCarbine"
+          "name": "base:pickups/ammo_arrows"
         },
         {
-          "name": "BP_ItemPickup_AntiMaterielRifle"
+          "name": "base:pickups/ammo_black_powder"
         },
         {
-          "name": "BP_ItemPickup_ArmingSword"
+          "name": "base:pickups/ammo_explosive"
         },
         {
-          "name": "BP_ItemPickup_AssaultRifle"
+          "name": "base:pickups/ammo_heavy"
         },
         {
-          "name": "BP_ItemPickup_AutoShotgun"
+          "name": "base:pickups/ammo_light"
         },
         {
-          "name": "BP_ItemPickup_Bandage"
+          "name": "base:pickups/ammo_magnum"
         },
         {
-          "name": "BP_ItemPickup_BasicClaws"
+          "name": "base:pickups/ammo_medium"
         },
         {
-          "name": "BP_ItemPickup_Battleaxe"
+          "name": "base:pickups/ammo_plasma"
         },
         {
-          "name": "BP_ItemPickup_Bazooka"
+          "name": "base:pickups/ammo_pulse"
         },
         {
-          "name": "BP_ItemPickup_BoltActionRifle"
+          "name": "base:pickups/ammo_shotgun"
         },
         {
-          "name": "BP_ItemPickup_Bow"
+          "name": "base:pickups/anti_materiel_rifle"
         },
         {
-          "name": "BP_ItemPickup_BoxPistol"
+          "name": "base:pickups/ap_carbine"
         },
         {
-          "name": "BP_ItemPickup_BullpupRifle"
+          "name": "base:pickups/arming_sword"
         },
         {
-          "name": "BP_ItemPickup_BullpupSMG"
+          "name": "base:pickups/assault_rifle"
         },
         {
-          "name": "BP_ItemPickup_ChargedLongsword"
+          "name": "base:pickups/auto_shotgun"
         },
         {
-          "name": "BP_ItemPickup_Claws"
+          "name": "base:pickups/bandage"
         },
         {
-          "name": "BP_ItemPickup_CrystalKalis"
+          "name": "base:pickups/barrage_launcher"
         },
         {
-          "name": "BP_ItemPickup_Derringer"
+          "name": "base:pickups/battleaxe"
         },
         {
-          "name": "BP_ItemPickup_Dynamite"
+          "name": "base:pickups/bazooka"
         },
         {
-          "name": "BP_ItemPickup_Flintlock_Pistol"
+          "name": "base:pickups/bolt_action_rifle"
         },
         {
-          "name": "BP_ItemPickup_GrenadeLauncher"
+          "name": "base:pickups/bow"
         },
         {
-          "name": "BP_ItemPickup_GuardPistol"
+          "name": "base:pickups/box_pistol"
         },
         {
-          "name": "BP_ItemPickup_Handaxe"
+          "name": "base:pickups/bullpup_rifle"
         },
         {
-          "name": "BP_ItemPickup_HealthPotion"
+          "name": "base:pickups/bullpup_smg"
         },
         {
-          "name": "BP_ItemPickup_HeavyAssaultRifle"
+          "name": "base:pickups/charged_longsword"
         },
         {
-          "name": "BP_ItemPickup_HeavySMG"
+          "name": "base:pickups/classic_assault_rifle"
         },
         {
-          "name": "BP_ItemPickup_HeroSword"
+          "name": "base:pickups/claws"
         },
         {
-          "name": "BP_ItemPickup_HighPowerPistol"
+          "name": "base:pickups/crystal_kalis"
         },
         {
-          "name": "BP_ItemPickup_HoloBlade"
+          "name": "base:pickups/derringer"
         },
         {
-          "name": "BP_ItemPickup_HuntingShotgun"
+          "name": "base:pickups/dynamite"
         },
         {
-          "name": "BP_ItemPickup_ImpactGrenade"
+          "name": "base:pickups/flintlock_pistol"
         },
         {
-          "name": "BP_ItemPickup_ImpulseGrenade"
+          "name": "base:pickups/grenade_launcher"
         },
         {
-          "name": "BP_ItemPickup_Knife"
+          "name": "base:pickups/guard_pistol"
         },
         {
-          "name": "BP_ItemPickup_LaserAxe"
+          "name": "base:pickups/handaxe"
         },
         {
-          "name": "BP_ItemPickup_LaserCleaver"
+          "name": "base:pickups/health_large"
         },
         {
-          "name": "BP_ItemPickup_LeverActionRifle"
+          "name": "base:pickups/health_medium"
         },
         {
-          "name": "BP_ItemPickup_LightMachineGun"
+          "name": "base:pickups/health_potion"
         },
         {
-          "name": "BP_ItemPickup_Longsword"
+          "name": "base:pickups/health_small"
         },
         {
-          "name": "BP_ItemPickup_MagnumPistol"
+          "name": "base:pickups/heavy_smg"
         },
         {
-          "name": "BP_ItemPickup_MediSyringe"
+          "name": "base:pickups/hero_sword"
         },
         {
-          "name": "BP_ItemPickup_MicroSMG"
+          "name": "base:pickups/high_power_pistol"
         },
         {
-          "name": "BP_ItemPickup_Minigun"
+          "name": "base:pickups/holo_blade"
         },
         {
-          "name": "BP_ItemPickup_MissileLauncher"
+          "name": "base:pickups/hunting_shotgun"
         },
         {
-          "name": "BP_ItemPickup_PDW"
+          "name": "base:pickups/impact_grenade"
         },
         {
-          "name": "BP_ItemPickup_Pickaxe"
+          "name": "base:pickups/jumper_grenade"
         },
         {
-          "name": "BP_ItemPickup_PipeBomb"
+          "name": "base:pickups/knife"
         },
         {
-          "name": "BP_ItemPickup_Pistol"
+          "name": "base:pickups/laser_axe"
         },
         {
-          "name": "BP_ItemPickup_PlasmaPistol"
+          "name": "base:pickups/laser_cleaver"
         },
         {
-          "name": "BP_ItemPickup_PlasmaSMG"
+          "name": "base:pickups/lever_action_rifle"
         },
         {
-          "name": "BP_ItemPickup_PulseCarbine"
+          "name": "base:pickups/light_machine_gun"
         },
         {
-          "name": "BP_ItemPickup_PulseRifle"
+          "name": "base:pickups/longsword"
         },
         {
-          "name": "BP_ItemPickup_QuadLauncher"
+          "name": "base:pickups/magnum_pistol"
         },
         {
-          "name": "BP_ItemPickup_Revolver"
+          "name": "base:pickups/medi_syringe"
         },
         {
-          "name": "BP_ItemPickup_RoadFlare"
+          "name": "base:pickups/micro_smg"
         },
         {
-          "name": "BP_ItemPickup_RocketJumper"
+          "name": "base:pickups/minigun"
         },
         {
-          "name": "BP_ItemPickup_RocketLauncher"
+          "name": "base:pickups/missile_launcher"
         },
         {
-          "name": "BP_ItemPickup_Sabre"
+          "name": "base:pickups/pdw"
         },
         {
-          "name": "BP_ItemPickup_SemiAutoRifle"
+          "name": "base:pickups/pickaxe"
         },
         {
-          "name": "BP_ItemPickup_ServiceRifle"
+          "name": "base:pickups/pipe_bomb"
         },
         {
-          "name": "BP_ItemPickup_ShadowClaws"
+          "name": "base:pickups/pistol"
         },
         {
-          "name": "BP_ItemPickup_Shotgun"
+          "name": "base:pickups/plasma_pistol"
         },
         {
-          "name": "BP_ItemPickup_SlugShotgun"
+          "name": "base:pickups/plasma_smg"
         },
         {
-          "name": "BP_ItemPickup_SniperRifle"
+          "name": "base:pickups/pulse_carbine"
         },
         {
-          "name": "BP_ItemPickup_Soda"
+          "name": "base:pickups/pulse_rifle"
         },
         {
-          "name": "BP_ItemPickup_Spatha"
+          "name": "base:pickups/pump_shotgun"
         },
         {
-          "name": "BP_ItemPickup_Spear"
+          "name": "base:pickups/revolver"
         },
         {
-          "name": "BP_ItemPickup_SportingShotgun"
+          "name": "base:pickups/road_flare"
         },
         {
-          "name": "BP_ItemPickup_StampedSMG"
+          "name": "base:pickups/rocket_jumper"
         },
         {
-          "name": "BP_ItemPickup_StickGrenade"
+          "name": "base:pickups/rocket_launcher"
         },
         {
-          "name": "BP_ItemPickup_SubmachineGun"
+          "name": "base:pickups/sabre"
         },
         {
-          "name": "BP_ItemPickup_SubmachineGun_Unsuppressed"
+          "name": "base:pickups/semi_auto_rifle"
         },
         {
-          "name": "BP_ItemPickup_SuperShotgun"
+          "name": "base:pickups/service_rifle"
         },
         {
-          "name": "BP_ItemPickup_SuppressedAssaultRifle"
+          "name": "base:pickups/shadow_claws"
         },
         {
-          "name": "BP_ItemPickup_SuppressedBullpupSMG"
+          "name": "base:pickups/sharp_claws"
         },
         {
-          "name": "BP_ItemPickup_SuppressedGuardPistol"
+          "name": "base:pickups/slug_shotgun"
         },
         {
-          "name": "BP_ItemPickup_SuppressedHeavySMG"
+          "name": "base:pickups/sniper_rifle"
         },
         {
-          "name": "BP_ItemPickup_SuppressedMicroSMG"
+          "name": "base:pickups/soda_can"
         },
         {
-          "name": "BP_ItemPickup_SuppressedPistol"
+          "name": "base:pickups/spatha"
         },
         {
-          "name": "BP_ItemPickup_SuppressedServiceRIfle"
+          "name": "base:pickups/spear"
         },
         {
-          "name": "BP_ItemPickup_TacticalSMG"
+          "name": "base:pickups/sporting_shotgun"
         },
         {
-          "name": "BP_ItemPickup_TacticalShotgun"
+          "name": "base:pickups/stamped_smg"
         },
         {
-          "name": "BP_ItemPickup_Tomahawk"
+          "name": "base:pickups/stick_grenade"
         },
         {
-          "name": "BP_ItemPickup_TwinCannon"
+          "name": "base:pickups/submachine_gun"
         },
         {
-          "name": "BP_ItemPickup_TypewriterSMG"
+          "name": "base:pickups/super_shotgun"
         },
         {
-          "name": "BP_ItemPickup_Zweihander"
+          "name": "base:pickups/suppressed_assault_rifle"
         },
         {
-          "name": "BP_Pickup_Ammo_Arrows"
+          "name": "base:pickups/suppressed_bullpup_smg"
         },
         {
-          "name": "BP_Pickup_Ammo_BlackPowder"
+          "name": "base:pickups/suppressed_guard_pistol"
         },
         {
-          "name": "BP_Pickup_Ammo_Explosive"
+          "name": "base:pickups/suppressed_heavy_smg"
         },
         {
-          "name": "BP_Pickup_Ammo_Heavy"
+          "name": "base:pickups/suppressed_micro_smg"
         },
         {
-          "name": "BP_Pickup_Ammo_Light"
+          "name": "base:pickups/suppressed_pistol"
         },
         {
-          "name": "BP_Pickup_Ammo_Magnum"
+          "name": "base:pickups/suppressed_service_rifle"
         },
         {
-          "name": "BP_Pickup_Ammo_Medium"
+          "name": "base:pickups/suppressed_submachine_gun"
         },
         {
-          "name": "BP_Pickup_Ammo_Plasma"
+          "name": "base:pickups/tactical_shotgun"
         },
         {
-          "name": "BP_Pickup_Ammo_Pulse"
+          "name": "base:pickups/tactical_smg"
         },
         {
-          "name": "BP_Pickup_Ammo_Shotgun"
+          "name": "base:pickups/tomahawk"
         },
         {
-          "name": "BP_Pickup_Health_Large"
+          "name": "base:pickups/twin_cannon"
         },
         {
-          "name": "BP_Pickup_Health_Medium"
+          "name": "base:pickups/typewriter_smg"
         },
         {
-          "name": "BP_Pickup_Health_Small"
+          "name": "base:pickups/zweihander"
         }
       ]
     },
@@ -576,215 +573,255 @@
       "count": 68,
       "assets": [
         {
-          "name": "BP_Bullet_Projectile"
+          "name": "base:projectiles/amr"
         },
         {
-          "name": "Projectile_AMR"
+          "name": "base:projectiles/ap_carbine"
         },
         {
-          "name": "Projectile_APCarbine"
+          "name": "base:projectiles/assault_rifle"
         },
         {
-          "name": "Projectile_AssaultRifle"
+          "name": "base:projectiles/auto_shotgun"
         },
         {
-          "name": "Projectile_AutoShotgun"
+          "name": "base:projectiles/barrage_launcher"
         },
         {
-          "name": "Projectile_Bazooka"
+          "name": "base:projectiles/bazooka"
         },
         {
-          "name": "Projectile_BoltActionRifle"
+          "name": "base:projectiles/bolt_action_rifle"
         },
         {
-          "name": "Projectile_Bow_Charged"
+          "name": "base:projectiles/bow_charged"
         },
         {
-          "name": "Projectile_Bow_HalfCharged"
+          "name": "base:projectiles/bow_half_charged"
         },
         {
-          "name": "Projectile_Bow_Uncharged"
+          "name": "base:projectiles/bow_uncharged"
         },
         {
-          "name": "Projectile_BoxPistol"
+          "name": "base:projectiles/box_pistol"
         },
         {
-          "name": "Projectile_BullpupRifle"
+          "name": "base:projectiles/bullet_projectile"
         },
         {
-          "name": "Projectile_BullpupSMG"
+          "name": "base:projectiles/bullpup_rifle"
         },
         {
-          "name": "Projectile_Derringer"
+          "name": "base:projectiles/bullpup_smg"
         },
         {
-          "name": "Projectile_Dynamite"
+          "name": "base:projectiles/classic_assault_rifle"
         },
         {
-          "name": "Projectile_Flintlock_Pistol"
+          "name": "base:projectiles/derringer"
         },
         {
-          "name": "Projectile_GrenadeLauncher"
+          "name": "base:projectiles/dynamite"
         },
         {
-          "name": "Projectile_GuardPistol"
+          "name": "base:projectiles/flintlock_pistol"
         },
         {
-          "name": "Projectile_Handaxe"
+          "name": "base:projectiles/grenade_launcher"
         },
         {
-          "name": "Projectile_HeavyAssaultRifle"
+          "name": "base:projectiles/guard_pistol"
         },
         {
-          "name": "Projectile_HeavySMG"
+          "name": "base:projectiles/handaxe"
         },
         {
-          "name": "Projectile_HighPowerPistol"
+          "name": "base:projectiles/heavy_smg"
         },
         {
-          "name": "Projectile_HuntingShotgun"
+          "name": "base:projectiles/high_power_pistol"
         },
         {
-          "name": "Projectile_ImpactGrenade"
+          "name": "base:projectiles/hunting_shotgun"
         },
         {
-          "name": "Projectile_ImpulseGrenade"
+          "name": "base:projectiles/impact_grenade"
         },
         {
-          "name": "Projectile_LeverActionRifle"
+          "name": "base:projectiles/jumper_grenade"
         },
         {
-          "name": "Projectile_LightMachineGun"
+          "name": "base:projectiles/lever_action_rifle"
         },
         {
-          "name": "Projectile_MagnumPistol"
+          "name": "base:projectiles/light_machine_gun"
         },
         {
-          "name": "Projectile_MicroSMG"
+          "name": "base:projectiles/magnum_pistol"
         },
         {
-          "name": "Projectile_Minigun"
+          "name": "base:projectiles/micro_smg"
         },
         {
-          "name": "Projectile_PDW"
+          "name": "base:projectiles/minigun"
         },
         {
-          "name": "Projectile_PipeBomb"
+          "name": "base:projectiles/pdw"
         },
         {
-          "name": "Projectile_Pistol"
+          "name": "base:projectiles/pipe_bomb"
         },
         {
-          "name": "Projectile_PlasmaPistol"
+          "name": "base:projectiles/pistol"
         },
         {
-          "name": "Projectile_PlasmaSMG"
+          "name": "base:projectiles/plasma_pistol"
         },
         {
-          "name": "Projectile_PulseCarbine"
+          "name": "base:projectiles/plasma_smg"
         },
         {
-          "name": "Projectile_PulseRifle"
+          "name": "base:projectiles/pulse_carbine"
         },
         {
-          "name": "Projectile_PulseRifle_Rocket"
+          "name": "base:projectiles/pulse_rifle"
         },
         {
-          "name": "Projectile_QuadLauncher"
+          "name": "base:projectiles/pulse_rifle_rocket"
         },
         {
-          "name": "Projectile_Revolver_New"
+          "name": "base:projectiles/pump_shotgun"
         },
         {
-          "name": "Projectile_Revolver_NoHeadshot"
+          "name": "base:projectiles/revolver_new"
         },
         {
-          "name": "Projectile_RoadFlare"
+          "name": "base:projectiles/revolver_no_headshot"
         },
         {
-          "name": "Projectile_RocketJumper"
+          "name": "base:projectiles/road_flare"
         },
         {
-          "name": "Projectile_RocketLauncher"
+          "name": "base:projectiles/rocket_jumper"
         },
         {
-          "name": "Projectile_SeekerMissile"
+          "name": "base:projectiles/rocket_launcher"
         },
         {
-          "name": "Projectile_SemiAutoRifle"
+          "name": "base:projectiles/seeker_missile"
         },
         {
-          "name": "Projectile_ServiceRifle"
+          "name": "base:projectiles/semi_auto_rifle"
         },
         {
-          "name": "Projectile_Shotgun"
+          "name": "base:projectiles/service_rifle"
         },
         {
-          "name": "Projectile_SlugShotgun"
+          "name": "base:projectiles/slug_shotgun"
         },
         {
-          "name": "Projectile_Sniper"
+          "name": "base:projectiles/sniper_rifle"
         },
         {
-          "name": "Projectile_SportingShotgun"
+          "name": "base:projectiles/sporting_shotgun"
         },
         {
-          "name": "Projectile_StampedSMG"
+          "name": "base:projectiles/stamped_smg"
         },
         {
-          "name": "Projectile_StickGrenade"
+          "name": "base:projectiles/stick_grenade"
         },
         {
-          "name": "Projectile_SubmachineGun"
+          "name": "base:projectiles/submachine_gun"
         },
         {
-          "name": "Projectile_SubmachineGun_Unsuppressed"
+          "name": "base:projectiles/super_shotgun"
         },
         {
-          "name": "Projectile_SuperShotgun"
+          "name": "base:projectiles/suppressed_assault_rifle"
         },
         {
-          "name": "Projectile_SuppressedAssaultRifle"
+          "name": "base:projectiles/suppressed_bullpup_smg"
         },
         {
-          "name": "Projectile_SuppressedBullpupSMG"
+          "name": "base:projectiles/suppressed_guard_pistol"
         },
         {
-          "name": "Projectile_SuppressedGuardPistol"
+          "name": "base:projectiles/suppressed_heavy_smg"
         },
         {
-          "name": "Projectile_SuppressedHeavySMG"
+          "name": "base:projectiles/suppressed_micro_smg"
         },
         {
-          "name": "Projectile_SuppressedMicroSMG"
+          "name": "base:projectiles/suppressed_pistol"
         },
         {
-          "name": "Projectile_SuppressedPistol"
+          "name": "base:projectiles/suppressed_service_rifle"
         },
         {
-          "name": "Projectile_SuppressedServiceRifle"
+          "name": "base:projectiles/suppressed_submachine_gun"
         },
         {
-          "name": "Projectile_TacticalSMG"
+          "name": "base:projectiles/tactical_shotgun"
         },
         {
-          "name": "Projectile_TacticalShotgun"
+          "name": "base:projectiles/tactical_smg"
         },
         {
-          "name": "Projectile_Tomahawk"
+          "name": "base:projectiles/tomahawk"
         },
         {
-          "name": "Projectile_TwinCannon"
+          "name": "base:projectiles/twin_cannon"
         },
         {
-          "name": "Projectile_TypewriterSMG"
+          "name": "base:projectiles/typewriter_smg"
+        }
+      ]
+    },
+    {
+      "type": "BRWeaponResource",
+      "key": "WeaponResource",
+      "count": 11,
+      "assets": [
+        {
+          "name": "base:resources/ammo_arrow"
+        },
+        {
+          "name": "base:resources/ammo_black_powder"
+        },
+        {
+          "name": "base:resources/ammo_explosive"
+        },
+        {
+          "name": "base:resources/ammo_heavy"
+        },
+        {
+          "name": "base:resources/ammo_light"
+        },
+        {
+          "name": "base:resources/ammo_magnum"
+        },
+        {
+          "name": "base:resources/ammo_medium"
+        },
+        {
+          "name": "base:resources/ammo_plasma"
+        },
+        {
+          "name": "base:resources/ammo_pulse"
+        },
+        {
+          "name": "base:resources/ammo_shotgun"
+        },
+        {
+          "name": "base:resources/mana"
         }
       ]
     },
     {
       "type": "BrickAudioDescriptor",
       "key": "Audio",
-      "count": 199,
+      "count": 224,
       "assets": [
         {
           "name": "BA_AMB_Abstract_Subtle_Interference",
@@ -1075,6 +1112,12 @@
           "category": "Industrial"
         },
         {
+          "name": "BA_Ambience_Low_Tone_Crackling_Ambience_1",
+          "displayName": "Low Tone Crackling Ambience 1",
+          "tab": "Ambience",
+          "category": "Abstract"
+        },
+        {
           "name": "BA_Creaking_Metal_Squeaky",
           "displayName": "Squeaky",
           "tab": "Creaking",
@@ -1123,10 +1166,22 @@
           "category": "Motors"
         },
         {
+          "name": "BA_Destruction_FallLoop",
+          "displayName": "Falling Debris Loop",
+          "tab": "Destruction",
+          "category": "Falling"
+        },
+        {
           "name": "BA_Electric_Motor_1",
           "displayName": "Electric Motor",
           "tab": "Machines",
           "category": "Motors"
+        },
+        {
+          "name": "BA_Fans_Air_Purifier_Fan_1",
+          "displayName": "Air Purifier Fan 1",
+          "tab": "Fans",
+          "category": "Household"
         },
         {
           "name": "BA_Fauna_Birds_AlderFlycatcher",
@@ -1147,6 +1202,36 @@
           "category": "Fauna"
         },
         {
+          "name": "BA_Foley_Bag_Crackling_1",
+          "displayName": "Bag Crackling 1",
+          "tab": "Foley",
+          "category": "Handling & Foley"
+        },
+        {
+          "name": "BA_Foley_Glass_Shakers_Roll_1",
+          "displayName": "Glass Shakers Roll 1",
+          "tab": "Foley",
+          "category": "Handling & Foley"
+        },
+        {
+          "name": "BA_Foley_Metal_Rattle_Clicking_1",
+          "displayName": "Metal Rattle Clicking 1",
+          "tab": "Foley",
+          "category": "Handling & Foley"
+        },
+        {
+          "name": "BA_Foley_Squeeze_2",
+          "displayName": "Squeeze 2",
+          "tab": "Foley",
+          "category": "Handling & Foley"
+        },
+        {
+          "name": "BA_Foley_Squeeze_4",
+          "displayName": "Squeeze 4",
+          "tab": "Foley",
+          "category": "Handling & Foley"
+        },
+        {
           "name": "BA_Jacobs_Ladder",
           "displayName": "Jacob's Ladder",
           "tab": "Electricity",
@@ -1157,6 +1242,12 @@
           "displayName": "Jacuzzi",
           "tab": "Water",
           "category": "Resting"
+        },
+        {
+          "name": "BA_Kitchen_Boiling_Kettle_1",
+          "displayName": "Boiling Kettle 1",
+          "tab": "Kitchen",
+          "category": "Kitchen"
         },
         {
           "name": "BA_Kitchen_Dishes",
@@ -1177,6 +1268,12 @@
           "category": "Kitchen"
         },
         {
+          "name": "BA_Kitchen_Fridge_Hum_1",
+          "displayName": "Fridge Hum 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
           "name": "BA_Kitchen_Frying_Food_Large",
           "displayName": "Frying Food (large)",
           "tab": "Kitchen",
@@ -1187,6 +1284,30 @@
           "displayName": "Frying Food (small)",
           "tab": "Kitchen",
           "category": "Kitchen"
+        },
+        {
+          "name": "BA_Kitchen_Microwave_1",
+          "displayName": "Microwave 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BA_Kitchen_Pan_Frying_1",
+          "displayName": "Pan Frying 1",
+          "tab": "Kitchen",
+          "category": "Kitchen"
+        },
+        {
+          "name": "BA_Kitchen_Pan_Frying_2",
+          "displayName": "Pan Frying 2",
+          "tab": "Kitchen",
+          "category": "Kitchen"
+        },
+        {
+          "name": "BA_Kitchen_Ticking_Analog_Timer",
+          "displayName": "Ticking Analog Timer",
+          "tab": "Kitchen",
+          "category": "Appliances"
         },
         {
           "name": "BA_MUS_Component_APX_Allegro",
@@ -1855,6 +1976,42 @@
           "category": "OST"
         },
         {
+          "name": "BA_Machines_Garage_Door_2",
+          "displayName": "Garage Door 2",
+          "tab": "Machines",
+          "category": "Mechanical"
+        },
+        {
+          "name": "BA_Machines_Garage_Door_3_Close",
+          "displayName": "Garage Door 3 (Close)",
+          "tab": "Machines",
+          "category": "Mechanical"
+        },
+        {
+          "name": "BA_Machines_Garage_Door_3_Open",
+          "displayName": "Garage Door 3 (Open)",
+          "tab": "Machines",
+          "category": "Mechanical"
+        },
+        {
+          "name": "BA_Machines_Metal_Mechanical_Rail_1",
+          "displayName": "Metal Mechanical Rail 1",
+          "tab": "Machines",
+          "category": "Mechanical"
+        },
+        {
+          "name": "BA_Machines_Metal_Mechanical_Rail_2",
+          "displayName": "Metal Mechanical Rail 2",
+          "tab": "Machines",
+          "category": "Mechanical"
+        },
+        {
+          "name": "BA_Machines_Vacuum_Cleaner_2",
+          "displayName": "Vacuum Cleaner 2",
+          "tab": "Machines",
+          "category": "Household"
+        },
+        {
           "name": "BA_NeonLight1",
           "displayName": "Neon Light 1",
           "tab": "Electricity",
@@ -1963,22 +2120,52 @@
           "category": "Resting"
         },
         {
-          "name": "MUS_APX_Apogee",
-          "displayName": "Apogee",
-          "tab": "Contributors",
-          "category": "APX"
+          "name": "BA_Water_Water_Running_1",
+          "displayName": "Water Running 1",
+          "tab": "Water",
+          "category": "Flowing"
         },
         {
-          "name": "MUS_APX_Canopy_of_Light",
-          "displayName": "Canopy of Light",
-          "tab": "Contributors",
-          "category": "APX"
+          "name": "BA_Weather_Rain_1",
+          "displayName": "Rain 1",
+          "tab": "Weather",
+          "category": "Rain"
         },
         {
-          "name": "MUS_APX_Micro",
-          "displayName": "Micro",
-          "tab": "Contributors",
-          "category": "APX"
+          "name": "BA_Weather_Rain_2",
+          "displayName": "Rain 2",
+          "tab": "Weather",
+          "category": "Rain"
+        },
+        {
+          "name": "BA_Weather_Rain_3",
+          "displayName": "Rain 3",
+          "tab": "Weather",
+          "category": "Rain"
+        },
+        {
+          "name": "BA_Weather_Rain_4",
+          "displayName": "Rain 4",
+          "tab": "Weather",
+          "category": "Rain"
+        },
+        {
+          "name": "BA_Weather_Rain_5",
+          "displayName": "Rain 5",
+          "tab": "Weather",
+          "category": "Rain"
+        },
+        {
+          "name": "BA_Weather_Rain_and_Birds_1",
+          "displayName": "Rain and Birds 1",
+          "tab": "Weather",
+          "category": "Rain"
+        },
+        {
+          "name": "BA_Weather_Rain_and_Birds_2",
+          "displayName": "Rain and Birds 2",
+          "tab": "Weather",
+          "category": "Rain"
         }
       ]
     },
@@ -2117,7 +2304,7 @@
     {
       "type": "BrickOneShotAudioDescriptor",
       "key": "OneShotAudio",
-      "count": 347,
+      "count": 638,
       "assets": [
         {
           "name": "BOSA_Buttons_Button_1_Press",
@@ -2154,6 +2341,1674 @@
           "displayName": "Button 3 (Release)",
           "tab": "Buttons",
           "category": "Button 3"
+        },
+        {
+          "name": "BOSA_Destruction_Burst",
+          "displayName": "Burst",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Crack",
+          "displayName": "Crack",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Creak",
+          "displayName": "Creak",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Fall_Accent",
+          "displayName": "Fall Accent",
+          "tab": "Destruction",
+          "category": "Heavy & Falling"
+        },
+        {
+          "name": "BOSA_Destruction_Glass_Break",
+          "displayName": "Glass Break",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Glass_Impact",
+          "displayName": "Glass Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Heavy_Hit",
+          "displayName": "Heavy Hit",
+          "tab": "Destruction",
+          "category": "Heavy & Falling"
+        },
+        {
+          "name": "BOSA_Destruction_Hologram_Break",
+          "displayName": "Hologram Break",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Hologram_Burst",
+          "displayName": "Hologram Burst",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Hologram_Impact",
+          "displayName": "Hologram Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Large_Impact",
+          "displayName": "Large Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Medium_Impact",
+          "displayName": "Medium Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Metal_Break",
+          "displayName": "Metal Break",
+          "tab": "Destruction",
+          "category": "Breaks"
+        },
+        {
+          "name": "BOSA_Destruction_Metal_Impact",
+          "displayName": "Metal Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Small_Impact",
+          "displayName": "Small Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Destruction_Sub_Hit",
+          "displayName": "Sub Hit",
+          "tab": "Destruction",
+          "category": "Heavy & Falling"
+        },
+        {
+          "name": "BOSA_Destruction_Tiny_Impact",
+          "displayName": "Tiny Impact",
+          "tab": "Destruction",
+          "category": "Impacts"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Close_1",
+          "displayName": "Modern Door Close 1",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Close_2",
+          "displayName": "Modern Door Close 2",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Close_3",
+          "displayName": "Modern Door Close 3",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Close_Randomized",
+          "displayName": "Modern Door Close (Random)",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Open_1",
+          "displayName": "Modern Door Open 1",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Open_2",
+          "displayName": "Modern Door Open 2",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Open_3",
+          "displayName": "Modern Door Open 3",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Modern_Door_Open_Randomized",
+          "displayName": "Modern Door Open (Random)",
+          "tab": "Doors",
+          "category": "Modern"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_1",
+          "displayName": "Old Door 1",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_2",
+          "displayName": "Old Door 2",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_3",
+          "displayName": "Old Door 3",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Close_1",
+          "displayName": "Old Door Close 1",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Close_2",
+          "displayName": "Old Door Close 2",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Close_3",
+          "displayName": "Old Door Close 3",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Close_Randomized",
+          "displayName": "Old Door Close (Random)",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Creaking_2",
+          "displayName": "Old Door Creaking 2",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Old_Door_Randomized",
+          "displayName": "Old Door (Random)",
+          "tab": "Doors",
+          "category": "Old"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Close_1",
+          "displayName": "Wood Drawer Close 1",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Close_2",
+          "displayName": "Wood Drawer Close 2",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Close_Randomized",
+          "displayName": "Wood Drawer Close (Random)",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Open_1",
+          "displayName": "Wood Drawer Open 1",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Open_2",
+          "displayName": "Wood Drawer Open 2",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Doors_Wood_Drawer_Open_Randomized",
+          "displayName": "Wood Drawer Open (Random)",
+          "tab": "Doors",
+          "category": "Drawers"
+        },
+        {
+          "name": "BOSA_Foley_Backpack_Shake_1",
+          "displayName": "Backpack Shake 1",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Backpack_Shake_2",
+          "displayName": "Backpack Shake 2",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Backpack_Shake_3",
+          "displayName": "Backpack Shake 3",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Backpack_Shake_Randomized",
+          "displayName": "Backpack Shake (Random)",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Movement_1",
+          "displayName": "Bag Movement 1",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Movement_2",
+          "displayName": "Bag Movement 2",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Movement_3",
+          "displayName": "Bag Movement 3",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Movement_Randomized",
+          "displayName": "Bag Movement (Random)",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Shake_1",
+          "displayName": "Bag Shake 1",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Shake_2",
+          "displayName": "Bag Shake 2",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Shake_3",
+          "displayName": "Bag Shake 3",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Bag_Shake_Randomized",
+          "displayName": "Bag Shake (Random)",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_1",
+          "displayName": "Object Slide 1",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_2",
+          "displayName": "Object Slide 2",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_3",
+          "displayName": "Object Slide 3",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_4",
+          "displayName": "Object Slide 4",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_5",
+          "displayName": "Object Slide 5",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_6",
+          "displayName": "Object Slide 6",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Object_Slide_Randomized",
+          "displayName": "Object Slide (Random)",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Small_Impact_1",
+          "displayName": "Small Impact 1",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Small_Impact_2",
+          "displayName": "Small Impact 2",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Small_Impact_Randomized",
+          "displayName": "Small Impact (Random)",
+          "tab": "Foley",
+          "category": "Impacts & Slides"
+        },
+        {
+          "name": "BOSA_Foley_Zipper_1",
+          "displayName": "Zipper 1",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Zipper_2",
+          "displayName": "Zipper 2",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Foley_Zipper_Randomized",
+          "displayName": "Zipper (Random)",
+          "tab": "Foley",
+          "category": "Bags & Zippers"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_1",
+          "displayName": "Cookie Tin 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_10",
+          "displayName": "Cookie Tin 10",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_11",
+          "displayName": "Cookie Tin 11",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_12",
+          "displayName": "Cookie Tin 12",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_13",
+          "displayName": "Cookie Tin 13",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_2",
+          "displayName": "Cookie Tin 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_3",
+          "displayName": "Cookie Tin 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_4",
+          "displayName": "Cookie Tin 4",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_5",
+          "displayName": "Cookie Tin 5",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_6",
+          "displayName": "Cookie Tin 6",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_7",
+          "displayName": "Cookie Tin 7",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_8",
+          "displayName": "Cookie Tin 8",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_9",
+          "displayName": "Cookie Tin 9",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Cookie_Tin_Randomized",
+          "displayName": "Cookie Tin (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Fridge_Door_1",
+          "displayName": "Fridge Door 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Fridge_Door_2",
+          "displayName": "Fridge Door 2",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Fridge_Door_Randomized",
+          "displayName": "Fridge Door (Random)",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Ignite_Click_1",
+          "displayName": "Ignite Click 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Ignite_Click_Flame",
+          "displayName": "Ignite Click Flame",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Cut_on_Board_1",
+          "displayName": "Knife Cut on Board 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Cut_on_Board_2",
+          "displayName": "Knife Cut on Board 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Cut_on_Board_3",
+          "displayName": "Knife Cut on Board 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Cut_on_Board_Randomized",
+          "displayName": "Knife Cut on Board (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Swipe_on_Board_1",
+          "displayName": "Knife Swipe on Board 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Swipe_on_Board_2",
+          "displayName": "Knife Swipe on Board 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Swipe_on_Board_3",
+          "displayName": "Knife Swipe on Board 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Knife_Swipe_on_Board_Randomized",
+          "displayName": "Knife Swipe on Board (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Impact_1",
+          "displayName": "Pan in Oven Impact 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Impact_2",
+          "displayName": "Pan in Oven Impact 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Impact_3",
+          "displayName": "Pan in Oven Impact 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Impact_Randomized",
+          "displayName": "Pan in Oven Impact (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Swipe_1",
+          "displayName": "Pan in Oven Swipe 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Swipe_2",
+          "displayName": "Pan in Oven Swipe 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pan_in_Oven_Swipe_Randomized",
+          "displayName": "Pan in Oven Swipe (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Heavy_Impact_1",
+          "displayName": "Pot Heavy Impact 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Heavy_Impact_2",
+          "displayName": "Pot Heavy Impact 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Heavy_Impact_3",
+          "displayName": "Pot Heavy Impact 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Heavy_Impact_4",
+          "displayName": "Pot Heavy Impact 4",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Heavy_Impact_Randomized",
+          "displayName": "Pot Heavy Impact (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_1",
+          "displayName": "Pot Impact 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_2",
+          "displayName": "Pot Impact 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_3",
+          "displayName": "Pot Impact 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_4",
+          "displayName": "Pot Impact 4",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_5",
+          "displayName": "Pot Impact 5",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_6",
+          "displayName": "Pot Impact 6",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_7",
+          "displayName": "Pot Impact 7",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_8",
+          "displayName": "Pot Impact 8",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Pot_Impact_Randomized",
+          "displayName": "Pot Impact (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_1",
+          "displayName": "Spatula on Pan 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_2",
+          "displayName": "Spatula on Pan 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_3",
+          "displayName": "Spatula on Pan 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_4",
+          "displayName": "Spatula on Pan 4",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_5",
+          "displayName": "Spatula on Pan 5",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_6",
+          "displayName": "Spatula on Pan 6",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_7",
+          "displayName": "Spatula on Pan 7",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Spatula_on_Pan_Randomized",
+          "displayName": "Spatula on Pan (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Stove_Beep_1",
+          "displayName": "Stove Beep 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stove_Door_Impact_1",
+          "displayName": "Stove Door Impact 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stove_Door_Impact_2",
+          "displayName": "Stove Door Impact 2",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stove_Door_Impact_Randomized",
+          "displayName": "Stove Door Impact (Random)",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stovetop_Impact_1",
+          "displayName": "Stovetop Impact 1",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stovetop_Impact_2",
+          "displayName": "Stovetop Impact 2",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stovetop_Impact_3",
+          "displayName": "Stovetop Impact 3",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stovetop_Impact_4",
+          "displayName": "Stovetop Impact 4",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Stovetop_Impact_Randomized",
+          "displayName": "Stovetop Impact (Random)",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Ticking_Timer_Ring",
+          "displayName": "Ticking Timer Ring",
+          "tab": "Kitchen",
+          "category": "Appliances"
+        },
+        {
+          "name": "BOSA_Kitchen_Utensils_in_Pan_1",
+          "displayName": "Utensils in Pan 1",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Utensils_in_Pan_2",
+          "displayName": "Utensils in Pan 2",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Utensils_in_Pan_3",
+          "displayName": "Utensils in Pan 3",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Kitchen_Utensils_in_Pan_Randomized",
+          "displayName": "Utensils in Pan (Random)",
+          "tab": "Kitchen",
+          "category": "Cookware & Utensils"
+        },
+        {
+          "name": "BOSA_Machines_Mechanical_Deep_Roll_1",
+          "displayName": "Mechanical Deep Roll 1",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Mechanical_Deep_Roll_2",
+          "displayName": "Mechanical Deep Roll 2",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Mechanical_Deep_Roll_3",
+          "displayName": "Mechanical Deep Roll 3",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Mechanical_Deep_Roll_4",
+          "displayName": "Mechanical Deep Roll 4",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Mechanical_Deep_Roll_Randomized",
+          "displayName": "Mechanical Deep Roll (Random)",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Metal_Click_1",
+          "displayName": "Metal Click 1",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Metal_Click_2",
+          "displayName": "Metal Click 2",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Metal_Click_Randomized",
+          "displayName": "Metal Click (Random)",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Plastic_Spring_1",
+          "displayName": "Plastic Spring 1",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Plastic_Spring_2",
+          "displayName": "Plastic Spring 2",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Plastic_Spring_3",
+          "displayName": "Plastic Spring 3",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Plastic_Spring_Randomized",
+          "displayName": "Plastic Spring (Random)",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Wind_Up_1",
+          "displayName": "Wind Up 1",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Wood_Mechanical_Movement",
+          "displayName": "Wood Mechanical Movement",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Wood_Spring_Close",
+          "displayName": "Wood Spring Close",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Machines_Wood_Spring_Open",
+          "displayName": "Wood Spring Open",
+          "tab": "Machines",
+          "category": "Mechanical & Springs"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_Impact_1",
+          "displayName": "Bowl Impact 1",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_Impact_2",
+          "displayName": "Bowl Impact 2",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_Impact_3",
+          "displayName": "Bowl Impact 3",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_Impact_Randomized",
+          "displayName": "Bowl Impact (Random)",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_on_Table_1",
+          "displayName": "Bowl on Table 1",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_on_Table_2",
+          "displayName": "Bowl on Table 2",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Bowl_on_Table_Randomized",
+          "displayName": "Bowl on Table (Random)",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Movement_1",
+          "displayName": "Brick Movement 1",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Movement_2",
+          "displayName": "Brick Movement 2",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Movement_3",
+          "displayName": "Brick Movement 3",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Movement_Randomized",
+          "displayName": "Brick Movement (Random)",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Placement_1",
+          "displayName": "Brick Placement 1",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Placement_2",
+          "displayName": "Brick Placement 2",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_Placement_Randomized",
+          "displayName": "Brick Placement (Random)",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_on_Ground_1",
+          "displayName": "Brick on Ground 1",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_on_Ground_2",
+          "displayName": "Brick on Ground 2",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_on_Ground_Randomized",
+          "displayName": "Brick on Ground (Random)",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Brick_on_Table_Impact",
+          "displayName": "Brick on Table Impact",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Ceramic_Slide_1",
+          "displayName": "Ceramic Slide 1",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Ceramic_Slide_2",
+          "displayName": "Ceramic Slide 2",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Ceramic_Slide_Randomized",
+          "displayName": "Ceramic Slide (Random)",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Deep_Metal_Impact_1",
+          "displayName": "Deep Metal Impact 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Deep_Metal_Impact_2",
+          "displayName": "Deep Metal Impact 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Deep_Metal_Impact_3",
+          "displayName": "Deep Metal Impact 3",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Deep_Metal_Impact_Randomized",
+          "displayName": "Deep Metal Impact (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Foil_1",
+          "displayName": "Foil 1",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_2",
+          "displayName": "Foil 2",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_3",
+          "displayName": "Foil 3",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_4",
+          "displayName": "Foil 4",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Impact_1",
+          "displayName": "Foil Impact 1",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Impact_2",
+          "displayName": "Foil Impact 2",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Impact_Randomized",
+          "displayName": "Foil Impact (Random)",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Randomized",
+          "displayName": "Foil (Random)",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Rip_1",
+          "displayName": "Foil Rip 1",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Rip_2",
+          "displayName": "Foil Rip 2",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Foil_Rip_Randomized",
+          "displayName": "Foil Rip (Random)",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_1",
+          "displayName": "Glass Bowl Impact 1",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_2",
+          "displayName": "Glass Bowl Impact 2",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_3",
+          "displayName": "Glass Bowl Impact 3",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_4",
+          "displayName": "Glass Bowl Impact 4",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_5",
+          "displayName": "Glass Bowl Impact 5",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_6",
+          "displayName": "Glass Bowl Impact 6",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Bowl_Impact_Randomized",
+          "displayName": "Glass Bowl Impact (Random)",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_1",
+          "displayName": "Glass Shakers 1",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_2",
+          "displayName": "Glass Shakers 2",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_3",
+          "displayName": "Glass Shakers 3",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_4",
+          "displayName": "Glass Shakers 4",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_5",
+          "displayName": "Glass Shakers 5",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_Shakers_Randomized",
+          "displayName": "Glass Shakers (Random)",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_of_Water_Impact_1",
+          "displayName": "Glass of Water Impact 1",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_of_Water_Impact_2",
+          "displayName": "Glass of Water Impact 2",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Glass_of_Water_Impact_Randomized",
+          "displayName": "Glass of Water Impact (Random)",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Hollow_Metal_Impact_1",
+          "displayName": "Hollow Metal Impact 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_1",
+          "displayName": "Jar and Lid 1",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_2",
+          "displayName": "Jar and Lid 2",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_3",
+          "displayName": "Jar and Lid 3",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_4",
+          "displayName": "Jar and Lid 4",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_5",
+          "displayName": "Jar and Lid 5",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_6",
+          "displayName": "Jar and Lid 6",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_7",
+          "displayName": "Jar and Lid 7",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_8",
+          "displayName": "Jar and Lid 8",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Jar_and_Lid_Randomized",
+          "displayName": "Jar and Lid (Random)",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "BOSA_Materials_Light_Metal_Knock_1",
+          "displayName": "Light Metal Knock 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Canister_Impact_1",
+          "displayName": "Metal Canister Impact 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Canister_Impact_2",
+          "displayName": "Metal Canister Impact 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Canister_Impact_3",
+          "displayName": "Metal Canister Impact 3",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Canister_Impact_Randomized",
+          "displayName": "Metal Canister Impact (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Creaking_1",
+          "displayName": "Metal Creaking 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Creaking_2",
+          "displayName": "Metal Creaking 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Creaking_Randomized",
+          "displayName": "Metal Creaking (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Drop_1",
+          "displayName": "Metal Drop 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_1",
+          "displayName": "Metal Impact 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_2",
+          "displayName": "Metal Impact 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_3",
+          "displayName": "Metal Impact 3",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_Randomized",
+          "displayName": "Metal Impact (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_Wiggle_1",
+          "displayName": "Metal Impact Wiggle 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_Wiggle_2",
+          "displayName": "Metal Impact Wiggle 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Impact_Wiggle_Randomized",
+          "displayName": "Metal Impact Wiggle (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Screech_1",
+          "displayName": "Metal Screech 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Screech_2",
+          "displayName": "Metal Screech 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Screech_Randomized",
+          "displayName": "Metal Screech (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Slide_1",
+          "displayName": "Metal Slide 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Slide_2",
+          "displayName": "Metal Slide 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Slide_Randomized",
+          "displayName": "Metal Slide (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Stress_1",
+          "displayName": "Metal Stress 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Stress_2",
+          "displayName": "Metal Stress 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Stress_Randomized",
+          "displayName": "Metal Stress (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Metal_Tumbling_1",
+          "displayName": "Metal Tumbling 1",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "BOSA_Materials_Plastic_Crackles_1",
+          "displayName": "Plastic Crackles 1",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Plastic_Crackles_2",
+          "displayName": "Plastic Crackles 2",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Plastic_Crackles_3",
+          "displayName": "Plastic Crackles 3",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Plastic_Crackles_Randomized",
+          "displayName": "Plastic Crackles (Random)",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_1",
+          "displayName": "Plates 1",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_2",
+          "displayName": "Plates 2",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_3",
+          "displayName": "Plates 3",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_4",
+          "displayName": "Plates 4",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_5",
+          "displayName": "Plates 5",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_6",
+          "displayName": "Plates 6",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_7",
+          "displayName": "Plates 7",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Plates_Randomized",
+          "displayName": "Plates (Random)",
+          "tab": "Materials",
+          "category": "Ceramic"
+        },
+        {
+          "name": "BOSA_Materials_Rock_on_Wood_1",
+          "displayName": "Rock on Wood 1",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Rock_on_Wood_2",
+          "displayName": "Rock on Wood 2",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Rock_on_Wood_Randomized",
+          "displayName": "Rock on Wood (Random)",
+          "tab": "Materials",
+          "category": "Bricks & Stone"
+        },
+        {
+          "name": "BOSA_Materials_Squeeze_1",
+          "displayName": "Squeeze 1",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Squeeze_3",
+          "displayName": "Squeeze 3",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Squeeze_Randomized",
+          "displayName": "Squeeze (Random)",
+          "tab": "Materials",
+          "category": "Foil & Plastic"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_1",
+          "displayName": "Wood Break 1",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_10",
+          "displayName": "Wood Break 10",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_2",
+          "displayName": "Wood Break 2",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_3",
+          "displayName": "Wood Break 3",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_4",
+          "displayName": "Wood Break 4",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_5",
+          "displayName": "Wood Break 5",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_6",
+          "displayName": "Wood Break 6",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_7",
+          "displayName": "Wood Break 7",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_8",
+          "displayName": "Wood Break 8",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_9",
+          "displayName": "Wood Break 9",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Break_Randomized",
+          "displayName": "Wood Break (Random)",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_1",
+          "displayName": "Wood Impact 1",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_2",
+          "displayName": "Wood Impact 2",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_3",
+          "displayName": "Wood Impact 3",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_4",
+          "displayName": "Wood Impact 4",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_5",
+          "displayName": "Wood Impact 5",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_Randomized",
+          "displayName": "Wood Impact (Random)",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Materials_Wood_Impact_Springy",
+          "displayName": "Wood Impact Springy",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "BOSA_Water_Water_Pour_1",
+          "displayName": "Water Pour 1",
+          "tab": "Water",
+          "category": "Pouring"
+        },
+        {
+          "name": "BOSA_Water_Water_Pour_2",
+          "displayName": "Water Pour 2",
+          "tab": "Water",
+          "category": "Pouring"
+        },
+        {
+          "name": "BOSA_Water_Water_Pour_Randomized",
+          "displayName": "Water Pour (Random)",
+          "tab": "Water",
+          "category": "Pouring"
         },
         {
           "name": "OBA_Air_Brake",
@@ -2200,6 +4055,12 @@
         {
           "name": "OBA_Beep_6",
           "displayName": "Beep 6",
+          "tab": "Interfaces",
+          "category": "Beeps"
+        },
+        {
+          "name": "OBA_Beep_Randomized",
+          "displayName": "Beep (Random)",
           "tab": "Interfaces",
           "category": "Beeps"
         },
@@ -2252,6 +4113,12 @@
           "category": "Cameras"
         },
         {
+          "name": "OBA_Camera_Flash_Randomized",
+          "displayName": "Camera Flash (Random)",
+          "tab": "Machines",
+          "category": "Cameras"
+        },
+        {
           "name": "OBA_CashRegister_Ding",
           "displayName": "CashRegister Ding",
           "tab": "Interfaces",
@@ -2260,6 +4127,12 @@
         {
           "name": "OBA_CashRegister_Ding_2",
           "displayName": "CashRegister Ding 2",
+          "tab": "Interfaces",
+          "category": "Cash Registers"
+        },
+        {
+          "name": "OBA_CashRegister_Ding_Randomized",
+          "displayName": "CashRegister Ding (Random)",
           "tab": "Interfaces",
           "category": "Cash Registers"
         },
@@ -2296,6 +4169,12 @@
         {
           "name": "OBA_DoorBell_3",
           "displayName": "DoorBell 3",
+          "tab": "Interfaces",
+          "category": "Door Bells"
+        },
+        {
+          "name": "OBA_DoorBell_Randomized",
+          "displayName": "DoorBell (Random)",
           "tab": "Interfaces",
           "category": "Door Bells"
         },
@@ -2360,8 +4239,20 @@
           "category": "Wood"
         },
         {
+          "name": "OBA_Door_Wood_Close_Randomized",
+          "displayName": "Door Wood Close (Random)",
+          "tab": "Doors",
+          "category": "Wood"
+        },
+        {
           "name": "OBA_Door_Wood_Open",
           "displayName": "Door Wood Open",
+          "tab": "Doors",
+          "category": "Wood"
+        },
+        {
+          "name": "OBA_Door_Wood_Open_Randomized",
+          "displayName": "Door Wood Open (Random)",
           "tab": "Doors",
           "category": "Wood"
         },
@@ -2386,6 +4277,12 @@
         {
           "name": "OBA_GlasShatter_4",
           "displayName": "GlasShatter 4",
+          "tab": "Materials",
+          "category": "Glass"
+        },
+        {
+          "name": "OBA_GlasShatter_Randomized",
+          "displayName": "GlasShatter (Random)",
           "tab": "Materials",
           "category": "Glass"
         },
@@ -2432,6 +4329,12 @@
           "category": "Levers"
         },
         {
+          "name": "OBA_Lever1_Randomized",
+          "displayName": "Lever1 (Random)",
+          "tab": "Interfaces",
+          "category": "Levers"
+        },
+        {
           "name": "OBA_Lever2_1",
           "displayName": "Lever2 1",
           "tab": "Interfaces",
@@ -2452,6 +4355,12 @@
         {
           "name": "OBA_Lever2_4",
           "displayName": "Lever2 4",
+          "tab": "Interfaces",
+          "category": "Levers"
+        },
+        {
+          "name": "OBA_Lever2_Randomized",
+          "displayName": "Lever2 (Random)",
           "tab": "Interfaces",
           "category": "Levers"
         },
@@ -2494,6 +4403,18 @@
         {
           "name": "OBA_MetalStresDistant_2",
           "displayName": "MetalStresDistant 2",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "OBA_MetalStresDistant_Randomized",
+          "displayName": "MetalStresDistant (Random)",
+          "tab": "Materials",
+          "category": "Metal"
+        },
+        {
+          "name": "OBA_MetalStres_Randomized",
+          "displayName": "MetalStres (Random)",
           "tab": "Materials",
           "category": "Metal"
         },
@@ -2542,6 +4463,12 @@
         {
           "name": "OBA_Vending_Machine_Enter_Coin_2",
           "displayName": "Vending Machine Enter Coin 2",
+          "tab": "Machines",
+          "category": "Vending Machines"
+        },
+        {
+          "name": "OBA_Vending_Machine_Enter_Coin_Randomized",
+          "displayName": "Vending Machine Enter Coin (Random)",
           "tab": "Machines",
           "category": "Vending Machines"
         },
@@ -2620,6 +4547,12 @@
         {
           "name": "OBA_WoodCreak1_4",
           "displayName": "WoodCreak1 4",
+          "tab": "Materials",
+          "category": "Wood"
+        },
+        {
+          "name": "OBA_WoodCreak1_Randomized",
+          "displayName": "WoodCreak1 (Random)",
           "tab": "Materials",
           "category": "Wood"
         },
@@ -4209,7 +6142,10 @@
       "count": 1,
       "assets": [
         {
-          "name": "BPSD_Electrical_Arcs"
+          "name": "BPSD_Electrical_Arcs",
+          "displayName": "Electrical Arcs",
+          "tab": "Electricity",
+          "category": "Electricity"
         }
       ]
     },
@@ -4266,6 +6202,679 @@
           "tab": "Ground",
           "category": "Diesel",
           "summary": "Based off of a generic semi-truck diesel engine."
+        }
+      ]
+    },
+    {
+      "type": "MusicDescriptor",
+      "key": "Music",
+      "count": 111,
+      "assets": [
+        {
+          "name": "MUS_APX_Allegro",
+          "displayName": "Allegro con Eleganza",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Apogee",
+          "displayName": "Apogee",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Arcadia",
+          "displayName": "Arcadia",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Arena",
+          "displayName": "Arena",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Canopy_of_Light",
+          "displayName": "Canopy of Light",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Carrier",
+          "displayName": "Carrier",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Clockwork",
+          "displayName": "Clockwork",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Crypt",
+          "displayName": "Crypt",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Elegant",
+          "displayName": "Elegant",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Enchantment",
+          "displayName": "Enchantment",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Explorers",
+          "displayName": "Explorers",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Frog",
+          "displayName": "Frog",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Fusion",
+          "displayName": "Fusion",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_LaRosa",
+          "displayName": "La Rosa Brillante",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Lux",
+          "displayName": "Lux",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Mainframe",
+          "displayName": "Mainframe",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Majestic",
+          "displayName": "Majestic",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Mellow",
+          "displayName": "Mellow",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Micro",
+          "displayName": "Micro",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Mission",
+          "displayName": "Mission",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Moment",
+          "displayName": "Moment",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Mood",
+          "displayName": "Mood",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Musicbox",
+          "displayName": "Musicbox",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Noir",
+          "displayName": "Noir",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Oasis",
+          "displayName": "Oasis",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_OpenRange",
+          "displayName": "Open Range",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Pulse",
+          "displayName": "Pulse",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Refraction",
+          "displayName": "Refraction",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Sanctuary",
+          "displayName": "Sanctuary",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Serenity",
+          "displayName": "Serenity",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_SetSail",
+          "displayName": "Set Sail",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Shadow",
+          "displayName": "Shadow",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Spies",
+          "displayName": "Spies",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Stanced",
+          "displayName": "Stanced",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Stroll",
+          "displayName": "Stroll",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Testarossa",
+          "displayName": "Testarossa",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Tetsuzanko",
+          "displayName": "Tetsuzanko",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_TheEntertainer",
+          "displayName": "The Entertainer",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_ToTheEnd",
+          "displayName": "To The End",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Tranquil",
+          "displayName": "Tranquil",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Wings",
+          "displayName": "Wings",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_APX_Wonder",
+          "displayName": "Wonder",
+          "tab": "Contributors",
+          "category": "APX"
+        },
+        {
+          "name": "MUS_Basil_BrainChatter",
+          "displayName": "Brain Chatter",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_CoffeeShop",
+          "displayName": "Fell Asleep In A Coffee Shop",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_DriveAtDusk",
+          "displayName": "Drive At Dusk",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_HerWay",
+          "displayName": "Her Way",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_JourneyThroughTime",
+          "displayName": "Journey Through Time",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_MarchingThroughTheClouds",
+          "displayName": "Marching Through The Clouds",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_MrAlbertson",
+          "displayName": "Mr. Albertson",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_Nights",
+          "displayName": "Nights",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_OceanSide",
+          "displayName": "Ocean Side",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_Puzzled",
+          "displayName": "Puzzled",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_Quantum",
+          "displayName": "Quantum",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_Spaced",
+          "displayName": "Spaced",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Basil_SunsetCoffee",
+          "displayName": "Sunset Coffee",
+          "tab": "Contributors",
+          "category": "Basil"
+        },
+        {
+          "name": "MUS_Fishy_Custard",
+          "displayName": "Custard",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_El_Duo",
+          "displayName": "El Duo",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Fountaintail",
+          "displayName": "Fountaintail",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Morning_Dream",
+          "displayName": "Morning Dream",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Solution_Not_Forthcoming",
+          "displayName": "Solution Not Forthcoming",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Thunderpunch_A",
+          "displayName": "Thunderpunch A",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Thunderpunch_B",
+          "displayName": "Thunderpunch B",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Fishy_Thunderpunch_Drone",
+          "displayName": "Thunderpunch Drone",
+          "tab": "OST",
+          "category": "Fishy"
+        },
+        {
+          "name": "MUS_Home",
+          "displayName": "Home",
+          "tab": "OST",
+          "category": "Volume 1"
+        },
+        {
+          "name": "MUS_Incandescent",
+          "displayName": "Incandescent",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_JohnnyLedger_CrystalTower",
+          "displayName": "Crystal Tower",
+          "tab": "Contributors",
+          "category": "Johnny Ledger"
+        },
+        {
+          "name": "MUS_JohnnyLedger_LandingPage",
+          "displayName": "Landing Page",
+          "tab": "Contributors",
+          "category": "Johnny Ledger"
+        },
+        {
+          "name": "MUS_JohnnyLedger_UncouthMeeting",
+          "displayName": "Uncouth Meeting",
+          "tab": "Contributors",
+          "category": "Johnny Ledger"
+        },
+        {
+          "name": "MUS_Last_Hurrah",
+          "displayName": "Last Hurrah",
+          "tab": "OST",
+          "category": "Volume 1"
+        },
+        {
+          "name": "MUS_Mist",
+          "displayName": "Mist",
+          "tab": "OST",
+          "category": "Volume 1"
+        },
+        {
+          "name": "MUS_New_Beginning",
+          "displayName": "New Beginning",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_New_Beginning_Winter_Holiday",
+          "displayName": "Winter Holiday",
+          "tab": "OST",
+          "category": "Miscellaneous"
+        },
+        {
+          "name": "MUS_Parallels",
+          "displayName": "Parallels",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_Perpetual_Thought",
+          "displayName": "Perpetual Thought",
+          "tab": "OST",
+          "category": "Volume 1"
+        },
+        {
+          "name": "MUS_Phosphorescence",
+          "displayName": "Phosphorescence",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_Radiance",
+          "displayName": "Radiance",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_Reflections",
+          "displayName": "Reflections",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_Retro_Boss",
+          "displayName": "Boss",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Menu",
+          "displayName": "Menu",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Stage_1",
+          "displayName": "Stage 1",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Stage_2",
+          "displayName": "Stage 2",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Stage_3",
+          "displayName": "Stage 3",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Stage_4",
+          "displayName": "Stage 4",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Retro_Stage_5",
+          "displayName": "Stage 5",
+          "tab": "Stock",
+          "category": "SHMUP Music Pack by ZStriefel"
+        },
+        {
+          "name": "MUS_Salutations",
+          "displayName": "Salutations",
+          "tab": "OST",
+          "category": "Volume 1"
+        },
+        {
+          "name": "MUS_Septilateral_90s",
+          "displayName": "90s",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Aesthetics",
+          "displayName": "Aesthetics",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Drifting_in_Space",
+          "displayName": "Drifting in Space",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Familiar",
+          "displayName": "Familiar",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Frozen_Moo",
+          "displayName": "Frozen Moo",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Hard_Bass",
+          "displayName": "Hard Bass",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Imposter",
+          "displayName": "Impostor",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Pensive",
+          "displayName": "Pensive",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_SoundsGood",
+          "displayName": "Sound's Good",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Spunky",
+          "displayName": "Spunky",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Strategize",
+          "displayName": "Strategize",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Septilateral_Vibe",
+          "displayName": "Vibe",
+          "tab": "OST",
+          "category": "Components"
+        },
+        {
+          "name": "MUS_Shimmer",
+          "displayName": "Shimmer",
+          "tab": "OST",
+          "category": "Volume 2"
+        },
+        {
+          "name": "MUS_spzi_AtTheFair",
+          "displayName": "At The Fair",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_Coral",
+          "displayName": "Coral",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_Crypt",
+          "displayName": "Crypt",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_DeepSeaCreature",
+          "displayName": "Deep Sea Creature",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_IcyHalls",
+          "displayName": "Icy Halls",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_SecretChamber",
+          "displayName": "Secret Chamber",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_Serene",
+          "displayName": "Serene",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_TheAcademy",
+          "displayName": "The Academy",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_TheLab",
+          "displayName": "The Lab",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_spzi_VineAlley",
+          "displayName": "Vine Alley",
+          "tab": "Contributors",
+          "category": "spzi"
+        },
+        {
+          "name": "MUS_viwrap_Shop",
+          "displayName": "Shop",
+          "tab": "Contributors",
+          "category": "viwrap"
+        },
+        {
+          "name": "MUS_viwrap_Swamp",
+          "displayName": "Swamp",
+          "tab": "Contributors",
+          "category": "viwrap"
+        },
+        {
+          "name": "MUS_viwrap_Tension",
+          "displayName": "Tension",
+          "tab": "Contributors",
+          "category": "viwrap"
         }
       ]
     }

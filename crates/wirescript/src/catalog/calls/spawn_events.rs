@@ -158,6 +158,8 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
                 CallParam::opt("detectPlayers4", WirePort::BDetectPlayers4, Type::Bool),
                 CallParam::opt("detectPhysics", WirePort::BDetectPhysics, Type::Bool),
                 CallParam::opt("detectMap", WirePort::BDetectMap, Type::Bool),
+                // Dropped items; off unless set, unlike the other detect flags.
+                CallParam::opt("detectDrops", WirePort::BDetectDrops, Type::Bool),
                 CallParam::opt("ignoreOwningGrid", WirePort::BIgnoreOwningGrid, Type::Bool),
                 // Wire input selecting the sweep's collision channel
                 // (EBRSweepCollisionChannel: 0 Physics, 1 Weapon, 2 Interaction,

@@ -802,9 +802,10 @@ module.exports = grammar({
         ),
       ),
 
-    // `$AssetType/AssetName`
+    // `$AssetType/AssetName`; the name may be a content ID
+    // (`$Item/base:weapons/pistol`)
     asset_reference: (_$) =>
-      token(seq('$', /[a-zA-Z_][a-zA-Z0-9_\-.]*\/[a-zA-Z0-9_\-./]*/)),
+      token(seq('$', /[a-zA-Z_][a-zA-Z0-9_\-.]*\/([a-zA-Z0-9_\-./]|:[a-zA-Z0-9_])*/)),
 
     // `$./rel/file.brz` or `$/abs/file.brz`
     prefab_reference: (_$) => token(seq('$', /[./][a-zA-Z0-9_\-./]*/)),

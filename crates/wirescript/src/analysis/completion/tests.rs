@@ -138,22 +138,34 @@ fn the_global_list_and_reference_fragments_complete() {
         row(
             "`$` completes asset types",
             "let w = $‸",
-            &["BRItemBase", "BrickAudioDescriptor"],
-            &["if"],
+            &["Item", "BrickAudioDescriptor"],
+            &["if", "BRItemBase"],
         ),
         row(
             "`$Type/` completes that type's asset names",
-            "let w = $BRItemBase/‸",
-            &["Weapon_Pistol"],
+            "let w = $Item/‸",
+            &["pistol"],
             &["BRItemBase"],
         ),
-        // `weapon = <here>` offers full `$BRItemBase/Name` refs (the author
+        row(
+            "past a content ID's package, the rest of the ID",
+            "let w = $Item/base:‸",
+            &["weapons/pistol"],
+            &["pistol"],
+        ),
+        row(
+            "past a content ID's `/`, the rest of the ID",
+            "let w = $Item/weapons/pi‸",
+            &["pistol"],
+            &["weapons/pistol"],
+        ),
+        // `weapon = <here>` offers full `$Item/Name` refs (the author
         // needn't know the type name), gated on the param being
         // constant-only config.
         row(
             "an asset config param completes typed refs",
             "on go { GiveWeapon(c, weapon = ‸) }",
-            &["$BRItemBase/Weapon_Pistol"],
+            &["$Item/pistol"],
             &[],
         ),
         // `font = <here>` resolves to the font descriptor type.
@@ -587,7 +599,7 @@ fn annotation_arguments_complete() {
         row(
             "materials",
             "@material(‸)\nvar x: int = 0\n",
-            &["Glow", "Metal", "Plastic"],
+            &["Glow", "Lantern", "Metal", "Plastic"],
             &["width"],
         ),
     ];

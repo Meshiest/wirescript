@@ -407,6 +407,27 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
             vec![CallOutput::plain(WirePort::Speed, Type::Float)],
         ),
     );
+    // What a dropped item holds. `IsDrop` is false for an entity that is not
+    // a drop. The gate declares `Kind` and `Name` `any`; both carry strings.
+    m.insert(
+        "GetDropContents",
+        entity_exec(
+            "GetDropContents",
+            gc::ENTITY_GET_DROP_CONTENTS,
+            vec![CallParam::req("entity", WirePort::Entity, Type::Entity)],
+            vec![CallOutput::plain(
+                WirePort::Kind,
+                Type::Record(vec![
+                    ("Kind".into(), Type::String),
+                    ("Name".into(), Type::String),
+                    ("Count".into(), Type::Int),
+                    ("Infinite".into(), Type::Bool),
+                    ("Dropper".into(), Type::Entity),
+                    ("IsDrop".into(), Type::Bool),
+                ]),
+            )],
+        ),
+    );
     // Team access on any entity (grid, prefab), separate from the
     // character/player `GetTeam`/`SetTeam` builtins.
     m.insert(
@@ -528,7 +549,8 @@ pub(super) fn register(m: &mut HashMap<&'static str, CallSpec>) {
     }
     // Removes the brick's component of that type after the current update,
     // unless an `AddComponent` of its type runs first. The gate takes the
-    // brick, not a component reference, and no gate gives a reference's brick.
+    // brick, not a component reference (`GetComponentBrick` gives a
+    // reference's brick).
     m.insert(
         "RemoveComponent",
         CallSpec {

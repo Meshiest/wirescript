@@ -78,6 +78,13 @@ pub(super) fn lower_expr(ctx: &mut LowerCtx<'_>, e: &Expr) -> PortRef {
         // type; a save stores one as the external asset `BrickComponentTypeBase/<class>`.
         Expr::AssetRef {
             asset_type, range, ..
+        } if asset_type == crate::analysis::assets::RULE => synthesise_unsupported_range(
+            ctx,
+            "a rule reference, which only the player and team rule calls take",
+            range,
+        ),
+        Expr::AssetRef {
+            asset_type, range, ..
         } if asset_type == crate::analysis::assets::COMPONENT => synthesise_unsupported_range(
             ctx,
             "a component type reference, which no gate takes yet",
@@ -89,15 +96,18 @@ pub(super) fn lower_expr(ctx: &mut LowerCtx<'_>, e: &Expr) -> PortRef {
             range,
         } => {
             let mut props = HashMap::default();
+            let (asset_type, asset_name) =
+                crate::analysis::assets::stored_ref(asset_type, asset_name);
+            let gate_class = asset_reference_gate(&asset_type);
             props.insert(
                 intern_static("Asset"),
                 Literal::Asset {
-                    asset_type: asset_type.clone(),
-                    asset_name: asset_name.clone(),
+                    asset_type,
+                    asset_name,
                 },
             );
             let node_id = ctx.add_gate(AddNodeOpts {
-                gate_class: asset_reference_gate(asset_type),
+                gate_class,
                 source_range: range.clone(),
                 ports: GateIO {
                     inputs: vec![],
@@ -726,6 +736,8 @@ fn asset_reference_gate(asset_type: &str) -> &'static str {
         "BrickFontDescriptor" => "BrickComponentType_FontReference",
         "BrickOneShotAudioDescriptor" => "BrickComponentType_OneShotAudioReference",
         "BrickWheelEngineAudioDescriptor" => "BrickComponentType_WheelEngineAudioReference",
+        "MusicDescriptor" => "BrickComponentType_MusicReference",
+        "BRWeaponResource" => "BrickComponentType_WeaponResourceReference",
         // Unknown/other categories -> the generic entity-type reference.
         _ => "BrickComponentType_EntityTypeReference",
     }

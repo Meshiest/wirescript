@@ -150,7 +150,7 @@ fn asset_ref_for(name: &str) -> String {
     } else if n.contains("font") {
         "$BrickFontDescriptor/Roboto".into()
     } else {
-        "$BRItemBase/Weapon_Bow".into()
+        "$Item/bow".into()
     }
 }
 

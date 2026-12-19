@@ -429,8 +429,9 @@ impl<'a> Lexer<'a> {
 
     /// Read an asset reference into a [`TokenKind::AssetRef`] token. Two forms
     /// share the token; the parser distinguishes them by the leading char:
-    /// - `$AssetType/AssetName`: an embedded external asset (a single `/`
-    ///   separates type from name).
+    /// - `$AssetType/AssetName`: an embedded external asset (the first `/`
+    ///   separates type from name). The name may be a content ID with a
+    ///   package and `/`s (`$Item/base:weapons/pistol`).
     /// - `$./rel/path.brz` or `$/abs/path.brz`: a prefab file reference (path
     ///   begins with `.` or `/`). `.` and `-` are allowed so file names and
     ///   relative segments lex.
@@ -440,7 +441,15 @@ impl<'a> Lexer<'a> {
         let path_start = self.pos;
         while self.pos < self.bytes.len() {
             let c = self.bytes[self.pos] as char;
-            if c.is_ascii_alphanumeric() || c == '_' || c == '/' || c == '.' || c == '-' {
+            // A `:` belongs to the reference only inside a content ID
+            // (`base:weapons/pistol`), so `c ? $A/b:$A/c` still lexes.
+            let id_colon = c == ':'
+                && self
+                    .bytes
+                    .get(self.pos + 1)
+                    .is_some_and(|n| n.is_ascii_alphanumeric() || *n == b'_');
+            if c.is_ascii_alphanumeric() || c == '_' || c == '/' || c == '.' || c == '-' || id_colon
+            {
                 self.advance();
             } else {
                 break;

@@ -229,11 +229,7 @@ fn builtin_hover_explains_the_gate_from_the_inventory() {
             "SetVisibleTo",
             "Shows a physics object or dynamic brick grid only to one player or team",
         ),
-        (
-            5,
-            "GetValueType",
-            "Outputs which type of value is on the wire",
-        ),
+        (5, "GetValueType", "Outputs the type of value on the wire"),
     ] {
         assert!(
             gate_docs().get(calls()[name].gate_class).is_none(),

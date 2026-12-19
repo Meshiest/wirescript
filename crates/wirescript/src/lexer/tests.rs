@@ -352,3 +352,24 @@ fn a_doc_comment_does_not_keep_its_carriage_return() {
         assert_eq!(doc.text, want, "{src:?}");
     }
 }
+
+/// A content ID's `:` belongs to the asset reference, but a `:` that ends one
+/// (a ternary's) does not.
+#[test]
+fn content_ids_lex_as_one_asset_reference() {
+    let src = "let a = $Item/base:weapons/pistol\nlet b = c ? $Ammo/Light:$Ammo/Heavy\n";
+    let refs: Vec<_> = lex(src, "t.ws")
+        .tokens
+        .into_iter()
+        .filter(|t| matches!(t.kind, TokenKind::AssetRef))
+        .map(|t| t.text)
+        .collect();
+    assert_eq!(
+        refs,
+        [
+            "$Item/base:weapons/pistol",
+            "$Ammo/Light",
+            "$Ammo/Heavy"
+        ]
+    );
+}

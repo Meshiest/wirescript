@@ -1,6 +1,10 @@
 {
   "source": {
-    "schema": "../brdb/crates/brdb/schemas/BRSavedComponentChunkSoA_max.schema"
+    "schema": "C:\\Users\\cake\\dev\\brickadia\\brdb\\crates\\brdb\\schemas\\BRSavedComponentChunkSoA_max.schema",
+    "probe": "out/property_options_dump.json"
+  },
+  "encoding": {
+    "componentTypeAssetType": "BrickComponentTypeBase"
   },
   "environments": [
     {
@@ -9,18 +13,21 @@
         {
           "name": "SelectedAmbienceType",
           "type": "class",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Ambience"
         },
         {
           "name": "AmbienceVolume",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Ambience Volume"
         },
         {
           "name": "ReverbEffect",
           "type": "enum",
           "enum": "EBRReverbEffect",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Reverb Effect"
         }
       ],
       "option": "Ambience",
@@ -33,34 +40,40 @@
         {
           "name": "Variance",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Pattern Intensity"
         },
         {
           "name": "VarianceBrickSize",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Pattern Size (st)"
         },
         {
           "name": "GroundColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Ground Primary Color"
         },
         {
           "name": "GroundAccentColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Ground Accent Color"
         },
         {
           "name": "IsVisible",
           "type": "bool",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Is Visible"
         },
         {
           "name": "bUseStudTexture",
           "type": "bool",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Stud Texture"
         }
       ],
       "option": "GroundPlate",
@@ -73,177 +86,211 @@
         {
           "name": "TimeOfDay",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Sky: Time of Day (hr)"
         },
         {
           "name": "AnimateTimeOfDay",
           "type": "bool",
-          "source": "preset"
+          "source": "preset",
+          "label": "Sky: Animate Time of Day"
         },
         {
           "name": "DayLength",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Sky: Day Length (min)"
         },
         {
           "name": "NightLength",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Sky: Night Length (min)"
         },
         {
           "name": "SunAngle",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sun Angle (°)"
         },
         {
           "name": "SunScale",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sun Scale"
         },
         {
           "name": "SunHorizonScaleMultiplier",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sun Horizon Scale"
         },
         {
           "name": "SunlightColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sunlight Color"
         },
         {
           "name": "SkyIntensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sky Intensity"
         },
         {
           "name": "SkyColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky: Sky Color"
         },
         {
           "name": "MoonPhase",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Moon Phase"
         },
         {
           "name": "MoonScale",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Moon Scale"
         },
         {
           "name": "MoonlightIntensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Moonlight Intensity"
         },
         {
           "name": "MoonlightColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Moonlight Color"
         },
         {
           "name": "StarsIntensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Stars Intensity"
         },
         {
           "name": "StarsColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Stars Color"
         },
         {
           "name": "AuroraIntensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Sky - Night: Aurora Intensity"
         },
         {
           "name": "CloudCoverage",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Cloud Coverage"
         },
         {
           "name": "Rain",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Rain"
         },
         {
           "name": "Snow",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Snow"
         },
         {
           "name": "Dust",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Dust"
         },
         {
           "name": "Thunder",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Thunder"
         },
         {
           "name": "Wind",
           "type": "float",
-          "source": "preset"
+          "source": "preset",
+          "label": "Weather: Wind"
         },
         {
           "name": "WindDirection",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Wind Angle (°)"
         },
         {
           "name": "bCloseLightning",
           "type": "bool",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Close Lightning"
         },
         {
           "name": "RainVolume",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Rain Volume"
         },
         {
           "name": "CloseThunderVolume",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Close Thunder Volume"
         },
         {
           "name": "DistantThunderVolume",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Distant Thunder Volume"
         },
         {
           "name": "WindVolume",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Weather: Wind Volume"
         },
         {
           "name": "ClearFogDensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog: Clear Fog Density"
         },
         {
           "name": "CloudyFogDensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog: Cloudy Fog Density"
         },
         {
           "name": "ClearFogHeightFalloff",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog: Clear Fog Height Falloff"
         },
         {
           "name": "CloudyFogHeightFalloff",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog: Cloudy Fog Height Falloff"
         },
         {
           "name": "FogColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog: Fog Color"
         }
       ],
       "option": "Sky",
@@ -254,10 +301,28 @@
       "presetGroup": null,
       "properties": [
         {
-          "name": "Scenarios",
-          "type": "array",
-          "inner": "StrProperty",
-          "source": "class"
+          "name": "bLivingRoomLight",
+          "type": "bool",
+          "source": "class",
+          "label": "Living Room Light"
+        },
+        {
+          "name": "bKitchenLight",
+          "type": "bool",
+          "source": "class",
+          "label": "Kitchen Light"
+        },
+        {
+          "name": "bBarLight",
+          "type": "bool",
+          "source": "class",
+          "label": "Bar Light"
+        },
+        {
+          "name": "bPantryLight",
+          "type": "bool",
+          "source": "class",
+          "label": "Pantry Light"
         }
       ],
       "option": "Studio",
@@ -270,100 +335,120 @@
         {
           "name": "UniverseRotation",
           "type": "rotator",
-          "source": "class"
+          "struct": "Rotator",
+          "source": "class",
+          "label": "Universe: Rotation"
         },
         {
           "name": "UniverseLightColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Light Color"
         },
         {
           "name": "UniverseLightIntensity",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Light Intensity"
         },
         {
           "name": "UniverseAmbientColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Ambient Color"
         },
         {
           "name": "UniverseAmbientIntensity",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Ambient Intensity"
         },
         {
           "name": "UniverseGravityScale",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Gravity Scale"
         },
         {
           "name": "bUniverseFloorEnabled",
           "type": "bool",
-          "source": "class"
+          "source": "class",
+          "label": "Universe: Invisible Floor"
         },
         {
           "name": "NebulaTexture",
           "type": "object",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Texture"
         },
         {
           "name": "NebulaColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Color Tint"
         },
         {
           "name": "NebulaRedBlueSwap",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Color Swap"
         },
         {
           "name": "NebulaSaturation",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Saturation"
         },
         {
           "name": "NebulaPower",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Contrast"
         },
         {
           "name": "NebulaBrightness",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Nebula: Brightness"
         },
         {
           "name": "NearStarsTexture",
           "type": "object",
-          "source": "class"
+          "source": "class",
+          "label": "Near Stars: Texture"
         },
         {
           "name": "NearStarsPower",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Near Stars: Contrast"
         },
         {
           "name": "NearStarsBrightness",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Near Stars: Brightness"
         },
         {
           "name": "FarStarsTexture",
           "type": "object",
-          "source": "class"
+          "source": "class",
+          "label": "Far Stars: Texture"
         },
         {
           "name": "FarStarsPower",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Far Stars: Contrast"
         },
         {
           "name": "FarStarsBrightness",
           "type": "float",
-          "source": "class"
+          "source": "class",
+          "label": "Far Stars: Brightness"
         }
       ],
       "option": "Universe",
@@ -376,44 +461,54 @@
         {
           "name": "WaterHeight",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Height (cm)"
         },
         {
           "name": "WaterAbsorption",
           "type": "vector",
-          "source": "preset+class"
+          "struct": "Vector",
+          "source": "preset+class",
+          "label": "Color Absorption"
         },
         {
           "name": "WaterScattering",
           "type": "vector",
-          "source": "preset+class"
+          "struct": "Vector",
+          "source": "preset+class",
+          "label": "Scattering"
         },
         {
           "name": "WaterFogIntensity",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog Intensity"
         },
         {
           "name": "WaterFogAmbientColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog Ambient Color"
         },
         {
           "name": "WaterFogAmbientScale",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog Ambient Strength"
         },
         {
           "name": "WaterFogScatteringColor",
           "type": "color",
           "struct": "LinearColor",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog Scattering Color"
         },
         {
           "name": "WaterFogScatteringScale",
           "type": "float",
-          "source": "preset+class"
+          "source": "preset+class",
+          "label": "Fog Scattering Strength"
         }
       ],
       "option": "Water",
@@ -429,89 +524,230 @@
       "properties": [
         {
           "name": "ZoneStartDistance",
-          "type": "int"
+          "label": "Zone Start Distance",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "ZoneEndDistance",
-          "type": "int"
+          "label": "Zone Height",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "bIsBuildingZone",
-          "type": "bool"
+          "label": "Is Building Zone",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bIsLooseZone",
-          "type": "bool"
+          "label": "Is Loose Zone",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bIsShareZone",
-          "type": "bool"
-        },
-        {
-          "name": "bWater",
-          "type": "bool"
-        },
-        {
-          "name": "WaterScattering",
-          "type": "vector"
-        },
-        {
-          "name": "WaterAbsorption",
-          "type": "vector"
-        },
-        {
-          "name": "WaterFogIntensity",
-          "type": "float"
-        },
-        {
-          "name": "WaterFogScatteringColor",
-          "type": "color",
-          "struct": "LinearColor"
-        },
-        {
-          "name": "WaterFogAmbientColor",
-          "type": "color",
-          "struct": "LinearColor"
-        },
-        {
-          "name": "WaterFogScatteringScale",
-          "type": "float"
-        },
-        {
-          "name": "WaterFogAmbientScale",
-          "type": "float"
-        },
-        {
-          "name": "bDetectPlayers",
-          "type": "bool"
-        },
-        {
-          "name": "bDetectPlayers1",
-          "type": "bool"
-        },
-        {
-          "name": "bDetectPlayers2",
-          "type": "bool"
-        },
-        {
-          "name": "bDetectPlayers3",
-          "type": "bool"
-        },
-        {
-          "name": "bDetectEntities",
-          "type": "bool"
-        },
-        {
-          "name": "bDetectProjectiles",
-          "type": "bool"
-        },
-        {
-          "name": "TagFilter",
-          "type": "string"
+          "label": "Is Share Zone",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "ZoneWindForce",
-          "type": "float"
+          "label": "Zone Wind Force",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bDetectPlayers",
+          "label": "Player 1 Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDetectPlayers1",
+          "label": "Player 2 Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDetectPlayers2",
+          "label": "Player 3 Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDetectPlayers3",
+          "label": "Player 4 Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDetectEntities",
+          "label": "Entity Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDetectProjectiles",
+          "label": "Projectile Detection",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "TagFilter",
+          "label": "Tag Filter",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "bWater",
+          "label": "Water",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "WaterAbsorption",
+          "label": "Color Absorption",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "WaterAbsorption.X",
+          "label": "Color Absorption.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterAbsorption.Y",
+          "label": "Color Absorption.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterAbsorption.Z",
+          "label": "Color Absorption.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterScattering",
+          "label": "Scattering",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "WaterScattering.X",
+          "label": "Scattering.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterScattering.Y",
+          "label": "Scattering.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterScattering.Z",
+          "label": "Scattering.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogIntensity",
+          "label": "Fog Intensity",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientColor",
+          "label": "Fog Ambient Color",
+          "type": "color",
+          "struct": "LinearColor",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientColor.R",
+          "label": "Fog Ambient Color.R",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientColor.G",
+          "label": "Fog Ambient Color.G",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientColor.B",
+          "label": "Fog Ambient Color.B",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientColor.A",
+          "label": "Fog Ambient Color.A",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogAmbientScale",
+          "label": "Fog Ambient Strength",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringColor",
+          "label": "Fog Scattering Color",
+          "type": "color",
+          "struct": "LinearColor",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringColor.R",
+          "label": "Fog Scattering Color.R",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringColor.G",
+          "label": "Fog Scattering Color.G",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringColor.B",
+          "label": "Fog Scattering Color.B",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringColor.A",
+          "label": "Fog Scattering Color.A",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WaterFogScatteringScale",
+          "label": "Fog Scattering Strength",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bOccupied",
+          "label": "Occupied",
+          "type": "bool",
+          "saved": false
+        },
+        {
+          "name": "OccupantCount",
+          "label": "Player Count",
+          "type": "int",
+          "saved": false
         }
       ]
     },
@@ -522,43 +758,87 @@
       "properties": [
         {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "AudioDescriptor",
-          "type": "object"
+          "label": "Audio Track",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "VolumeMultiplier",
-          "type": "float"
+          "label": "Volume Multiplier",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "PitchMultiplier",
-          "type": "float"
+          "label": "Pitch Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "StartTime",
+          "label": "Start Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "EndTime",
+          "label": "End Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "FadeInTime",
+          "label": "Fade In Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "FadeOutTime",
+          "label": "Fade Out Time",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "InnerRadius",
-          "type": "float"
+          "label": "Inner Radius",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "MaxDistance",
-          "type": "float"
-        },
-        {
-          "name": "bSpatialization",
-          "type": "bool"
+          "label": "Max Distance",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "FocusAzimuth",
-          "type": "float"
+          "label": "Focus Angle",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "NonFocusAzimuth",
-          "type": "float"
+          "label": "Maximum Focus Angle",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "NonFocusVolumeAttenuation",
-          "type": "float"
+          "label": "Unfocused Volume Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bSpatialization",
+          "label": "Directional",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -569,134 +849,252 @@
       "properties": [
         {
           "name": "RespawnTime",
-          "type": "float"
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "CorpseTimeout",
-          "type": "float"
-        },
-        {
-          "name": "GunSkill",
-          "type": "float"
-        },
-        {
-          "name": "Agression",
-          "type": "float"
-        },
-        {
-          "name": "ReactionTime",
-          "type": "float"
-        },
-        {
-          "name": "MovementRandomness",
-          "type": "float"
-        },
-        {
-          "name": "RunSpeed",
-          "type": "float"
-        },
-        {
-          "name": "HealthMultiplier",
-          "type": "float"
-        },
-        {
-          "name": "Jumpyness",
-          "type": "float"
-        },
-        {
-          "name": "MovementAmount",
-          "type": "float"
-        },
-        {
-          "name": "AttackMovementAmount",
-          "type": "float"
-        },
-        {
-          "name": "AggroRange",
-          "type": "float"
-        },
-        {
-          "name": "AttackDamageMultiplier",
-          "type": "float"
-        },
-        {
-          "name": "bCanJump",
-          "type": "bool"
-        },
-        {
-          "name": "bBackVision",
-          "type": "bool"
-        },
-        {
-          "name": "bVisionRaycasting",
-          "type": "bool"
-        },
-        {
-          "name": "bCanTargetPlayers",
-          "type": "bool"
-        },
-        {
-          "name": "bCanTargetBots",
-          "type": "bool"
-        },
-        {
-          "name": "bActiveBot",
-          "type": "bool"
-        },
-        {
-          "name": "bSpawnEnable",
-          "type": "bool"
-        },
-        {
-          "name": "bDeleteBot",
-          "type": "bool"
-        },
-        {
-          "name": "MoveTarget",
-          "type": "vector"
-        },
-        {
-          "name": "MovementGoalDummy",
-          "type": "struct",
-          "struct": "BrickComponentWirePortControl_TeleportDestination"
-        },
-        {
-          "name": "BotName",
-          "type": "string"
-        },
-        {
-          "name": "Skin",
-          "type": "struct",
-          "struct": "BRPlayerAvatarCustomizationV3"
-        },
-        {
-          "name": "bColorsAreLinear",
-          "type": "bool"
-        },
-        {
-          "name": "TeamCollisionChannel",
-          "type": "enum",
-          "enum": "EBRPawnCollisionChannel"
-        },
-        {
-          "name": "bTeamCollision",
-          "type": "bool"
-        },
-        {
-          "name": "bTeamCollision1",
-          "type": "bool"
-        },
-        {
-          "name": "bTeamCollision2",
-          "type": "bool"
-        },
-        {
-          "name": "bTeamCollision3",
-          "type": "bool"
+          "label": "Corpse Timeout",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "BotWeapon",
-          "type": "class"
+          "label": "Weapon",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "BotAI",
+          "label": "Bot AI",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "MoveTarget",
+          "label": "Movement Goal Position",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "MoveTarget.X",
+          "label": "Movement Goal Position.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "MoveTarget.Y",
+          "label": "Movement Goal Position.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "MoveTarget.Z",
+          "label": "Movement Goal Position.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bActiveBot",
+          "label": "Activate Bot",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bSpawnEnable",
+          "label": "Enable Spawning",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bDeleteBot",
+          "label": "Delete Bot",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "BotName",
+          "label": "Bot Name",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "BotScale",
+          "label": "Bot Scale",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bInteractable",
+          "label": "Interactable",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bNearbyInteractable",
+          "label": "Nearby Interactable",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bShowNametag",
+          "label": "Show Nametag",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "GunSkill",
+          "label": "Gun Skill",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Agression",
+          "label": "Agression",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ReactionTime",
+          "label": "Reaction Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "AttackMovementAmount",
+          "label": "Attack Movement Amount",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "AggroRange",
+          "label": "Aggro Range",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bCanTargetPlayers",
+          "label": "Can Target Players",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bCanTargetBots",
+          "label": "Can Target Bots",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "AttackDamageMultiplier",
+          "label": "Attack Damage Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "MovementRandomness",
+          "label": "Movement Randomness",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Jumpyness",
+          "label": "Jumpyness",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bCanJump",
+          "label": "Allow Jumping",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bBackVision",
+          "label": "Back Vision",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bVisionRaycasting",
+          "label": "Vision Raycasting",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "MovementAmount",
+          "label": "Movement Amount",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "HealthMultiplier",
+          "label": "Health Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "RunSpeed",
+          "label": "Run Speed",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "TeamCollisionChannel",
+          "label": "Collision Channel",
+          "type": "enum",
+          "enum": "EBRPawnCollisionChannel",
+          "saved": true
+        },
+        {
+          "name": "bTeamCollision",
+          "label": "Collide with Channel 1",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bTeamCollision1",
+          "label": "Collide with Channel 2",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bTeamCollision2",
+          "label": "Collide with Channel 3",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bTeamCollision3",
+          "label": "Collide with Channel 4",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "InteractingCharacter",
+          "label": "Interacting Character",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "DistanceToTarget",
+          "label": "Distance To Goal",
+          "type": "float",
+          "saved": false
+        },
+        {
+          "name": "FocusCharacter",
+          "label": "Focus Character",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "SpawnedCharacter",
+          "label": "Spawned Character",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -707,53 +1105,101 @@
       "properties": [
         {
           "name": "bVisibility",
-          "type": "bool"
+          "label": "Visibility",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled",
-          "type": "bool"
+          "label": "All Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player",
-          "type": "bool"
+          "label": "Player 1 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player1",
-          "type": "bool"
+          "label": "Player 2 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player2",
-          "type": "bool"
+          "label": "Player 3 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player3",
-          "type": "bool"
+          "label": "Player 4 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Weapon",
-          "type": "bool"
+          "label": "Weapon Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Interaction",
-          "type": "bool"
+          "label": "Interaction Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Physics",
-          "type": "bool"
+          "label": "Physics Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "Color",
+          "label": "Color",
           "type": "color",
-          "struct": "Color"
+          "struct": "Color",
+          "saved": true
+        },
+        {
+          "name": "Color.R",
+          "label": "Color.R",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.G",
+          "label": "Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.B",
+          "label": "Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.A",
+          "label": "Color.A",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "MaterialAlpha",
-          "type": "int"
+          "label": "Material Alpha",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "Material",
+          "label": "Material",
           "type": "enum",
-          "enum": "EBrickMaterial"
+          "enum": "EBrickMaterial",
+          "saved": true
         }
       ]
     },
@@ -763,24 +1209,53 @@
       "struct": "BrickComponentData_Button",
       "properties": [
         {
-          "name": "PressSound",
-          "type": "object"
-        },
-        {
-          "name": "ReleaseSound",
-          "type": "object"
-        },
-        {
           "name": "bAllowNearbyInteraction",
-          "type": "bool"
+          "label": "Allow Nearby Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bHiddenInteraction",
-          "type": "bool"
+          "label": "Hidden Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "PromptCustomLabel",
-          "type": "string"
+          "label": "Prompt Custom Label",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "PressSound",
+          "label": "Press Sound",
+          "type": "object",
+          "saved": true
+        },
+        {
+          "name": "ReleaseSound",
+          "label": "Release Sound",
+          "type": "object",
+          "saved": true
+        },
+        {
+          "name": "bHeld",
+          "label": "Held",
+          "type": "bool",
+          "saved": false
+        },
+        {
+          "name": "PressCount",
+          "label": "Holder Count",
+          "type": "int",
+          "saved": false
+        },
+        {
+          "name": "Character",
+          "label": "Character",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -791,7 +1266,9 @@
       "properties": [
         {
           "name": "bRotatePlayerGravityOnSpawn",
-          "type": "bool"
+          "label": "Rotate Player Gravity On Spawn",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -802,19 +1279,29 @@
       "properties": [
         {
           "name": "Damage",
-          "type": "float"
+          "label": "Damage",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "RepeatDelay",
-          "type": "float"
+          "label": "Repeat Delay",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Message",
-          "type": "string"
+          "label": "Message",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         },
         {
           "name": "ConsoleTag",
-          "type": "string"
+          "label": "Print To Console",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         }
       ]
     },
@@ -824,56 +1311,204 @@
       "struct": "BrickComponentData_AerodynamicSurface_Directional",
       "properties": [
         {
-          "name": "AerodynamicDirection",
-          "type": "enum",
-          "enum": "EBrickDirection"
-        },
-        {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bDiscoverable",
-          "type": "bool"
-        },
-        {
-          "name": "Control_DriveAndSteer",
-          "type": "struct",
-          "struct": "BrickComponentWireControl_DriveAndSteer"
-        },
-        {
-          "name": "Role",
-          "type": "enum",
-          "enum": "EBrickAerodynamicSurfaceRole"
+          "label": "Discoverable",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "LiftCoefficient",
-          "type": "float"
+          "label": "Lift Strength",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "LiftMultiplier",
-          "type": "float"
+          "label": "Lift Boost",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "AerodynamicDirection",
+          "label": "Aerodynamic Direction",
+          "type": "enum",
+          "enum": "EBrickDirection",
+          "saved": true
+        },
+        {
+          "name": "Role",
+          "label": "Control Type",
+          "type": "enum",
+          "enum": "EBrickAerodynamicSurfaceRole",
+          "saved": true
         },
         {
           "name": "ForceApplication",
+          "label": "Force Behavior",
           "type": "enum",
-          "enum": "EBrickAerodynamicForceApplication"
+          "enum": "EBrickAerodynamicForceApplication",
+          "saved": true
         },
         {
           "name": "DragCoefficient",
-          "type": "float"
+          "label": "Air Resistance",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "StallAngle",
-          "type": "float"
+          "label": "Stall Angle",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "MaxDeflection",
-          "type": "float"
+          "label": "Steering Strength",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Deflection",
-          "type": "float"
+          "label": "Manual Steering Angle",
+          "type": "float",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "option": "BrickComponentType_Draggable",
+      "label": "Draggable",
+      "struct": "BrickComponentData_Draggable",
+      "properties": [
+        {
+          "name": "bAllowNearbyInteraction",
+          "label": "Allow Nearby Interaction",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bHiddenInteraction",
+          "label": "Hidden Interaction",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "PromptCustomLabel",
+          "label": "Prompt Custom Label",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "DragAxis",
+          "label": "Mouse Direction",
+          "type": "enum",
+          "enum": "EBrickDragAxis",
+          "saved": true
+        },
+        {
+          "name": "Movement",
+          "label": "Movement",
+          "type": "float",
+          "saved": false
+        },
+        {
+          "name": "bHeld",
+          "label": "Held",
+          "type": "bool",
+          "saved": false
+        },
+        {
+          "name": "HoldingCharacter",
+          "label": "Holding Character",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "MovementX",
+          "label": "Movement X",
+          "type": "float",
+          "saved": false
+        },
+        {
+          "name": "MovementY",
+          "label": "Movement Y",
+          "type": "float",
+          "saved": false
+        }
+      ]
+    },
+    {
+      "option": "BrickComponentType_ExplodeWhenDestroyed",
+      "label": "Explode When Destroyed",
+      "struct": "BrickComponentData_ExplodeWhenDestroyed",
+      "properties": [
+        {
+          "name": "bEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "ProjectileType",
+          "label": "Projectile Type",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset",
+          "label": "Spawn Offset",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.X",
+          "label": "Spawn Offset.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Y",
+          "label": "Spawn Offset.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Z",
+          "label": "Spawn Offset.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ScaleMultiplier",
+          "label": "Scale Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "DamageMultiplier",
+          "label": "Damage Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Delay",
+          "label": "Seconds to Delay",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Instigator",
+          "label": "Instigator",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -884,19 +1519,52 @@
       "properties": [
         {
           "name": "ProjectileType",
-          "type": "class"
+          "label": "Projectile Type",
+          "type": "class",
+          "saved": true
         },
         {
           "name": "SpawnOffset",
-          "type": "vector"
+          "label": "Spawn Offset",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.X",
+          "label": "Spawn Offset.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Y",
+          "label": "Spawn Offset.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Z",
+          "label": "Spawn Offset.Z",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "ScaleMultiplier",
-          "type": "float"
+          "label": "Scale Multiplier",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "DamageMultiplier",
-          "type": "float"
+          "label": "Damage Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Instigator",
+          "label": "Instigator",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -913,32 +1581,58 @@
       "properties": [
         {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bDiscoverable",
-          "type": "bool"
+          "label": "Discoverable",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "Strength",
-          "type": "float"
+          "label": "Strength",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Damping",
-          "type": "float"
+          "label": "Damping",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "MaxForce",
-          "type": "float"
+          "label": "Max Force",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "TargetAxis",
-          "type": "vector"
+          "label": "Target Axis",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
         },
         {
-          "name": "Control_DriveAndSteer",
-          "type": "struct",
-          "struct": "BrickComponentWireControl_DriveAndSteer"
+          "name": "TargetAxis.X",
+          "label": "Target Axis.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "TargetAxis.Y",
+          "label": "Target Axis.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "TargetAxis.Z",
+          "label": "Target Axis.Z",
+          "type": "float",
+          "saved": true
         }
       ]
     },
@@ -948,143 +1642,43 @@
       "struct": "BrickComponentData_Interact",
       "properties": [
         {
-          "name": "InteractSound",
-          "type": "object"
-        },
-        {
-          "name": "Message",
-          "type": "string"
-        },
-        {
-          "name": "ConsoleTag",
-          "type": "string"
-        },
-        {
           "name": "bAllowNearbyInteraction",
-          "type": "bool"
+          "label": "Allow Nearby Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bHiddenInteraction",
-          "type": "bool"
+          "label": "Hidden Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "PromptCustomLabel",
-          "type": "string"
-        }
-      ]
-    },
-    {
-      "option": "Component_ItemSpawn",
-      "label": "Item Spawn",
-      "struct": "BrickComponentData_ItemSpawn",
-      "properties": [
-        {
-          "name": "PickupClass",
-          "type": "class"
+          "label": "Prompt Custom Label",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         },
         {
-          "name": "bPickupEnabled",
-          "type": "bool"
+          "name": "Message",
+          "label": "Message",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         },
         {
-          "name": "bPickupRespawnOnMinigameReset",
-          "type": "bool"
+          "name": "InteractSound",
+          "label": "Interact Sound",
+          "type": "object",
+          "saved": true
         },
         {
-          "name": "PickupMinigameResetRespawnDelay",
-          "type": "float"
-        },
-        {
-          "name": "bPickupAutoDisableOnPickup",
-          "type": "bool"
-        },
-        {
-          "name": "PickupRespawnTime",
-          "type": "float"
-        },
-        {
-          "name": "bRenderTranslucentWhenDisabled",
-          "type": "bool"
-        },
-        {
-          "name": "DamageMultiplier",
-          "type": "float"
-        },
-        {
-          "name": "WeaponSpeedMultiplier",
-          "type": "float"
-        },
-        {
-          "name": "ItemNameOverride",
-          "type": "string"
-        },
-        {
-          "name": "ProjectileOverride",
-          "type": "class"
-        },
-        {
-          "name": "WeaponAmmoOverride",
-          "type": "struct",
-          "struct": "BRInventoryEntryWeaponAmmoOverride"
-        },
-        {
-          "name": "PickupOffsetDirection",
-          "type": "enum",
-          "enum": "EBrickDirection"
-        },
-        {
-          "name": "PickupOffsetDistance",
-          "type": "float"
-        },
-        {
-          "name": "PickupRotation",
-          "type": "struct",
-          "struct": "Rotator3f"
-        },
-        {
-          "name": "PickupScale",
-          "type": "float"
-        },
-        {
-          "name": "bOverridePickupColors",
-          "type": "bool"
-        },
-        {
-          "name": "PickupMeshColors",
-          "type": "array",
-          "inner": {
-            "type": "color",
-            "struct": "Color"
-          }
-        },
-        {
-          "name": "bPickupAnimationEnabled",
-          "type": "bool"
-        },
-        {
-          "name": "PickupAnimationAxis",
-          "type": "enum",
-          "enum": "EBrickAxis"
-        },
-        {
-          "name": "bPickupAnimationAxisLocal",
-          "type": "bool"
-        },
-        {
-          "name": "PickupSpinSpeed",
-          "type": "float"
-        },
-        {
-          "name": "PickupBobSpeed",
-          "type": "float"
-        },
-        {
-          "name": "PickupBobHeight",
-          "type": "float"
-        },
-        {
-          "name": "PickupAnimationPhase",
-          "type": "float"
+          "name": "ConsoleTag",
+          "label": "Print To Console",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         }
       ]
     },
@@ -1095,43 +1689,1050 @@
       "properties": [
         {
           "name": "AudioDescriptor",
-          "type": "object"
+          "label": "Audio Track",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "VolumeMultiplier",
-          "type": "float"
+          "label": "Volume Multiplier",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "PitchMultiplier",
-          "type": "float"
+          "label": "Pitch Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "StartTime",
+          "label": "Start Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "EndTime",
+          "label": "End Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "FadeInTime",
+          "label": "Fade In Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "FadeOutTime",
+          "label": "Fade Out Time",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "InnerRadius",
-          "type": "float"
+          "label": "Inner Radius",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "MaxDistance",
-          "type": "float"
-        },
-        {
-          "name": "bSpatialization",
-          "type": "bool"
+          "label": "Max Distance",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bEnableRepeat",
-          "type": "bool"
+          "label": "Enable Repeat",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "RepeatTime",
-          "type": "float"
+          "label": "Repeat Time",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "RepeatVariance",
-          "type": "float"
+          "label": "Repeat Variance",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "RepeatCount",
-          "type": "int"
+          "label": "Repeat Count",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bSpatialization",
+          "label": "Directional",
+          "type": "bool",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "option": "Component_Pickup_Brick",
+      "label": "Pickup (Brick)",
+      "struct": "BrickComponentData_Pickup_Brick",
+      "properties": [
+        {
+          "name": "BrickAsset",
+          "label": "Brick",
+          "type": "object",
+          "saved": true
+        },
+        {
+          "name": "ProceduralSize",
+          "label": "Procedural Size",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "ProceduralSize.X",
+          "label": "Procedural Size.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ProceduralSize.Y",
+          "label": "Procedural Size.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ProceduralSize.Z",
+          "label": "Procedural Size.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Count",
+          "label": "Count",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bInfinite",
+          "label": "Infinite",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bSpawnEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "RespawnTime",
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "OffsetDistance",
+          "label": "Height",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Stacking",
+          "label": "Stacking",
+          "type": "enum",
+          "enum": "EBRPickupStacking",
+          "saved": true
+        },
+        {
+          "name": "bIgnoreOverflow",
+          "label": "Ignore Overflow",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bShowPickupEnabled",
+          "label": "Pickup Available",
+          "type": "bool",
+          "saved": false
+        }
+      ]
+    },
+    {
+      "option": "Component_Pickup_Entity",
+      "label": "Pickup (Entity)",
+      "struct": "BrickComponentData_Pickup_Entity",
+      "properties": [
+        {
+          "name": "EntityType",
+          "label": "Entity",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "Count",
+          "label": "Count",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bInfinite",
+          "label": "Infinite",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bSpawnEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "RespawnTime",
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "OffsetDistance",
+          "label": "Height",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Stacking",
+          "label": "Stacking",
+          "type": "enum",
+          "enum": "EBRPickupStacking",
+          "saved": true
+        },
+        {
+          "name": "bIgnoreOverflow",
+          "label": "Ignore Overflow",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bShowPickupEnabled",
+          "label": "Pickup Available",
+          "type": "bool",
+          "saved": false
+        }
+      ]
+    },
+    {
+      "option": "Component_Pickup_Item",
+      "label": "Pickup (Item)",
+      "struct": "BrickComponentData_Pickup_Item",
+      "properties": [
+        {
+          "name": "PickupClass",
+          "label": "Pickup",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "ItemCount",
+          "label": "Count",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bPickupEnabled",
+          "label": "Allow Pickup",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bPickupAutoDisableOnPickup",
+          "label": "Auto Disable",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bRenderTranslucentWhenDisabled",
+          "label": "Ghost When Disabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bPickupRespawnOnMinigameReset",
+          "label": "Respawn on Round Start",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "PickupRespawnTime",
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupMinigameResetRespawnDelay",
+          "label": "Delay After Round Start",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Stacking",
+          "label": "Stacking",
+          "type": "enum",
+          "enum": "EBRPickupStacking",
+          "saved": true
+        },
+        {
+          "name": "bIgnoreOverflow",
+          "label": "Ignore Overflow",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "DamageMultiplier",
+          "label": "Damage Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WeaponSpeedMultiplier",
+          "label": "Weapon Speed Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ItemNameOverride",
+          "label": "Name Override",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "ProjectileOverride",
+          "label": "Projectile Override",
+          "type": "class",
+          "saved": true
+        },
+        {
+          "name": "ProjectileScaleMultiplier",
+          "label": "Projectile Scale Multiplier",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bOverridePickupColors",
+          "label": "Override Colors",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.0",
+          "label": "Colors 1",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.0.R",
+          "label": "Colors 1.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.0.G",
+          "label": "Colors 1.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.0.B",
+          "label": "Colors 1.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.0.A",
+          "label": "Colors 1.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.1",
+          "label": "Colors 2",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.1.R",
+          "label": "Colors 2.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.1.G",
+          "label": "Colors 2.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.1.B",
+          "label": "Colors 2.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.1.A",
+          "label": "Colors 2.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.2",
+          "label": "Colors 3",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.2.R",
+          "label": "Colors 3.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.2.G",
+          "label": "Colors 3.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.2.B",
+          "label": "Colors 3.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.2.A",
+          "label": "Colors 3.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.3",
+          "label": "Colors 4",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.3.R",
+          "label": "Colors 4.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.3.G",
+          "label": "Colors 4.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.3.B",
+          "label": "Colors 4.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.3.A",
+          "label": "Colors 4.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.4",
+          "label": "Colors 5",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.4.R",
+          "label": "Colors 5.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.4.G",
+          "label": "Colors 5.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.4.B",
+          "label": "Colors 5.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.4.A",
+          "label": "Colors 5.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.5",
+          "label": "Colors 6",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.5.R",
+          "label": "Colors 6.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.5.G",
+          "label": "Colors 6.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.5.B",
+          "label": "Colors 6.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.5.A",
+          "label": "Colors 6.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.6",
+          "label": "Colors 7",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.6.R",
+          "label": "Colors 7.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.6.G",
+          "label": "Colors 7.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.6.B",
+          "label": "Colors 7.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.6.A",
+          "label": "Colors 7.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.7",
+          "label": "Colors 8",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.7.R",
+          "label": "Colors 8.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.7.G",
+          "label": "Colors 8.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.7.B",
+          "label": "Colors 8.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.7.A",
+          "label": "Colors 8.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.8",
+          "label": "Colors 9",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.8.R",
+          "label": "Colors 9.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.8.G",
+          "label": "Colors 9.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.8.B",
+          "label": "Colors 9.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.8.A",
+          "label": "Colors 9.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.9",
+          "label": "Colors 10",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.9.R",
+          "label": "Colors 10.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.9.G",
+          "label": "Colors 10.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.9.B",
+          "label": "Colors 10.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.9.A",
+          "label": "Colors 10.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.10",
+          "label": "Colors 11",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.10.R",
+          "label": "Colors 11.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.10.G",
+          "label": "Colors 11.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.10.B",
+          "label": "Colors 11.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.10.A",
+          "label": "Colors 11.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.11",
+          "label": "Colors 12",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.11.R",
+          "label": "Colors 12.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.11.G",
+          "label": "Colors 12.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.11.B",
+          "label": "Colors 12.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.11.A",
+          "label": "Colors 12.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.12",
+          "label": "Colors 13",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.12.R",
+          "label": "Colors 13.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.12.G",
+          "label": "Colors 13.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.12.B",
+          "label": "Colors 13.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.12.A",
+          "label": "Colors 13.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.13",
+          "label": "Colors 14",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.13.R",
+          "label": "Colors 14.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.13.G",
+          "label": "Colors 14.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.13.B",
+          "label": "Colors 14.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.13.A",
+          "label": "Colors 14.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.14",
+          "label": "Colors 15",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.14.R",
+          "label": "Colors 15.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.14.G",
+          "label": "Colors 15.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.14.B",
+          "label": "Colors 15.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.14.A",
+          "label": "Colors 15.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.15",
+          "label": "Colors 16",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.15.R",
+          "label": "Colors 16.R",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.15.G",
+          "label": "Colors 16.G",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.15.B",
+          "label": "Colors 16.B",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupMeshColors.15.A",
+          "label": "Colors 16.A",
+          "type": "unknown",
+          "kind": "unresolved",
+          "saved": true
+        },
+        {
+          "name": "PickupOffsetDirection",
+          "label": "Offset Direction",
+          "type": "enum",
+          "enum": "EBrickDirection",
+          "saved": true
+        },
+        {
+          "name": "PickupOffsetDistance",
+          "label": "Offset Distance",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupRotation",
+          "label": "Rotation",
+          "type": "rotator",
+          "struct": "Rotator3f",
+          "saved": true
+        },
+        {
+          "name": "PickupRotation.Pitch",
+          "label": "Rotation.Pitch",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupRotation.Yaw",
+          "label": "Rotation.Yaw",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupRotation.Roll",
+          "label": "Rotation.Roll",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupScale",
+          "label": "Scale",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bPickupAnimationEnabled",
+          "label": "Use Animation",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "PickupAnimationAxis",
+          "label": "Animation Axis",
+          "type": "enum",
+          "enum": "EBrickAxis",
+          "saved": true
+        },
+        {
+          "name": "bPickupAnimationAxisLocal",
+          "label": "Use Relative Axis",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "PickupSpinSpeed",
+          "label": "Spin Speed",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupBobSpeed",
+          "label": "Bob Speed",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupBobHeight",
+          "label": "Bob Height",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "PickupAnimationPhase",
+          "label": "Phase",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bShowPickupEnabled",
+          "label": "Pickup Available",
+          "type": "bool",
+          "saved": false
+        }
+      ]
+    },
+    {
+      "option": "Component_Pickup_Prefab",
+      "label": "Pickup (Prefab)",
+      "struct": "BrickComponentData_Pickup_Prefab",
+      "properties": [
+        {
+          "name": "Count",
+          "label": "Count",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bInfinite",
+          "label": "Infinite",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bSpawnEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "RespawnTime",
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "OffsetDistance",
+          "label": "Height",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Stacking",
+          "label": "Stacking",
+          "type": "enum",
+          "enum": "EBRPickupStacking",
+          "saved": true
+        },
+        {
+          "name": "bIgnoreOverflow",
+          "label": "Ignore Overflow",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bShowPickupEnabled",
+          "label": "Pickup Available",
+          "type": "bool",
+          "saved": false
         }
       ]
     },
@@ -1141,38 +2742,78 @@
       "struct": "BrickComponentData_PointLight",
       "properties": [
         {
-          "name": "bMatchBrickShape",
-          "type": "bool"
-        },
-        {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "Brightness",
-          "type": "float"
+          "label": "Brightness",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Radius",
-          "type": "float"
-        },
-        {
-          "name": "Color",
-          "type": "color",
-          "struct": "Color"
+          "label": "Radius (Keep Small)",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bUseBrickColor",
-          "type": "bool"
+          "label": "Sync Brick Color",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "Color",
+          "label": "Custom Color",
+          "type": "color",
+          "struct": "Color",
+          "saved": true
+        },
+        {
+          "name": "Color.R",
+          "label": "Custom Color.R",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.G",
+          "label": "Custom Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.B",
+          "label": "Custom Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.A",
+          "label": "Custom Color.A",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "bCastShadows",
-          "type": "bool"
+          "label": "Cast Shadows (Slow)",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "RayTracingVisibility",
+          "label": "Ray Tracing Visibility",
           "type": "enum",
-          "enum": "EBrickLightRayTracingVisibility"
+          "enum": "EBrickLightRayTracingVisibility",
+          "saved": true
+        },
+        {
+          "name": "bMatchBrickShape",
+          "label": "Match Brick Shape",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -1182,35 +2823,97 @@
       "struct": "BrickComponentData_PrefabSpawn",
       "properties": [
         {
-          "name": "Prefab",
-          "type": "string"
+          "name": "SpawnOffset",
+          "label": "Spawn Offset",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
         },
         {
-          "name": "SpawnOffset",
-          "type": "vector"
+          "name": "SpawnOffset.X",
+          "label": "Spawn Offset.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Y",
+          "label": "Spawn Offset.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffset.Z",
+          "label": "Spawn Offset.Z",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "SpawnOffsetRotation",
-          "type": "rotator"
+          "label": "Spawn Offset Rotation",
+          "type": "rotator",
+          "struct": "Rotator",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffsetRotation.Pitch",
+          "label": "Spawn Offset Rotation.Pitch",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffsetRotation.Yaw",
+          "label": "Spawn Offset Rotation.Yaw",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnOffsetRotation.Roll",
+          "label": "Spawn Offset Rotation.Roll",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "SpawnVelocity",
-          "type": "vector"
+          "label": "Spawn Velocity",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "SpawnVelocity.X",
+          "label": "Spawn Velocity.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnVelocity.Y",
+          "label": "Spawn Velocity.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SpawnVelocity.Z",
+          "label": "Spawn Velocity.Z",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bSpawnEnable",
-          "type": "bool"
+          "label": "Spawn Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "RespawnTime",
-          "type": "float"
+          "label": "Respawn Time",
+          "type": "float",
+          "saved": true
         },
         {
-          "name": "SpawnedEntityIds",
-          "type": "array",
-          "inner": {
-            "type": "int"
-          }
+          "name": "SpawnedEntity",
+          "label": "Spawned Entity",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -1221,65 +2924,121 @@
       "properties": [
         {
           "name": "ProjectileClass",
-          "type": "class"
+          "label": "Projectile",
+          "type": "class",
+          "saved": true
         },
         {
           "name": "FireSound",
-          "type": "object"
+          "label": "Fire Sound",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "Direction",
+          "label": "Fire Direction",
           "type": "enum",
-          "enum": "EBrickDirection"
+          "enum": "EBrickDirection",
+          "saved": true
         },
         {
           "name": "SpawnLocation",
+          "label": "Spawn Location",
           "type": "enum",
-          "enum": "EProjectileSpawnLocation"
+          "enum": "EProjectileSpawnLocation",
+          "saved": true
         },
         {
           "name": "SpawnMargin",
-          "type": "float"
+          "label": "Spawn Margin",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "SpawnOffsetBias",
-          "type": "float"
+          "label": "Spawn Offset Bias",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Fire",
+          "type": "bool",
+          "saved": true
         },
         {
-          "name": "NumberOfShots",
-          "type": "int"
+          "name": "Instigator",
+          "label": "Instigator",
+          "type": "object",
+          "saved": false
         },
         {
-          "name": "SpreadConeAngle",
-          "type": "float"
-        },
-        {
-          "name": "bSpreadBiasedTowardsCenter",
-          "type": "bool"
+          "name": "TargetEntity",
+          "label": "Target Entity",
+          "type": "object",
+          "saved": false
         },
         {
           "name": "FireRate",
-          "type": "float"
+          "label": "Fire Rate",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bEnforceFireRate",
-          "type": "bool"
+          "label": "Enforce Fire Rate",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "NumberOfShots",
+          "label": "Number of Shots",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "SpreadConeAngle",
+          "label": "Spread Cone Angle",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bSpreadBiasedTowardsCenter",
+          "label": "Bias Spread to Center",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "DamageMultiplier",
-          "type": "float"
+          "label": "Damage Multiplier",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "SpeedMultiplier",
-          "type": "float"
+          "label": "Speed Multiplier",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "ScaleMultiplier",
-          "type": "float"
+          "label": "Scale Multiplier",
+          "type": "float",
+          "saved": true
+        }
+      ]
+    },
+    {
+      "option": "BrickComponentType_ReadBrick",
+      "label": "Read Brick",
+      "struct": "BrickComponentData_ReadBrick",
+      "properties": [
+        {
+          "name": "Brick",
+          "label": "Brick",
+          "type": "struct",
+          "struct": "BrickHandle",
+          "saved": false
         }
       ]
     },
@@ -1289,82 +3048,174 @@
       "struct": "BrickComponentData_Seat_V2",
       "properties": [
         {
-          "name": "bIsOccupied",
-          "type": "bool"
-        },
-        {
-          "name": "ExitOffset",
-          "type": "struct",
-          "struct": "IntVector"
-        },
-        {
-          "name": "bRollCameraInThirdPerson",
-          "type": "bool"
-        },
-        {
-          "name": "CameraOrigin",
-          "type": "enum",
-          "enum": "EBrickSeatCameraOrigin"
-        },
-        {
-          "name": "CameraOriginOffset",
-          "type": "vector"
-        },
-        {
-          "name": "bScaleCameraOriginOffsetWithZoom",
-          "type": "bool"
-        },
-        {
-          "name": "ThirdPersonStartingZoom",
-          "type": "float"
-        },
-        {
-          "name": "ThirdPersonCameraRotation",
-          "type": "rotator"
-        },
-        {
-          "name": "SeatMode",
-          "type": "enum",
-          "enum": "EBrickSeatMode"
-        },
-        {
-          "name": "bStickyPlaneThrottle",
-          "type": "bool"
-        },
-        {
-          "name": "bFlyingGroundControls",
-          "type": "bool"
-        },
-        {
-          "name": "AirStrafeControl",
-          "type": "enum",
-          "enum": "EBrickSeatAirStrafeControl"
-        },
-        {
-          "name": "FlightInvertXOverride",
-          "type": "enum",
-          "enum": "EBrickSeatFlightInvertOverride"
-        },
-        {
-          "name": "FlightInvertYOverride",
-          "type": "enum",
-          "enum": "EBrickSeatFlightInvertOverride"
-        },
-        {
-          "name": "bAllowHeldItems",
-          "type": "bool"
-        },
-        {
           "name": "bAllowNearbyInteraction",
-          "type": "bool"
+          "label": "Allow Nearby Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bHiddenInteraction",
-          "type": "bool"
+          "label": "Hidden Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "PromptCustomLabel",
-          "type": "string"
+          "label": "Prompt Custom Label",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "ExitOffset.X",
+          "label": "Exit Offset.X",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "ExitOffset.Y",
+          "label": "Exit Offset.Y",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "ExitOffset.Z",
+          "label": "Exit Offset.Z",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "bRollCameraInThirdPerson",
+          "label": "Camera Rotates with Vehicle",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "CameraOrigin",
+          "label": "Camera Origin",
+          "type": "enum",
+          "enum": "EBrickSeatCameraOrigin",
+          "saved": true
+        },
+        {
+          "name": "CameraOriginOffset",
+          "label": "Camera Origin Offset",
+          "type": "vector",
+          "struct": "Vector",
+          "saved": true
+        },
+        {
+          "name": "CameraOriginOffset.X",
+          "label": "Camera Origin Offset.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "CameraOriginOffset.Y",
+          "label": "Camera Origin Offset.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "CameraOriginOffset.Z",
+          "label": "Camera Origin Offset.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bScaleCameraOriginOffsetWithZoom",
+          "label": "Scale with Zoom",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "ThirdPersonStartingZoom",
+          "label": "Third Person Starting Zoom",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ThirdPersonCameraRotation",
+          "label": "Third Person Camera Rotation",
+          "type": "rotator",
+          "struct": "Rotator",
+          "saved": true
+        },
+        {
+          "name": "ThirdPersonCameraRotation.Pitch",
+          "label": "Third Person Camera Rotation.Pitch",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ThirdPersonCameraRotation.Yaw",
+          "label": "Third Person Camera Rotation.Yaw",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "ThirdPersonCameraRotation.Roll",
+          "label": "Third Person Camera Rotation.Roll",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "SeatMode",
+          "label": "Seat Mode",
+          "type": "enum",
+          "enum": "EBrickSeatMode",
+          "saved": true
+        },
+        {
+          "name": "bFlyingGroundControls",
+          "label": "Flying Ground Controls",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bStickyPlaneThrottle",
+          "label": "Sticky Throttle",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "AirStrafeControl",
+          "label": "Air A/D Control",
+          "type": "enum",
+          "enum": "EBrickSeatAirStrafeControl",
+          "saved": true
+        },
+        {
+          "name": "FlightInvertXOverride",
+          "label": "Invert Flight X",
+          "type": "enum",
+          "enum": "EBrickSeatFlightInvertOverride",
+          "saved": true
+        },
+        {
+          "name": "FlightInvertYOverride",
+          "label": "Invert Flight Y",
+          "type": "enum",
+          "enum": "EBrickSeatFlightInvertOverride",
+          "saved": true
+        },
+        {
+          "name": "bAllowHeldItems",
+          "label": "Allow Held Items and Interaction",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "SittingCharacter",
+          "label": "Character",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "bIsOccupied",
+          "label": "Is Occupied",
+          "type": "bool",
+          "saved": false
         }
       ]
     },
@@ -1375,11 +3226,15 @@
       "properties": [
         {
           "name": "bRotatePlayerGravityOnSpawn",
-          "type": "bool"
+          "label": "Rotate Player Gravity On Spawn",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bEnable",
-          "type": "bool"
+          "label": "Enable Spawning",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -1389,47 +3244,109 @@
       "struct": "BrickComponentData_SpotLight",
       "properties": [
         {
-          "name": "Rotation",
-          "type": "struct",
-          "struct": "Rotator3f"
-        },
-        {
-          "name": "InnerConeAngle",
-          "type": "float"
-        },
-        {
-          "name": "OuterConeAngle",
-          "type": "float"
-        },
-        {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "Brightness",
-          "type": "float"
+          "label": "Brightness",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Radius",
-          "type": "float"
-        },
-        {
-          "name": "Color",
-          "type": "color",
-          "struct": "Color"
+          "label": "Radius (Keep Small)",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bUseBrickColor",
-          "type": "bool"
+          "label": "Sync Brick Color",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "Color",
+          "label": "Custom Color",
+          "type": "color",
+          "struct": "Color",
+          "saved": true
+        },
+        {
+          "name": "Color.R",
+          "label": "Custom Color.R",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.G",
+          "label": "Custom Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.B",
+          "label": "Custom Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.A",
+          "label": "Custom Color.A",
+          "type": "int",
+          "saved": true
         },
         {
           "name": "bCastShadows",
-          "type": "bool"
+          "label": "Cast Shadows (Slow)",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "RayTracingVisibility",
+          "label": "Ray Tracing Visibility",
           "type": "enum",
-          "enum": "EBrickLightRayTracingVisibility"
+          "enum": "EBrickLightRayTracingVisibility",
+          "saved": true
+        },
+        {
+          "name": "Rotation",
+          "label": "Rotation",
+          "type": "rotator",
+          "struct": "Rotator3f",
+          "saved": true
+        },
+        {
+          "name": "Rotation.Pitch",
+          "label": "Rotation.Pitch",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Rotation.Yaw",
+          "label": "Rotation.Yaw",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Rotation.Roll",
+          "label": "Rotation.Roll",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "InnerConeAngle",
+          "label": "Inner Cone Angle",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "OuterConeAngle",
+          "label": "Outer Cone Angle",
+          "type": "float",
+          "saved": true
         }
       ]
     },
@@ -1439,24 +3356,41 @@
       "struct": "BrickComponentData_Switch",
       "properties": [
         {
-          "name": "bEnabled",
-          "type": "bool"
-        },
-        {
-          "name": "InteractSound",
-          "type": "object"
-        },
-        {
           "name": "bAllowNearbyInteraction",
-          "type": "bool"
+          "label": "Allow Nearby Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bHiddenInteraction",
-          "type": "bool"
+          "label": "Hidden Interaction",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "PromptCustomLabel",
-          "type": "string"
+          "label": "Prompt Custom Label",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
+        },
+        {
+          "name": "InteractSound",
+          "label": "Interact Sound",
+          "type": "object",
+          "saved": true
+        },
+        {
+          "name": "bEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "Character",
+          "label": "Character",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -1467,7 +3401,40 @@
       "properties": [
         {
           "name": "OnTime",
-          "type": "float"
+          "label": "On Time",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bJustHit",
+          "label": "Just Hit",
+          "type": "bool",
+          "saved": false
+        },
+        {
+          "name": "Damage",
+          "label": "Damage",
+          "type": "float",
+          "saved": false
+        },
+        {
+          "name": "CharacterThatJustHit",
+          "label": "Character That Just Hit",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "WeaponThatJustHit",
+          "label": "Weapon That Just Hit",
+          "type": "object",
+          "saved": false
+        },
+        {
+          "name": "WeaponNameThatJustHit",
+          "label": "Weapon Name That Just Hit",
+          "type": "string",
+          "struct": "WireString",
+          "saved": false
         }
       ]
     },
@@ -1483,146 +3450,365 @@
       "struct": "BrickComponentData_TextDisplay",
       "properties": [
         {
+          "name": "bEnabled",
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "VisibleTo",
+          "label": "Visible To",
+          "type": "object",
+          "saved": false
+        },
+        {
           "name": "Text",
-          "type": "string"
+          "label": "Text",
+          "type": "string",
+          "struct": "WireString",
+          "saved": true
         },
         {
           "name": "Font",
-          "type": "object"
-        },
-        {
-          "name": "Rotation",
-          "type": "float"
-        },
-        {
-          "name": "Skew",
-          "type": "float"
-        },
-        {
-          "name": "Kerning",
-          "type": "float"
-        },
-        {
-          "name": "LineHeight",
-          "type": "float"
-        },
-        {
-          "name": "WidthScale",
-          "type": "float"
-        },
-        {
-          "name": "LineOffset",
-          "type": "float"
-        },
-        {
-          "name": "Anchor",
-          "type": "struct",
-          "struct": "Vector2f"
-        },
-        {
-          "name": "Offset",
-          "type": "struct",
-          "struct": "Vector3f"
-        },
-        {
-          "name": "Color",
-          "type": "color",
-          "struct": "Color"
-        },
-        {
-          "name": "MaterialSlider",
-          "type": "int"
-        },
-        {
-          "name": "ShadingWidth",
-          "type": "float"
-        },
-        {
-          "name": "OutlineColor",
-          "type": "color",
-          "struct": "Color"
-        },
-        {
-          "name": "OutlineWidth",
-          "type": "float"
-        },
-        {
-          "name": "ScuffWidth",
-          "type": "float"
-        },
-        {
-          "name": "GraffitiDepthLimit",
-          "type": "float"
-        },
-        {
-          "name": "GraffitiAngleLimit",
-          "type": "float"
-        },
-        {
-          "name": "GraffitiLayer",
-          "type": "int"
-        },
-        {
-          "name": "bEnabled",
-          "type": "bool"
-        },
-        {
-          "name": "Face",
-          "type": "enum",
-          "enum": "EBrickDirection"
-        },
-        {
-          "name": "bAlignToWedge",
-          "type": "bool"
-        },
-        {
-          "name": "bOverrideColor",
-          "type": "bool"
+          "label": "Font",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "Typeface",
+          "label": "Typeface",
           "type": "enum",
-          "enum": "EBRTextTypeface"
+          "enum": "EBRTextTypeface",
+          "saved": true
         },
         {
-          "name": "Billboard",
-          "type": "enum",
-          "enum": "EBRTextFacing"
+          "name": "bOverrideColor",
+          "label": "Override Color",
+          "type": "bool",
+          "saved": true
         },
         {
-          "name": "Material",
-          "type": "enum",
-          "enum": "EBRTextMaterial"
+          "name": "Color",
+          "label": "Color",
+          "type": "color",
+          "struct": "Color",
+          "saved": true
         },
         {
-          "name": "Shading",
-          "type": "enum",
-          "enum": "EBRTextShading"
+          "name": "Color.R",
+          "label": "Color.R",
+          "type": "int",
+          "saved": true
         },
         {
-          "name": "bFlipShading",
-          "type": "bool"
+          "name": "Color.G",
+          "label": "Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.B",
+          "label": "Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Color.A",
+          "label": "Color.A",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Face",
+          "label": "Face",
+          "type": "enum",
+          "enum": "EBrickDirection",
+          "saved": true
+        },
+        {
+          "name": "Rotation",
+          "label": "Rotation",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bAlignToWedge",
+          "label": "Align to Wedge",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "LineHeight",
+          "label": "Size",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "WidthScale",
+          "label": "Width Scale",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Anchor",
+          "label": "Anchor",
+          "type": "struct",
+          "struct": "Vector2f",
+          "saved": true
+        },
+        {
+          "name": "Anchor.X",
+          "label": "Anchor.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Anchor.Y",
+          "label": "Anchor.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Offset",
+          "label": "Offset",
+          "type": "vector",
+          "struct": "Vector3f",
+          "saved": true
+        },
+        {
+          "name": "Offset.X",
+          "label": "Offset.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Offset.Y",
+          "label": "Offset.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Offset.Z",
+          "label": "Offset.Z",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "LineOffset",
+          "label": "Line Spacing",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Kerning",
+          "label": "Letter Spacing",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Skew",
+          "label": "Skew",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Outline",
+          "label": "Outline",
           "type": "enum",
-          "enum": "EBRTextOutline"
-        },
-        {
-          "name": "bSharpCorners",
-          "type": "bool"
-        },
-        {
-          "name": "bSharpOutlines",
-          "type": "bool"
+          "enum": "EBRTextOutline",
+          "saved": true
         },
         {
           "name": "bOverrideOutlineColor",
-          "type": "bool"
+          "label": "Override Outline Color",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "OutlineColor",
+          "label": "Outline Color",
+          "type": "color",
+          "struct": "Color",
+          "saved": true
+        },
+        {
+          "name": "OutlineColor.R",
+          "label": "Outline Color.R",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "OutlineColor.G",
+          "label": "Outline Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "OutlineColor.B",
+          "label": "Outline Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "OutlineColor.A",
+          "label": "Outline Color.A",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "OutlineWidth",
+          "label": "Outline Width",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bSharpCorners",
+          "label": "Sharp Corners",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bSharpOutlines",
+          "label": "Sharp Outlines",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bBackground",
+          "label": "Background",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bOverrideBackgroundColor",
+          "label": "Override Background Color",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "BackgroundColor",
+          "label": "Background Color",
+          "type": "color",
+          "struct": "Color",
+          "saved": true
+        },
+        {
+          "name": "BackgroundColor.R",
+          "label": "Background Color.R",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "BackgroundColor.G",
+          "label": "Background Color.G",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "BackgroundColor.B",
+          "label": "Background Color.B",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "BackgroundColor.A",
+          "label": "Background Color.A",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "BackgroundPadding",
+          "label": "Padding",
+          "type": "struct",
+          "struct": "Vector2f",
+          "saved": true
+        },
+        {
+          "name": "BackgroundPadding.X",
+          "label": "Padding.X",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "BackgroundPadding.Y",
+          "label": "Padding.Y",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "BackgroundCornerRadius",
+          "label": "Corner Radius",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "Material",
+          "label": "Material",
+          "type": "enum",
+          "enum": "EBRTextMaterial",
+          "saved": true
+        },
+        {
+          "name": "MaterialSlider",
+          "label": "Material Intensity",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "ScuffWidth",
+          "label": "Scuff",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "GraffitiDepthLimit",
+          "label": "Depth Limit",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "GraffitiAngleLimit",
+          "label": "Angle Limit",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "GraffitiLayer",
+          "label": "Priority",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "Shading",
+          "label": "Shading",
+          "type": "enum",
+          "enum": "EBRTextShading",
+          "saved": true
+        },
+        {
+          "name": "ShadingWidth",
+          "label": "Shading Width",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "bFlipShading",
+          "label": "Invert Shading",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "Billboard",
+          "label": "Billboard",
+          "type": "enum",
+          "enum": "EBRTextFacing",
+          "saved": true
         },
         {
           "name": "bForeground",
-          "type": "bool"
+          "label": "Draw Through Walls",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -1633,41 +3819,52 @@
       "properties": [
         {
           "name": "bEnabled",
-          "type": "bool"
+          "label": "Enabled",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bDiscoverable",
-          "type": "bool"
+          "label": "Discoverable",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "Force",
-          "type": "float"
+          "label": "Force",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "ForceApplication",
+          "label": "Force Application",
           "type": "enum",
-          "enum": "EBrickThrusterForceApplication"
+          "enum": "EBrickThrusterForceApplication",
+          "saved": true
         },
         {
           "name": "Throttle",
-          "type": "float"
-        },
-        {
-          "name": "Control_DriveAndSteer",
-          "type": "struct",
-          "struct": "BrickComponentWireControl_DriveAndSteer"
+          "label": "Throttle",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Pitch",
-          "type": "float"
+          "label": "Pitch",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "Yaw",
-          "type": "float"
+          "label": "Yaw",
+          "type": "float",
+          "saved": true
         },
         {
           "name": "bSpawnLight",
-          "type": "bool"
+          "label": "Spawn Light",
+          "type": "bool",
+          "saved": true
         }
       ]
     },
@@ -1678,27 +3875,57 @@
       "properties": [
         {
           "name": "BeginTouchSound",
-          "type": "object"
+          "label": "Press Sound",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "EndTouchSound",
-          "type": "object"
+          "label": "Release Sound",
+          "type": "object",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player",
-          "type": "bool"
+          "label": "Player 1 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player1",
-          "type": "bool"
+          "label": "Player 2 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player2",
-          "type": "bool"
+          "label": "Player 3 Collision",
+          "type": "bool",
+          "saved": true
         },
         {
           "name": "bCollisionEnabled_Player3",
-          "type": "bool"
+          "label": "Player 4 Collision",
+          "type": "bool",
+          "saved": true
+        },
+        {
+          "name": "bTouching",
+          "label": "Touching",
+          "type": "bool",
+          "saved": false
+        },
+        {
+          "name": "TouchCount",
+          "label": "Touching Count",
+          "type": "int",
+          "saved": false
+        },
+        {
+          "name": "Character",
+          "label": "Character",
+          "type": "object",
+          "saved": false
         }
       ]
     },
@@ -1709,17 +3936,249 @@
       "properties": [
         {
           "name": "Mass",
+          "label": "Mass",
+          "type": "float",
+          "saved": true
+        },
+        {
+          "name": "MassSize.X",
+          "label": "Mass Size.X",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "MassSize.Y",
+          "label": "Mass Size.Y",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "MassSize.Z",
+          "label": "Mass Size.Z",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "MassOffset.X",
+          "label": "Mass Offset.X",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "MassOffset.Y",
+          "label": "Mass Offset.Y",
+          "type": "int",
+          "saved": true
+        },
+        {
+          "name": "MassOffset.Z",
+          "label": "Mass Offset.Z",
+          "type": "int",
+          "saved": true
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "option": "BRGameModeTeamRule_DropOnDeath",
+      "label": "Drop Inventory on Death",
+      "properties": [
+        {
+          "name": "bDropBricks",
+          "label": "Drop Bricks",
+          "type": "bool"
+        },
+        {
+          "name": "bDropEntities",
+          "label": "Drop Entities",
+          "type": "bool"
+        },
+        {
+          "name": "bDropPrefabs",
+          "label": "Drop Prefabs",
+          "type": "bool"
+        },
+        {
+          "name": "bDropItems",
+          "label": "Drop Items",
+          "type": "bool"
+        },
+        {
+          "name": "bDropResources",
+          "label": "Drop Resources",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_EnhancedBrickadians",
+      "label": "Enhanced Brickadians",
+      "properties": [
+        {
+          "name": "HealthMultiplier",
+          "label": "Health: Health Multiplier",
           "type": "float"
         },
         {
-          "name": "MassSize",
-          "type": "struct",
-          "struct": "IntVector"
+          "name": "WalkSpeedMultiplier",
+          "label": "Movement: Walk Speed Multiplier",
+          "type": "float"
         },
         {
-          "name": "MassOffset",
-          "type": "struct",
-          "struct": "IntVector"
+          "name": "SprintWalkSpeedMultiplier",
+          "label": "Movement: Sprint Speed Multiplier",
+          "type": "float"
+        },
+        {
+          "name": "FlySpeedMultiplier",
+          "label": "Movement: Fly Speed Multiplier",
+          "type": "float"
+        },
+        {
+          "name": "SprintFlySpeedMultiplier",
+          "label": "Movement: Sprint Fly Speed Multiplier",
+          "type": "float"
+        },
+        {
+          "name": "bAllowSprintWalking",
+          "label": "Movement: Allow Sprinting",
+          "type": "bool"
+        },
+        {
+          "name": "bAllowSprintFlying",
+          "label": "Movement: Allow Sprint Flying",
+          "type": "bool"
+        },
+        {
+          "name": "JumpHeightMultiplier",
+          "label": "Movement: Jump Height Multiplier",
+          "type": "float"
+        },
+        {
+          "name": "GrabForceMultiplier",
+          "label": "Movement: Grab Force Multiplier",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_HealthRegeneration",
+      "label": "Health Regeneration",
+      "properties": [
+        {
+          "name": "RegenPerSecond",
+          "label": "Regen / sec",
+          "type": "float"
+        },
+        {
+          "name": "RegenStartTime",
+          "label": "Regen Delay (s) (s)",
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_InfiniteAmmo",
+      "label": "Infinite Ammo",
+      "properties": [
+        {
+          "name": "bInfiniteClip",
+          "label": "Infinite Clip",
+          "type": "bool"
+        },
+        {
+          "name": "bNoAmmoNeeded",
+          "label": "Infinite Reserve",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_BaseVelocity",
+      "label": "Inherit Base Velocity",
+      "properties": [
+        {
+          "name": "bInheritBaseVelocity",
+          "label": "Inherit Base Velocity",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_Music",
+      "label": "Music",
+      "properties": [
+        {
+          "name": "Music",
+          "label": "Music",
+          "type": "object"
+        },
+        {
+          "name": "VolumeMultiplier",
+          "label": "Volume Multiplier",
+          "type": "float"
+        },
+        {
+          "name": "bAllowBackgroundMusic",
+          "label": "Allow Background Music",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_BaseRotation",
+      "label": "Restricted Base Rotation",
+      "properties": [
+        {
+          "name": "BaseRotation",
+          "label": "Base Rotation",
+          "type": "enum",
+          "enum": "ECharacterBaseRotationOverride"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_RestrictedPickups",
+      "label": "Restricted Pickups",
+      "properties": [
+        {
+          "name": "bRestrictItems",
+          "label": "Restrict Items",
+          "type": "bool"
+        },
+        {
+          "name": "bRestrictAmmo",
+          "label": "Restrict Ammo",
+          "type": "bool"
+        },
+        {
+          "name": "bRestrictOther",
+          "label": "Restrict Other",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_ControlMode",
+      "label": "Restricted View",
+      "properties": [
+        {
+          "name": "ControlMode",
+          "label": "Control Mode",
+          "type": "enum",
+          "enum": "EControlModePolicy"
+        }
+      ]
+    },
+    {
+      "option": "BRGameModeTeamRule_WaterDamage",
+      "label": "Water Damage",
+      "properties": [
+        {
+          "name": "DamagePerSecond",
+          "label": "Damage / sec",
+          "type": "float"
         }
       ]
     }

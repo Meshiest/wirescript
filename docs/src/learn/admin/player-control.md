@@ -114,11 +114,11 @@ on ZoneEntered(zone = scale) -> (character) {
 }
 ```
 
-Changing damage is admin. `SetDamage` sets it, so `0.0` heals fully, and
+Changing damage is not admin. `SetDamage` sets it, so `0.0` heals fully, and
 `IncDamage` adds to it, so a negative amount heals a little. This chip has a
 pit that hurts everyone in it each second, and a pad that heals:
 
-```wirescript name=a4-pit admin
+```wirescript name=a4-pit
 const HURT = 5.0
 
 @left in pit: zone

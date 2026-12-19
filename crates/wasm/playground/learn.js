@@ -94,6 +94,7 @@ export const LEARN = [
   { id: 'P5', key: 'Learn/Lifecycle and Storage', title: 'Lifecycle and Storage', file: 'docs/learn/prefabs/lifecycle.md', branch: 'Prefabs', requires: ['P4'], icon: 'recycle', level: 2 },
   { id: 'P6', key: 'Learn/Nested Prefabs', title: 'Nested Prefabs', file: 'docs/learn/prefabs/nested-prefabs.md', branch: 'Prefabs', requires: ['P5'], icon: 'sitemap', level: 2 },
   { id: 'P7', key: 'Learn/One Chip per Player', title: 'One Chip per Player', file: 'docs/learn/prefabs/one-chip-per-player.md', branch: 'Prefabs', requires: ['P6', 'Lp3', 'I1'], icon: 'person', level: 3 },
+  { id: 'P8', key: 'Learn/Prefabs in the Inventory', title: 'Prefabs in the Inventory', file: 'docs/learn/prefabs/inventory.md', branch: 'Prefabs', requires: ['P2'], icon: 'gift', level: 1 },
   { id: 'A0', key: 'Learn/Admin Gates', title: 'Admin Gates', file: 'docs/learn/admin/admin-gates.md', branch: 'Admin', requires: ['T5'], admin: true, icon: 'user-shield', level: 0 },
   { id: 'A1', key: 'Learn/World Control', title: 'World Control', file: 'docs/learn/admin/world-control.md', branch: 'Admin', requires: ['A0', 'E4'], admin: true, icon: 'cloud-sun', level: 1 },
   { id: 'A2', key: 'Learn/Teams', title: 'Teams', file: 'docs/learn/admin/teams.md', branch: 'Admin', requires: ['A1', 'Rn3'], admin: true, icon: 'people-group', level: 1 },
@@ -120,6 +121,9 @@ export const LEARN = [
   { id: 'Sc4', key: 'Learn/A HUD for Everyone', title: 'A HUD for Everyone', file: 'docs/learn/screen/a-hud-for-everyone.md', branch: 'Screen', requires: ['Sc3', 'R4', 'Lp3', 'Lp4'], icon: 'users-rectangle', level: 3 },
   { id: 'Sc5', key: 'Learn/A Game on a Screen', title: 'A Game on a Screen', file: 'docs/learn/screen/a-game-on-a-screen.md', branch: 'Screen', requires: ['I1', 'V5'], icon: 'gamepad', level: 1 },
   { id: 'Sc6', key: 'Learn/Pong', title: 'Pong', file: 'docs/learn/screen/pong.md', branch: 'Screen', requires: ['Sc5', 'R2'], icon: 'table-tennis-paddle-ball', level: 2 },
+  { id: 'Bk1', key: 'Learn/Placing Bricks', title: 'Placing Bricks', file: 'docs/learn/bricks/placing-bricks.md', branch: 'Bricks', requires: ['T4', 'V3'], icon: 'trowel-bricks', level: 1 },
+  { id: 'Bk2', key: 'Learn/Finding Bricks', title: 'Finding Bricks', file: 'docs/learn/bricks/finding-bricks.md', branch: 'Bricks', requires: ['Bk1', 'Lp2'], icon: 'magnifying-glass', level: 1 },
+  { id: 'Bk3', key: 'Learn/Moving Bricks', title: 'Moving Bricks', file: 'docs/learn/bricks/moving-bricks.md', branch: 'Bricks', requires: ['Bk2'], icon: 'arrows-up-down-left-right', level: 2 },
   { id: 'Parts', key: 'Learn/Parts', title: 'Parts', file: 'docs/learn/parts/README.md', requires: [], part: true, icon: 'toolbox' },
   { id: 'BP1', key: 'Learn/Toggle Light', title: 'Toggle Light', file: 'docs/learn/parts/toggle-light.md', branch: 'Building Parts', requires: ['T4'], part: true, summary: 'Button, Point Light' },
   { id: 'BP2', key: 'Learn/Combination Lock', title: 'Combination Lock', file: 'docs/learn/parts/combination-lock.md', branch: 'Building Parts', requires: ['G1', 'V5'], part: true, summary: 'Buttons, Brick Property Changer, Point Light' },
@@ -134,7 +138,7 @@ export const LEARN = [
   { id: 'PP2', key: 'Learn/Welcome Zone', title: 'Welcome Zone', file: 'docs/learn/parts/welcome-zone.md', branch: 'Player Parts', requires: ['V6'], part: true, summary: 'Attached Zone, Text Decal' },
   { id: 'PP3', key: 'Learn/Teleporter Pad', title: 'Teleporter Pad', file: 'docs/learn/parts/teleporter-pad.md', branch: 'Player Parts', requires: ['V6'], part: true, summary: 'Attached Zone, Teleport Destination' },
   { id: 'PP4', key: 'Learn/Shooting Gallery', title: 'Shooting Gallery', file: 'docs/learn/parts/shooting-gallery.md', branch: 'Player Parts', requires: ['Lp3', 'S3', 'R4'], part: true, summary: 'Target, Text Decal, Button' },
-  { id: 'PP5', key: 'Learn/Healing Zone', title: 'Healing Zone', file: 'docs/learn/parts/healing-zone.md', branch: 'Player Parts', requires: ['Lp2'], part: true, admin: true, summary: 'Attached Zone' },
+  { id: 'PP5', key: 'Learn/Healing Zone', title: 'Healing Zone', file: 'docs/learn/parts/healing-zone.md', branch: 'Player Parts', requires: ['Lp2'], part: true, summary: 'Attached Zone' },
   { id: 'PP6', key: 'Learn/Launch Pad', title: 'Launch Pad', file: 'docs/learn/parts/launch-pad.md', branch: 'Player Parts', requires: ['T4', 'V3'], part: true, summary: 'Attached Zone' },
   { id: 'PP7', key: 'Learn/Item Dispenser', title: 'Item Dispenser', file: 'docs/learn/parts/item-dispenser.md', branch: 'Player Parts', requires: ['V6'], part: true, summary: 'Button, Text Decal' },
   { id: 'PP8', key: 'Learn/Paint Gun', title: 'Paint Gun', file: 'docs/learn/parts/paint-gun.md', branch: 'Player Parts', requires: ['I2', 'E4', 'En5', 'Rn4'], part: true, summary: 'Switch, Button, Point Light' },
@@ -175,6 +179,7 @@ export const BRANCH_ICONS = {
   Space: 'globe',
   Motion: 'wind',
   Screen: 'tv',
+  Bricks: 'cubes-stacked',
   'Building Parts': 'hammer',
   'Player Parts': 'person-walking',
   'Game Systems': 'gears',
@@ -182,6 +187,7 @@ export const BRANCH_ICONS = {
 };
 
 export const WIRING_ICONS = {
+  brick: 'square',
   button: 'hand-pointer',
   camera: 'video',
   changer: 'paintbrush',

@@ -70,7 +70,7 @@ vscode-try *FOLDER: vscode-package
 # Build the check and compile CLIs (release), in one build so the crates they
 # share compile once
 check-bin:
-    cargo build --release -p wirescript --bin wirescript-check -p wirescript-cli
+    cargo build --release -p wirescript --bin wirescript-check -p wirescript-cli --bin wirescript
 
 # Time every compile stage on generated programs at 4k/8k/16k and fail a stage
 # that grows faster than linearly (--update writes the baseline)

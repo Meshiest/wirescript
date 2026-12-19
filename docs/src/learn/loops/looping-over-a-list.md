@@ -5,7 +5,7 @@
 
 **Before this:** [Counting Loops](counting-loops.md)
 
-**Next steps:** [Looping Over a Map](looping-over-a-map.md), [Ready Check](../input/ready-check.md), [Persistent Players](../admin/persistent-players.md), [Testing](../mastery/testing.md), [Rotations](../space/rotations.md)
+**Next steps:** [Looping Over a Map](looping-over-a-map.md), [Ready Check](../input/ready-check.md), [Persistent Players](../admin/persistent-players.md), [Testing](../mastery/testing.md), [Rotations](../space/rotations.md), [Finding Bricks](../bricks/finding-bricks.md)
 
 **Parts that use this:** [Healing Zone](../parts/healing-zone.md)
 

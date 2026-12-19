@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.13
+
+- Wirescript 2.7.0: built-ins for the game's new brick gates (place, read,
+  move and delete bricks), player rules (with `$Rule/` completion),
+  dropped items' contents, inventory entries, including prefabs,
+  inventory ammo stacks (with `$Ammo/` completion) and `$Music/` tracks.
+
 ## 0.1.12
 
 - Wirescript 2.6.1: the simulator runs targeted custom events and

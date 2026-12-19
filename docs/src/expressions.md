@@ -816,7 +816,7 @@ The reverse works, though: a chip body can reference top-level `var`s,
 (weapons, pickups, projectiles, and audio/font descriptors):
 
 ```wirescript
-let weapon = $BRItemBase/Weapon_Pistol
+let weapon = $Item/pistol
 let beep = $BrickOneShotAudioDescriptor/BOSA_Buttons_Button_1_Press
 ```
 
@@ -824,6 +824,28 @@ The editor completes asset references: typing `$` offers the asset types, and
 `$Type/` offers that type's asset names (from the embedded asset catalog). An
 asset reference is meant to be passed to a gate that takes an asset (e.g. an
 inventory or audio gate).
+
+A few types have short names: `$Item/<name>` is an item (the game's
+`BRItemBase`, which still works), `$Ammo/<name>` an ammo type and
+`$Music/<track>` a music track.
+
+### Content IDs
+
+The game names items, pickups, projectiles and weapon resources by content ID,
+a package and a path such as `base:weapons/pistol`. A reference to one may
+give the full ID, leave out the game's own `base:` package, or give just the
+ID's last segment, its short name (any case). These all name the pistol, and
+the world stores `base:weapons/pistol` for each:
+
+```wirescript
+let a = $Item/base:weapons/pistol
+let b = $Item/weapons/pistol
+let c = $Item/pistol
+```
+
+The editor completes short names. A mod's own content is named by its full ID
+(`$Item/my_mod:weapons/zapper`); mods define theirs when the world loads, so
+the compiler takes any ID of a package other than `base` without checking it.
 
 ### Components
 
@@ -843,11 +865,32 @@ Only the types the gates' Component Type setting offers are accepted: the
 components a player can add to a brick (lights, audio, buttons, spawners,
 zones and the like). A logic gate, Input Splitter, a component's class name,
 a misspelled name or a property the component does not have is `WS110`.
-Property names come from the component's fields in the save schema, so the
-list may hold fields the game's own picker does not offer (unverified). The
-type goes to `GetComponent` and `AddComponent` (see
+Property names are the ones the game's own Property Name picker offers for
+that component. The type goes to `GetComponent` and `AddComponent` (see
 [Components](builtins.md#components)). It is a constant setting, not a value
 a program can hold.
+
+### Rules
+
+`$Rule/<name>` names a rule: the setting of the player and team rule
+gates. The name is the rule's name in the game's picker, each word
+capitalized and the spaces dropped (`Drop Inventory on Death` is
+`DropInventoryOnDeath`), and the editor completes it after `$Rule/`.
+`$Rule/<name>/<property>` names one of the rule's settings as well, completed
+after the second `/`:
+
+```
+$Rule/HealthRegeneration
+$Rule/WaterDamage/DamagePerSecond
+$Rule/DropInventoryOnDeath/bDropItems
+```
+
+A rule the game does not have, a rule's class name or a property the rule
+does not have is `WS110`, and so is a setting no program can read or write
+yet, such as the `Music` rule's track. The reference goes to the
+player and team rule calls (see [Player rules](builtins.md#player-rules) and
+[Team rules](builtins.md#team-rules)). It
+is a constant setting, not a value a program can hold.
 
 ## Prefab References
 

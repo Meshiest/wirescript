@@ -42,6 +42,8 @@ const METHODS: &[(&str, &str)] = &[
     ("FillArrayFromTeamMembers", "fillFromTeam"),
     ("GetEntitiesInZone", "fillFromZoneEntities"),
     ("GetPlayersInZone", "fillFromZonePlayers"),
+    ("GetComponentsOfBrick", "fillFromBrickComponents"),
+    ("GetBricksInBox", "fillFromBoxBricks"),
     // Maps
     ("GetMapElement", "get"),
     ("SetMapElement", "set"),

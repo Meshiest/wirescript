@@ -1,5 +1,5 @@
 // Asset references: `$Type/Name` points at a game asset: a weapon/item
-// (`$BRItemBase/...`), a one-shot sound (`$BrickOneShotAudioDescriptor/...`),
+// (`$Item/...`), a one-shot sound (`$BrickOneShotAudioDescriptor/...`),
 // an entity type, a brick, a font, and so on. In the editor, type `$` to
 // complete the asset types, then `$Type/` for that type's names.
 //
@@ -19,11 +19,11 @@ on CharacterDamaged() -> (victim, damage, attacker, weapon, weaponName) {
   lastWeapon = weapon
 
   // `weapon` is the attacker's weapon (an entity); compare it to an item asset.
-  if weapon == $BRItemBase/Weapon_Pickaxe {
+  if weapon == $Item/pickaxe {
     victim.PlayAudioAt($BrickOneShotAudioDescriptor/OBA_Beep_1, volume = 1.0)
-    victim.AddInventoryItem($BRItemBase/Weapon_Bandage)
+    victim.AddInventoryItem($Item/bandage)
   }
 }
 
 // An asset compared as a value produces a bool. Expose it as an output.
-out meleedByPickaxe = lastWeapon == $BRItemBase/Weapon_Pickaxe
+out meleedByPickaxe = lastWeapon == $Item/pickaxe

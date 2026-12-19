@@ -537,6 +537,81 @@ fn embed_prefab(
     Ok(world.add_prefab(bytes))
 }
 
+/// An `AddInventoryEntry` gate's component: its `Entry` holds one
+/// `BRInventoryEntryVariant` member built from the call's settings, an item,
+/// a brick, an entity type or a prefab with its count. With none of them (a
+/// gate placed by hand in a test) the entry is `Nothing`, the game's default.
+pub(super) fn add_inventory_entry_component(
+    world: &mut World,
+    gate_class: &'static str,
+    props: &crate::collections::HashMap<Sym, Literal>,
+    prefab_resolver: Option<&PrefabResolver>,
+    nested_compiler: Option<&NestedCompiler>,
+) -> Result<LiteralComponent, EmitError> {
+    use brdb::schema::BrdbValue;
+    let prop = |name: &'static str| props.get(&intern_static(name));
+    let mut asset = |name: &'static str| match prop(name) {
+        Some(Literal::Asset {
+            asset_type,
+            asset_name,
+        }) => Some(BrdbValue::Asset(Some(
+            world
+                .global_data
+                .external_asset_references
+                .insert_full((asset_type.clone(), asset_name.clone()))
+                .0,
+        ))),
+        _ => None,
+    };
+    let item = asset("ItemType");
+    let brick = asset("BrickAsset");
+    let entity = asset("EntityType");
+    let count = match prop("Count") {
+        Some(Literal::Int(n)) => i32::try_from(*n).unwrap_or(i32::MAX),
+        _ => 0,
+    };
+    let counted = |name: &'static str, mut fields: Vec<(&'static str, Box<dyn AsBrdbValue>)>| {
+        fields.push(("Count", Box::new(count)));
+        LiteralComponent::new(name).with_data(fields)
+    };
+    let member = if let Some(item) = item {
+        counted(
+            "BRInventoryEntryItem",
+            vec![
+                ("ItemType", Box::new(item)),
+                ("DamageMultiplier", Box::new(1.0f32)),
+                ("WeaponSpeedMultiplier", Box::new(1.0f32)),
+                ("ItemScale", Box::new(1.0f32)),
+                ("ProjectileScaleMultiplier", Box::new(1.0f32)),
+            ],
+        )
+    } else if let Some(brick) = brick {
+        let size = match prop("ProceduralSize") {
+            Some(Literal::Vector { x, y, z }) => brdb::IntVector {
+                x: x.round() as i32,
+                y: y.round() as i32,
+                z: z.round() as i32,
+            },
+            _ => brdb::IntVector::default(),
+        };
+        let wrapper = LiteralComponent::new("BrickTypeNetWrapper").with_data([
+            ("BrickAsset", Box::new(brick) as Box<dyn AsBrdbValue>),
+            ("ProceduralSize", Box::new(size)),
+        ]);
+        counted("BRInventoryEntryBrick", vec![("BrickType", Box::new(wrapper))])
+    } else if let Some(entity) = entity {
+        counted("BRInventoryEntryEntity", vec![("EntityType", Box::new(entity))])
+    } else if let Some(lit) = prop("Prefab") {
+        let path = embed_prefab(lit, world, prefab_resolver, nested_compiler)?;
+        counted("BRInventoryEntryPrefab", vec![("Prefab", Box::new(path))])
+    } else {
+        LiteralComponent::new("BRInventoryEntryNothing")
+    };
+    let entry = LiteralComponent::new("BRInventoryEntryConfig")
+        .with_data([("Item", Box::new(member) as Box<dyn AsBrdbValue>)]);
+    Ok(LiteralComponent::new(gate_class).with_data([("Entry", Box::new(entry) as Box<dyn AsBrdbValue>)]))
+}
+
 // Advanced-inventory composite config (MeshColors, WeaponAmmoOverride).
 //
 // brdb's `LiteralComponent` errors on a stored value in an array-typed struct field, but the

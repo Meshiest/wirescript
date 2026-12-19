@@ -289,6 +289,10 @@ fn expr_to_literal_lit<C: Constants + ?Sized>(e: &Expr, env: Option<&C>) -> Opti
             }
             fold_constructor(name, &lits)
         }
+        // A player rule `$Rule/<name>` is stored as the rule's class name.
+        Expr::AssetRef { asset_type, .. } if asset_type == crate::analysis::assets::RULE => {
+            crate::typecheck::rules::rule_arg(e).map(|(r, _)| Literal::String(r.option.clone()))
+        }
         // Asset reference `$Type/Name`, inlined into the gate's component data.
         // A component type is stored as the asset `BrickComponentTypeBase/<class>`.
         Expr::AssetRef { asset_type, .. } if asset_type == crate::analysis::assets::COMPONENT => {
@@ -301,10 +305,14 @@ fn expr_to_literal_lit<C: Constants + ?Sized>(e: &Expr, env: Option<&C>) -> Opti
             asset_type,
             asset_name,
             ..
-        } => Some(Literal::Asset {
-            asset_type: asset_type.clone(),
-            asset_name: asset_name.clone(),
-        }),
+        } => {
+            let (asset_type, asset_name) =
+                crate::analysis::assets::stored_ref(asset_type, asset_name);
+            Some(Literal::Asset {
+                asset_type,
+                asset_name,
+            })
+        }
         // Prefab file reference `$./file.brz`, resolved and embedded at emit
         // into the gate's `Prefab` path string.
         Expr::PrefabRef { path, .. } => Some(Literal::PrefabRef { path: path.clone() }),

@@ -91,7 +91,6 @@ an admin gate:
 | `Environment.Sky.TimeOfDay = ...` (any environment write) | **Set Environment Property** |
 | `SetTeam`, `SetTeamPinned`, `GetTeam`, `GetTeamByName`, `SetEntityTeam` | **Set Player Team** and the others |
 | `ForceRespawn`, `SetCanRespawn` | **Force Respawn Player**, **Set Can Respawn** |
-| `SetDamage`, `IncDamage`, the ammo setters | **Set Player Damage** and the others |
 | leaderboards, `PlayerWins`, `TeamWins`, `GetCurrentRound` | **Set Leaderboard Value** and the others |
 | `ShowMessageBox`, `ShowYesNoBox`, `ShowOkCancelBox`, `ShowTextInputBox` | the four dialogs |
 | `PlayGlobalAudio`, `SpawnExplosion`, `SpawnExplosionAt` | **Play Global Audio**, **Spawn Explosion** |
@@ -100,7 +99,8 @@ an admin gate:
 Not admin, and used all through the other branches: `Clock`, zone events,
 `ShowChatMessage` and `ShowStatusMessage` to one player, `GetDisplayName`,
 `GetUserId`, `HasRole`, reading the environment, personal custom events,
-`fillFromZonePlayers`, `GetInputs` and `GetAim`.
+`fillFromZonePlayers`, `GetInputs`, `GetAim`, `SetDamage`, `IncDamage` and
+the ammo setters, and the brick calls such as `PlaceBrick`.
 
 ## Finding the culprit
 

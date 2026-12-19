@@ -79,6 +79,8 @@ pub const WRITERS: &[&str] = &[
     gc::ARRAY_SORT,
     gc::ARRAY_SORT_MULTIPLE,
     gc::ARRAY_SWAP,
+    gc::BRICK_GET_COMPONENTS,
+    gc::BRICK_GET_IN_BOX,
     gc::GAMEMODE_FILL_FROM_PLAYERS,
     gc::GAMEMODE_FILL_FROM_TEAM,
     gc::MAP_CLEAR,

@@ -2326,6 +2326,18 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
             asset_name,
             range,
         } => {
+            if asset_type == crate::analysis::assets::RULE {
+                if let Some(why) = super::rules::rule_ref_problem(asset_name) {
+                    ctx.emit(
+                        "WS110",
+                        format!("`${asset_type}/{asset_name}` {why}"),
+                        range.clone(),
+                    );
+                }
+                // A rule reference is a setting of the rule gates, with no
+                // value of its own.
+                return Type::Any;
+            }
             if asset_type == crate::analysis::assets::COMPONENT {
                 if let Some(why) = component_ref_problem(asset_name) {
                     ctx.emit(
@@ -2344,7 +2356,7 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
             }
             // An external asset reference (`$Type/Name`) is an object or class
             // reference, typed `entity` so it compares against entity values
-            // (`weapon == $BRItemBase/Weapon_Pickaxe`) and fits object gate ports. Analysis
+            // (`weapon == $Item/pickaxe`) and fits object gate ports. Analysis
             // validates it against the asset catalog, except a component type's, checked
             // above.
             Type::Entity
@@ -3869,6 +3881,8 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
                         }
                     }
                     check_args(ctx, &sig_of_callspec(c), args, true, true, range);
+                    super::config::check_inventory_entry_kind(ctx, c, args, range);
+                    super::rules::check_rule_call(ctx, c, args, range);
                     if let Some(t) = integer_math_result(ctx, name, args) {
                         return t;
                     }
@@ -3969,8 +3983,8 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
             // enum with no variant named `FromInt` (a real variant wins). It comes before
             // the construction block, which would report WS060 for `FromInt`. One int
             // argument; the result is the enum.
-            // The Remove Component gate takes a brick and a constant component type, and
-            // no gate gives a component reference's brick.
+            // The Remove Component gate takes a brick and a constant component type, not a
+            // component reference: the reference's brick comes from `GetComponentBrick`.
             if let Expr::FieldAccess {
                 obj,
                 field,
@@ -3989,7 +4003,7 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
                     format!(
                         "a component reference has no `Remove()`: the game removes a component by its \
                          brick and type, so call `brick.RemoveComponent($Component/{name})` on the brick \
-                         that holds it"
+                         that holds it (`.GetComponentBrick()` gives it)"
                     ),
                     fa_range.clone(),
                 );
@@ -4424,6 +4438,8 @@ fn infer_node(ctx: &mut TypeCheckCtx<'_>, e: &Expr) -> Type {
                     v
                 };
                 check_args(ctx, &sig_of_callspec(c), &recv_args, true, true, fa_range);
+                super::config::check_inventory_entry_kind(ctx, c, &recv_args, fa_range);
+                super::rules::check_rule_call(ctx, c, &recv_args, fa_range);
                 // A call whose arguments do not fit resolves to nothing.
                 if !has_error_since(ctx, mark) {
                     ctx.record_method_target(call_range, MethodTarget::Builtin(field.clone()));

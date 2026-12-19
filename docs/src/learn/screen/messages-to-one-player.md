@@ -80,11 +80,11 @@ The chat line is built from your name, so a **Replace in String** (from
 Chat Message**'s **Message**. The status message has no wire on its
 **Message**: a fixed text is typed into the gate.
 
-**Show Hint** has no **Message** input at all. Its title and text are
-settings typed into the gate, so they cannot change while the game runs.
-Try to build the hint from a value:
+**Show Hint** has two inputs for its words, **Hint Title** and **Hint
+Text**. Here both are fixed texts typed into the gate, but either can take a
+wire, so a hint can be built from a value:
 
-```wirescript name=sc1-hint-wired expect=WS028
+```wirescript name=sc1-hint-wired
 @left in pit: zone
 @left in stones: int
 
@@ -93,17 +93,16 @@ on ZoneEntered(zone = pit) -> (character) {
 }
 ```
 
-```text
-Error: [WS028] 'text' is constant-only gate config and cannot take a variable or computed value
-```
+A **Format String** builds the text and wires into **Hint Text**; the title
+stays typed into the gate.
 
-Pick the call by whether the words need to change:
+Pick the call by how the words should appear:
 
-| Call | Gate | The words can change |
+| Call | Gate | Shows |
 |---|---|---|
-| `ShowChatMessage(text)` | **Show Chat Message** | yes, wired into **Message** |
-| `ShowStatusMessage(text)` | **Show Status Message** | yes, wired into **Message** |
-| `ShowHint(title, text)` | **Show Hint** | no, fixed when you compile |
+| `ShowChatMessage(text)` | **Show Chat Message** | a line in the player's chat |
+| `ShowStatusMessage(text)` | **Show Status Message** | a short message on the player's screen |
+| `ShowHint(title, text)` | **Show Hint** | a hint with a title |
 
 To tell every player at once there are **Broadcast Chat Message** and
 **Broadcast Status Message**, but both are admin gates
@@ -166,8 +165,7 @@ switch Enabled -> chip open
 ## Good to Know
 
 - Each of these reaches one player only. Nobody else sees it.
-- A hint's title and text are fixed when you compile (`WS028`). Put
-  anything that changes in a chat or status message instead.
+- A hint's title and text can be any text, a built one included.
 - The **Player Left Zone Event** also fires when a character is destroyed
   inside the zone, for example by dying there, and then its **Character**
   is empty. A goodbye sent to an empty character reaches no one.

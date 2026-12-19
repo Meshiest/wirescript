@@ -587,6 +587,198 @@ fn programs_that_typecheck_clean() {
 
 /// `@label` expressions, prefab references and custom-event params.
 #[test]
+fn add_inventory_entry_takes_one_kind() {
+    const OK: &[Want] = &[NoErrors];
+    let call = |args: &str| {
+        format!(
+            "on CharacterSpawned() -> (character) {{
+  character.AddInventoryEntry({args})
+}}"
+        )
+    };
+    let rows: Vec<(&str, String, &[Want])> = vec![
+        ("an item", call("item = $Item/bow"), OK),
+        ("an item by position", call("$Item/bow"), OK),
+        ("a prefab with a count", call("prefab = $./tree.brz, count = 3"), OK),
+        ("no entry", call(""), &[HasMsg("WS028", "exactly one")]),
+        (
+            "an item and a prefab",
+            call("item = $Item/bow, prefab = $./tree.brz"),
+            &[HasMsg("WS028", "exactly one")],
+        ),
+        (
+            "a size without a brick",
+            call("item = $Item/bow, size = Vec(1.0, 2.0, 3.0)"),
+            &[HasMsg("WS028", "only to a brick")],
+        ),
+        (
+            "a runtime count",
+            "var n: int = 2
+on CharacterSpawned() -> (character) {
+  character.AddInventoryEntry(item = $Item/bow, count = n)
+}".into(),
+            &[Has("WS028")],
+        ),
+    ];
+    check_rows(&rows);
+}
+
+#[test]
+fn player_rule_calls_take_rule_references() {
+    const OK: &[Want] = &[NoErrors];
+    let call = |body: &str| {
+        format!(
+            "var n: float = 0.0
+on CharacterSpawned() -> (character) {{
+  {body}
+}}"
+        )
+    };
+    let rows: Vec<(&str, String, &[Want])> = vec![
+        ("add a rule", call("character.AddPlayerRule($Rule/HealthRegeneration)"), OK),
+        (
+            "ask for a rule",
+            call("let has: bool = character.HasPlayerRule($Rule/WaterDamage)"),
+            OK,
+        ),
+        (
+            "read a float property",
+            call("n = character.GetPlayerRuleProperty($Rule/HealthRegeneration/RegenPerSecond)"),
+            OK,
+        ),
+        (
+            "write a float property from a variable",
+            call("character.SetPlayerRuleProperty($Rule/WaterDamage/DamagePerSecond, n * 2.0)"),
+            OK,
+        ),
+        (
+            "a property read is typed",
+            call("let v: vector = character.GetPlayerRuleProperty($Rule/HealthRegeneration/RegenPerSecond)"),
+            &[HasMsg("WS016", "has type float")],
+        ),
+        (
+            "a written value must fit",
+            call("character.SetPlayerRuleProperty($Rule/DropInventoryOnDeath/bDropItems, Vec(1.0, 2.0, 3.0))"),
+            &[Has("WS003")],
+        ),
+        (
+            "an unknown rule",
+            call("character.AddPlayerRule($Rule/Flying)"),
+            &[HasMsg("WS110", "is not a rule: the rules are")],
+        ),
+        (
+            "a rule by its class",
+            call("character.AddPlayerRule($Rule/BRGameModeTeamRule_WaterDamage)"),
+            &[HasMsg("WS110", "write `$Rule/WaterDamage`")],
+        ),
+        (
+            "an unknown property",
+            call("n = character.GetPlayerRuleProperty($Rule/WaterDamage/Speed)"),
+            &[HasMsg("WS110", "not a property of the `WaterDamage` rule")],
+        ),
+        (
+            "a property where a rule goes",
+            call("character.AddPlayerRule($Rule/WaterDamage/DamagePerSecond)"),
+            &[HasMsg("WS110", "not one of its properties")],
+        ),
+        (
+            "a rule where a property goes",
+            call("n = character.GetPlayerRuleProperty($Rule/HealthRegeneration)"),
+            &[HasMsg("WS110", "takes a rule property")],
+        ),
+        (
+            "an enum setting takes a member of its enum",
+            call("character.SetPlayerRuleProperty($Rule/RestrictedView/ControlMode, ControlModePolicy.ForceFirstPerson)"),
+            OK,
+        ),
+        (
+            "a setting no program can carry",
+            call("character.SetPlayerRuleProperty($Rule/Music/Music, 1)"),
+            &[HasMsg("WS110", "cannot carry yet")],
+        ),
+        (
+            "a string, not a reference",
+            call("character.AddPlayerRule(\"HealthRegeneration\")"),
+            &[HasMsg("WS110", "constant `$Rule/<name>`")],
+        ),
+    ];
+    check_rows(&rows);
+}
+
+#[test]
+fn team_rule_calls_take_rule_references() {
+    const OK: &[Want] = &[NoErrors];
+    let call = |body: &str| {
+        format!(
+            "var n: float = 0.0
+on CharacterSpawned() -> (character) {{
+  let team = character.GetTeam()
+  {body}
+}}"
+        )
+    };
+    let rows: Vec<(&str, String, &[Want])> = vec![
+        (
+            "add a rule",
+            call("team.AddTeamRule($Rule/HealthRegeneration)"),
+            OK,
+        ),
+        (
+            "take a rule away",
+            call("RemoveTeamRule(team, $Rule/WaterDamage)"),
+            OK,
+        ),
+        (
+            "ask for a rule",
+            call("let has: bool = team.HasTeamRule($Rule/WaterDamage)"),
+            OK,
+        ),
+        (
+            "read a float property",
+            call("n = team.GetTeamRuleProperty($Rule/HealthRegeneration/RegenPerSecond)"),
+            OK,
+        ),
+        (
+            "write a float property",
+            call("team.SetTeamRuleProperty($Rule/WaterDamage/DamagePerSecond, n * 2.0)"),
+            OK,
+        ),
+        (
+            "a property read is typed",
+            call(
+                "let v: vector = team.GetTeamRuleProperty($Rule/HealthRegeneration/RegenPerSecond)",
+            ),
+            &[HasMsg("WS016", "has type float")],
+        ),
+        (
+            "a written value must fit",
+            call(
+                "team.SetTeamRuleProperty($Rule/DropInventoryOnDeath/bDropItems, Vec(1.0, 2.0, 3.0))",
+            ),
+            &[Has("WS003")],
+        ),
+        (
+            "an enum setting takes a member of its enum",
+            call(
+                "team.SetTeamRuleProperty($Rule/RestrictedView/ControlMode, ControlModePolicy.ForceFirstPerson)",
+            ),
+            OK,
+        ),
+        (
+            "a rule where a property goes",
+            call("n = team.GetTeamRuleProperty($Rule/HealthRegeneration)"),
+            &[HasMsg("WS110", "takes a rule property")],
+        ),
+        (
+            "a property where a rule goes",
+            call("team.AddTeamRule($Rule/WaterDamage/DamagePerSecond)"),
+            &[HasMsg("WS110", "not one of its properties")],
+        ),
+    ];
+    check_rows(&rows);
+}
+
+#[test]
 fn labels_prefabs_and_event_params_are_checked() {
     const OK: &[Want] = &[NoErrors];
     let rows: &[(&str, &str, &[Want])] = &[

@@ -46,6 +46,18 @@ fn finds_prefab_and_asset_refs() {
     assert_eq!(refs[0].start_col, 8);
 }
 
+/// A content ID's `:` belongs to the reference, as the lexer has it; a `:`
+/// that ends one (a ternary's) does not.
+#[test]
+fn finds_content_id_refs_whole() {
+    let src = "let a = $Item/base:weapons/pistol\nlet b = c ? $Ammo/Light:$Ammo/Heavy";
+    let paths: Vec<_> = find_asset_refs(src).into_iter().map(|r| r.path).collect();
+    assert_eq!(
+        paths,
+        ["Item/base:weapons/pistol", "Ammo/Light", "Ammo/Heavy"]
+    );
+}
+
 #[test]
 fn skips_refs_in_strings_and_comments() {
     // `$./x.brz` inside a string, a line comment, and a `${}` interpolation

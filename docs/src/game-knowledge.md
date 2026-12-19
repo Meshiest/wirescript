@@ -325,9 +325,10 @@ feature (see [Reference values](types.md#reference-values)):
   addressing forms. The relative form (grid 0, chunk offset, index) and the
   absolute form (saved grid id, chunk, index) of the same brick compare equal,
   and refs to two different bricks compare unequal.
-- No gate consumes or produces a brick: `GetLocation` on one returns the
-  origin, and nothing outputs one. A brick ref comes only from the editor or
-  from save data.
+- When this was measured, no gate consumed or produced a brick: `GetLocation`
+  on one returned the origin, and nothing output one. The brick gates added
+  since read and change one, and `PlaceBrick` and `GetBrickAtLocalPosition`
+  output one (see [Bricks](builtins.md#bricks-exec)).
 - `FormatText` prints a var ref as `Var`, an array ref as `Array Var`, and a
   brick as `Brick`.
 

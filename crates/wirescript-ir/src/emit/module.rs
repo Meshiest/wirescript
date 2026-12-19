@@ -696,6 +696,13 @@ fn node_component(
         // NOTE: the exact binary encoding (enum repr, asset-in-class field,
         // nested defaults) needs in-game verification.
         gc::CHARACTER_SET_INVENTORY_ENTRY => set_inventory_entry_component(world, node),
+        gc::CHARACTER_ADD_INVENTORY_ENTRY => super::components::add_inventory_entry_component(
+            world,
+            class,
+            &node.properties,
+            ctx.prefab_resolver.as_ref(),
+            ctx.nested_compiler.as_ref(),
+        )?,
         _ => build_gate_component(
             class,
             &node.ports,

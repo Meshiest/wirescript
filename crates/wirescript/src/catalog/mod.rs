@@ -90,14 +90,16 @@ pub fn config_referenced_enum_types() -> Vec<&'static str> {
         }
     }
 
-    // Enum properties of environments and components (`ReverbEffect`), so a
-    // write can name a member (`Environment.Ambience.ReverbEffect = ReverbEffect.Cave`).
+    // Enum properties of environments, components and player rules
+    // (`ReverbEffect`), so a write can name a member
+    // (`Environment.Ambience.ReverbEffect = ReverbEffect.Cave`).
     let map = properties::property_map();
     for p in map
         .environments
         .iter()
         .flat_map(|e| &e.properties)
         .chain(map.components.iter().flat_map(|c| &c.properties))
+        .chain(map.rules.iter().flat_map(|r| &r.properties))
     {
         if let Some(e) = &p.enum_type
             && !enum_member_names(e).is_empty()
@@ -209,7 +211,7 @@ const WIRE_KIND_MEMBERS: &[(&str, &str)] = &[
 /// Whether a bare member name of built-in game enum `clean_name` resolves on
 /// its own, anywhere. An [`ANNOTATION_ENUMS`] member is bare only inside its
 /// annotation's argument: `BrickMaterial` shares `Plastic`, `Glass`,
-/// `TranslucentPlastic` and `Glow` with `TextMaterial`, and claiming them
+/// `TranslucentPlastic`, `Glow` and `Lantern` with `TextMaterial`, and claiming them
 /// everywhere would turn those bare names, which already resolve, ambiguous.
 pub fn resolves_bare_members(clean_name: &str) -> bool {
     clean_name != WIRE_KIND_ENUM && !ANNOTATION_ENUMS.iter().any(|(_, name)| *name == clean_name)

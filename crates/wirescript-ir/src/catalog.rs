@@ -27,6 +27,9 @@ pub enum RawPortType {
     Brick,
     VarRef,
     ArrayVarRef,
+    /// A function definition handle: Function Definition's `Definition`
+    /// output and Function Call's `Definition` input.
+    FunctionRef,
     Exec,
     Any,
 }
@@ -50,7 +53,7 @@ impl RawPortType {
             Self::Brick => Type::Brick,
             Self::Any => any_as.clone(),
             Self::Exec => exec_as.clone(),
-            Self::VarRef | Self::ArrayVarRef => Type::Any,
+            Self::VarRef | Self::ArrayVarRef | Self::FunctionRef => Type::Any,
         }
     }
 }

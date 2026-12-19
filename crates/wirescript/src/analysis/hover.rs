@@ -896,8 +896,8 @@ fn hover_annotation(name: &str) -> Option<String> {
         "material" => (
             "@material(BrickMaterial)".to_string(),
             "Sets the material of a chip's, a `var`'s or the root microchip's brick (at the top of the \
-             file): `Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Metal` or `Hologram`, bare or as \
-             `BrickMaterial.Glow`. A constant is set on the brick itself. On the module and top-level \
+             file): `Plastic`, `Glass`, `TranslucentPlastic`, `Glow`, `Lantern`, `Metal` or `Hologram`, bare \
+             or as `BrickMaterial.Glow`. A constant is set on the brick itself. On the module and top-level \
              `var`s a runtime value adds a Brick Property Changer to the brick and is wired into it live.",
         ),
         "closed" => (
@@ -1003,6 +1003,9 @@ fn render_asset_hover(path: &str) -> String {
     if let Some((super::assets::COMPONENT, name)) = path.split_once('/') {
         return render_component_type_hover(name);
     }
+    if let Some((super::assets::RULE, name)) = path.split_once('/') {
+        return render_rule_hover(name);
+    }
     let mut out = String::from(
         "**Asset reference**\n\nAn external Brickadia asset, inlined into the gate's data.\n\n",
     );
@@ -1012,6 +1015,65 @@ fn render_asset_hover(path: &str) -> String {
         let _ = writeln!(out, "- Asset: `{path}`");
     }
     out
+}
+
+/// Markdown hover for a `$Rule/<name>` or `$Rule/<name>/<property>` reference.
+fn render_rule_hover(path: &str) -> String {
+    use crate::catalog::properties::{self, PropertyType};
+    let (name, property) = match path.split_once('/') {
+        Some((n, p)) => (n, Some(p)),
+        None => (path, None),
+    };
+    let Some(rule) = properties::rule_by_name(name) else {
+        return format!(
+            "**Rule** `{name}`
+
+Not a rule the player and team rule gates take (WS110)."
+        );
+    };
+    let Some(property) = property else {
+        let props = if rule.properties.is_empty() {
+            "It has no properties.".to_string()
+        } else {
+            format!(
+                "Properties: {}.",
+                rule.properties
+                    .iter()
+                    .map(|p| format!("`{}`", p.name))
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            )
+        };
+        return format!(
+            "**Rule** `{name}`
+
+The game's **{}** rule (`{}`). {props}",
+            rule.label, rule.option
+        );
+    };
+    match rule.property(property) {
+        Some(p) => {
+            let ty = match properties::property_type(p) {
+                PropertyType::Value(t) => format!("`{}`", super::types::type_str(&t)),
+                PropertyType::Enum(_) => "`int`".to_string(),
+                PropertyType::Unsupported(why) => format!("not available: {why}"),
+            };
+            format!(
+                "**Rule property** `{name}.{}`: {ty}
+
+The **{}** setting of the **{}** rule.",
+                p.name,
+                p.label.as_deref().unwrap_or(&p.name),
+                rule.label
+            )
+        }
+        None => format!(
+            "**Rule property** `{name}.{property}`
+
+Not a property of the {} rule (WS110).",
+            rule.label
+        ),
+    }
 }
 
 /// Markdown hover for a `$Component/<name>` or `$Component/<name>/<property>`

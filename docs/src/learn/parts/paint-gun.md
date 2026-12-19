@@ -99,6 +99,17 @@ on keys.PressedLeftMouse {
 - Shorten `REACH` so the painter must walk up to what they paint.
 - Paint only while the switch is on: add `@left in active: bool`, wire the
   Switch's **Enabled** to it, and write `on keys.PressedLeftMouse && active`.
+- Lift the brick instead of painting it: replace the line inside `on r.Hit`
+  with a move on the brick's own grid. The move is refused when something is
+  in the way or the brick is not yours to build on, and then `on moved.Failed`
+  runs instead
+  ([Bricks](../../builtins.md#moving-and-resizing-a-brick)):
+
+  ```wirescript nocompile
+  let b = r.HitBrick
+  let moved = b.SetBrickLocalPosition(b.GetBrickLocalPosition() + Vec(0.0, 0.0, 12.0))
+  on moved.Failed { painter.ShowStatusMessage("Something is in the way") }
+  ```
 - Let several players paint at once, each with their own brush: give each
   painter a chip of their own, as in
   [One Chip per Player](../prefabs/one-chip-per-player.md).

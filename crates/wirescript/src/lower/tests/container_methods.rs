@@ -24,6 +24,7 @@ fn literal(ty: &Type, i: usize) -> String {
         Type::Vector => format!("Vec({}.0, 2.0, 3.0)", 10 + i),
         Type::Entity => "ent".to_string(),
         Type::Zone => "z".to_string(),
+        Type::Brick => "GetMicrochipBrick()".to_string(),
         other => panic!("no literal for argument type {other:?}"),
     }
 }

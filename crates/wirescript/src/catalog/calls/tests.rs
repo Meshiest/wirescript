@@ -80,7 +80,15 @@ fn set_visible_to_takes_a_player_or_team() {
 /// component's data. A new entry means a mistyped port or a gate whose ports
 /// changed in a game update.
 const DATA_ONLY_PARAMS: &[&str] = &[
+    "AddPlayerRule.rule -> RuleType",
+    "AddTeamRule.rule -> RuleType",
     "AddComponent.componentType -> ComponentType",
+    "AddInventoryEntry.brick -> BrickAsset",
+    "AddInventoryEntry.count -> Count",
+    "AddInventoryEntry.entityType -> EntityType",
+    "AddInventoryEntry.item -> ItemType",
+    "AddInventoryEntry.prefab -> Prefab",
+    "AddInventoryEntry.size -> ProceduralSize",
     "AddInventoryItemAdv.ammoOverride -> WeaponAmmoOverride",
     "AddInventoryItemAdv.meshColors -> MeshColors",
     "Blend.clampAlpha -> bClampAlpha",
@@ -94,21 +102,26 @@ const DATA_ONLY_PARAMS: &[&str] = &[
     "Easing.function -> Function",
     "GetAim.localAim -> bLocalAim",
     "GetBrickProperty.property -> Property",
+    "GetPlayerRuleProperty.rule -> RuleType",
+    "GetTeamRuleProperty.rule -> RuleType",
     "GetComponent.componentType -> ComponentType",
     "GiveWeapon.weapon -> ItemTypeIfItem",
+    "HasPlayerRule.rule -> RuleType",
+    "HasTeamRule.rule -> RuleType",
     "HasPermission.permission -> PermissionName",
-    "HasRole.role -> RoleName",
     "Remap.direction -> Direction",
     "Remap.function -> Function",
+    "RemovePlayerRule.rule -> RuleType",
+    "RemoveTeamRule.rule -> RuleType",
     "RemoveComponent.componentType -> ComponentType",
     "SendCustomEvent.eventName -> EventName",
     "SendGlobalCustomEvent.eventName -> EventName",
     "SetBrickProperty.property -> Property",
+    "SetPlayerRuleProperty.rule -> RuleType",
+    "SetTeamRuleProperty.rule -> RuleType",
     "SetInventoryItemAdv.ammoOverride -> WeaponAmmoOverride",
     "SetInventoryItemAdv.meshColors -> MeshColors",
     "SetTempPermission.permission -> PermissionTagStr",
-    "ShowHint.text -> HintText",
-    "ShowHint.title -> HintTitle",
     "Slerp.clampAlpha -> bClampAlpha",
     "Slerp.shortestPath -> bShortestPath",
     "SpawnPrefab.prefab -> Prefab",
@@ -222,7 +235,15 @@ fn every_call_output_and_event_port_is_real() {
 fn config_params_exist_in_schema() {
     // Config fields the emitter writes into a nested sub-struct, so they are
     // not fields of the gate's data struct itself.
-    const NESTED_FIELDS: &[(&str, &str)] = &[("GiveWeapon", "ItemTypeIfItem")];
+    const NESTED_FIELDS: &[(&str, &str)] = &[
+        ("GiveWeapon", "ItemTypeIfItem"),
+        ("AddInventoryEntry", "ItemType"),
+        ("AddInventoryEntry", "BrickAsset"),
+        ("AddInventoryEntry", "EntityType"),
+        ("AddInventoryEntry", "Prefab"),
+        ("AddInventoryEntry", "ProceduralSize"),
+        ("AddInventoryEntry", "Count"),
+    ];
     let schema = brdb::schemas::bricks_components_schema_max();
     let struct_of: std::collections::HashMap<&str, &str> =
         brdb::component_db::COMPONENT_TYPE_STRUCT_PAIRS

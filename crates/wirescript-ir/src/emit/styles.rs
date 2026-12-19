@@ -11,11 +11,12 @@ use super::wires::brick_port;
 pub(super) const PROPERTY_CHANGER: &str = "Component_BrickPropertyChanger";
 
 /// Each material asset a brick can carry, at its `EBrickMaterial` value.
-const MATERIALS: [BString; 6] = [
+const MATERIALS: [BString; 7] = [
     brdb::assets::materials::PLASTIC,
     brdb::assets::materials::GLASS,
     brdb::assets::materials::TRANSLUCENT_PLASTIC,
     brdb::assets::materials::GLOW,
+    brdb::assets::materials::LANTERN,
     brdb::assets::materials::METALLIC,
     brdb::assets::materials::HOLOGRAM,
 ];
